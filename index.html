@@ -135,6 +135,18 @@ ol.steps li{padding:10px}
 .soonw{max-width:520px;margin:0 auto;padding:60px 20px;text-align:center}
 .soonw .ic{width:230px;max-width:70%;margin:0 auto 18px;color:var(--steel)}
 .soonw h1{margin:0 0 8px;font-size:30px}.soonw p{color:var(--mut);margin:12px 0 22px}
+:root{--vr:#d93025;--va:#e0a800;--vg:#1f8a5b}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--vr:#ff5d4d;--va:#f2c230;--vg:#34c88a}}:root[data-theme=dark]{--vr:#ff5d4d;--va:#f2c230;--vg:#34c88a}
+.vf{display:flex;flex-direction:column;max-width:250px}.vf .vm{display:block;min-height:0;font-size:12px;line-height:1.3;margin-top:2px;white-space:normal}
+.vl{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--line);flex:none}.vf>.vl{position:absolute;display:none}
+.vl[data-v=bad]{background:var(--vr);box-shadow:0 0 7px var(--vr)}.vl[data-v=warn]{background:var(--va);box-shadow:0 0 7px var(--va)}.vl[data-v=ok]{background:var(--vg);box-shadow:0 0 7px var(--vg)}
+.vf{position:relative}.vf>.vl{display:inline-block;position:static;order:-1;align-self:flex-start;margin:0 0 3px}
+.vf input,.vf textarea{transition:border-color .15s,box-shadow .15s}
+#app-tank input[data-v=bad],#app-tank textarea[data-v=bad]{border:2px solid var(--vr)!important;box-shadow:0 0 8px color-mix(in srgb,var(--vr) 60%,transparent)}
+#app-tank input[data-v=warn],#app-tank textarea[data-v=warn]{border:2px solid var(--va)!important;box-shadow:0 0 8px color-mix(in srgb,var(--va) 60%,transparent)}
+#app-tank input[data-v=ok],#app-tank textarea[data-v=ok]{border:2px solid var(--vg)!important;box-shadow:0 0 8px color-mix(in srgb,var(--vg) 45%,transparent)}
+.vm[data-v=bad]{color:var(--vr);font-weight:600}.vm[data-v=warn]{color:var(--va)}
+.vsum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:13px}.vs{display:inline-flex;align-items:center;font-weight:600}.vlist{margin:0;padding-left:20px;font-size:13.5px}.vlist li{margin:3px 0;color:var(--vr)}.vlist b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.vf input,.vf textarea{transition:none}}
 </style></head><body>
 <script>window.__h0=location.hash.slice(1)</script>
 <div id="app-static">
@@ -1469,6 +1481,124 @@ FT=[38,100,150,200,250,300,350],FR=[[150,[19.6,17.7,15.8,13.8,12.1,10.2,8.4]],[3
 rat=(v,T)=>{if(T>350)return null;if(T<=38)return v[0];for(let i=1;i<7;i++)if(T<=FT[i])return v[i-1]+(v[i]-v[i-1])*(T-FT[i-1])/(FT[i]-FT[i-1])},
 nzDraw=()=>{$('#dnz').innerHTML=NZ.map((z,i)=>`<div class="fld" data-i="${i}"><label>Mark <input type="text" class="zm" value="${z.mk}" style="width:48px"></label><label>Service <select class="zv">${SV.map(v=>`<option${v==z.sv?' selected':''}>${v}</option>`).join('')}</select></label><label>NPS <select class="zn">${NP.map(v=>`<option${v==z.n?' selected':''}>${v}</option>`).join('')}</select></label><label>Wall <select class="zs">${['STD','Sch 80','Sch 160'].map((v,j)=>`<option value="${j+1}"${j+1==z.s?' selected':''}>${v}</option>`).join('')}</select></label><label>Location (0 = head, 1…n = course) <input type="number" class="zc" value="${z.c}" min="0" style="width:56px"></label><label>Projection mm <input type="number" class="zp" value="${z.p}" step="10"></label><label>Orient ° <input type="number" class="zo" value="${z.o==null?(/Drain|Outlet/.test(z.sv)?180:0):z.o}" step="15" style="width:56px"></label><label>Axial pos mm (0 = auto) <input type="number" class="za" value="${z.ax||0}" step="50" style="width:70px"></label><button class="btn zd">✕</button></div>`).join('')+'<div class="ctrl"><button class="btn" id="dna">+ Add nozzle</button></div>'},
 nzRd=()=>{NZ=[...$('#dnz').querySelectorAll('.fld')].map(e=>({mk:e.querySelector('.zm').value,sv:e.querySelector('.zv').value,n:+e.querySelector('.zn').value,s:+e.querySelector('.zs').value,c:Math.max(0,Math.round(+e.querySelector('.zc').value||0)),p:+e.querySelector('.zp').value||0,o:+e.querySelector('.zo').value||0,ax:+e.querySelector('.za').value||0}))};
+/* ---- Tekla Structures 2020 to 2024: 3D model export for the pressure vessel (macro built from the same data as the CAD drawings) ---- */
+const VS_CS="public static class PetroPowerVessel\n{\n    class Nz { public string M, D, Kind; public int C, Cls; public double Nps, Od, Tn, An, A, Pr, Cs, Dp, Te; public bool Pad;\n        public Nz(string m, string d, string kind, double nps, int cls, double od, double tn, double an, double a, double pr, double cs, int c, bool pad, double dp, double te)\n        { M = m; D = d; Kind = kind; Nps = nps; Cls = cls; Od = od; Tn = tn; An = an; A = a; Pr = pr; Cs = cs; C = c; Pad = pad; Dp = dp; Te = te; } }\n    class Rec { public Part P; public Point C; public double R; }\n\n    const double DEG = Math.PI / 180.0;\n    static double OX; static string Tag; static int ok, bad; static string firstErr = \"\";\n    static string log = \"\";\n    static List<Rec> headPlates = new List<Rec>();\n    static Part[] courseParts;\n\n    static string F(double v) { return v.ToString(\"0.###\", CultureInfo.InvariantCulture); }\n\n    // Point from the drawing coordinates: a = axial position from the top (vertical) or left (horizontal) outer tip of the vessel,\n    // r = radius from the vessel axis, phi = angle in degrees (same convention as the petroPower orientation table).\n    // Vertical: 0 = +X (right), 90 = front (-Y). Horizontal: 0 = top, 90 = front (-Y), 180 = bottom, 270 = rear.\n    static Point P(double a, double r, double phi)\n    {\n        double f = phi * DEG;\n        if (VT) return new Point(OX + r * Math.Cos(f), -r * Math.Sin(f), HTOT - a);\n        return new Point(OX + a, -r * Math.Sin(f), ZC + r * Math.Cos(f));\n    }\n    static Point AxP(double a) { return P(a, 0.0, 0.0); }\n\n    static void Ins(ModelObject o) { if (o.Insert()) ok++; else bad++; }\n    static void Fail(string what, Exception e) { bad++; if (firstErr.Length < 300) firstErr += what + \": \" + e.Message + \"  \"; log += \"FAILED \" + what + \": \" + e.ToString() + Environment.NewLine + Environment.NewLine; }\n    static void Step(string what, Action a) { try { a(); } catch (Exception e) { Fail(what, e); } }\n    static void Setup(Part p, string name, string cls, string profile)\n    {\n        p.Name = Tag + \"-\" + name; p.Class = cls; p.Profile.ProfileString = profile;\n        p.Material.MaterialString = GRADE;\n        p.Position.Plane = Position.PlaneEnum.MIDDLE; p.Position.Depth = Position.DepthEnum.MIDDLE; p.Position.Rotation = Position.RotationEnum.FRONT;\n    }\n\n    public static void Build()\n    {\n        Model model = new Model();\n        if (!model.GetConnectionStatus()) throw new Exception(\"Tekla Structures is not connected: open a model first.\");\n        try\n        {\n            OX = 0.0; Tag = TAG;\n            BuildOne();\n            model.CommitChanges();\n            Operation.DisplayPrompt(\"petroPower: \" + ok + \" objects created, \" + bad + \" failed. \" + firstErr);\n            try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), \"petroPower_vessel_macro_log.txt\"), \"petroPower vessel macro: \" + ok + \" objects created, \" + bad + \" failed\" + Environment.NewLine + Environment.NewLine + log); } catch (Exception) { }\n        }\n        catch (Exception e) { Operation.DisplayPrompt(\"petroPower macro stopped: \" + e.Message); }\n    }\n\n    static void BuildOne()\n    {\n        courseParts = new Part[CT.Length];\n        for (int i = 0; i < CT.Length; i++) { int k = i; Step(\"shell course \" + (k + 1), delegate { Course(k); }); }\n        if (SF > 0.0)\n        {\n            Step(\"straight flange 1\", delegate { Flange1(TH + HH, XT1, \"SF1\"); });\n            Step(\"straight flange 2\", delegate { Flange1(XT2, XT2 + SF, \"SF2\"); });\n        }\n        Step(\"head 1\", delegate { Head(1); });\n        Step(\"head 2\", delegate { Head(2); });\n        if (MODEL_SUPPORT)\n        {\n            if (VT && SK > 0.0) Step(\"skirt\", delegate { Skirt(); });\n            if (!VT) Step(\"saddles\", delegate { Saddles(); });\n        }\n        foreach (Nz n in NOZ) { Nz nn = n; Step(\"nozzle \" + nn.M, delegate { Nozzle(nn); }); }\n    }\n\n    // pipe profile names differ between Tekla environments: candidates tried in this order (the last is a solid round bar so that something always shows)\n    static string[] Pipe(double od, double wall)\n    {\n        return new string[] { \"PD\" + F(od) + \"*\" + F(wall), \"PIPE\" + F(od) + \"*\" + F(wall), \"CHS\" + F(od) + \"*\" + F(wall), \"O\" + F(od) + \"*\" + F(wall), \"D\" + F(od) };\n    }\n    static Beam MakeBeam(Point a, Point b, string name, string cls, string[] profs)\n    {\n        for (int i = 0; i < profs.Length; i++)\n        {\n            Beam p = new Beam(a, b);\n            Setup(p, name, cls, profs[i]);\n            if (p.Insert())\n            {\n                ok++;\n                if (i > 0) log += \"NOTE \" + name + \" made with profile \" + profs[i] + \" (\" + profs[0] + \" was refused)\" + Environment.NewLine + Environment.NewLine;\n                return p;\n            }\n        }\n        bad++;\n        log += \"FAILED \" + name + \": Tekla refused every profile: \" + string.Join(\", \", profs) + Environment.NewLine + Environment.NewLine;\n        if (firstErr.Length < 300) firstErr += name + \": profile refused  \";\n        return null;\n    }\n    static void InsBeam(Point a, Point b, string name, string cls, string[] profs) { MakeBeam(a, b, name, cls, profs); }\n\n    static void Course(int i)\n    {\n        double ro = R + CT[i];\n        courseParts[i] = MakeBeam(AxP(CU[i]), AxP(CU[i] + CW[i]), \"S\" + (i + 1), \"1\", Pipe(2.0 * ro, CT[i]));\n    }\n    static void Flange1(double a0, double a1, string name)\n    {\n        MakeBeam(AxP(a0), AxP(a1), name, \"2\", Pipe(2.0 * (R + TH), TH));\n    }\n\n    // dished head (or hemisphere of a sphere): a cone ring per profile segment, each ring cut into FACETS flat plates on the mid surface\n    static void Head(int h)\n    {\n        int nr = HP.Length / 2 - 1;\n        double cf = 1.0 / Math.Cos(Math.PI / FACETS);   // facet corner radius factor: the facet edge middles sit on the true surface\n        for (int k = 0; k < nr; k++)\n        {\n            double r1 = HP[2 * k], z1 = HP[2 * k + 1], r2 = HP[2 * k + 2], z2 = HP[2 * k + 3];\n            double a1 = HeadA(h, z1), a2 = HeadA(h, z2);\n            bool tip = r2 < 0.5;\n            for (int j = 0; j < FACETS; j++)\n            {\n                double p0 = 360.0 * j / FACETS, p1 = 360.0 * (j + 1) / FACETS;\n                List<Point> pts = new List<Point>();\n                pts.Add(P(a1, r1 * cf, p0)); pts.Add(P(a1, r1 * cf, p1));\n                if (tip) pts.Add(AxP(a2));\n                else { pts.Add(P(a2, r2 * cf, p1)); pts.Add(P(a2, r2 * cf, p0)); }\n                ContourPlate cp = new ContourPlate();\n                double cx = 0, cy = 0, cz = 0;\n                foreach (Point q in pts) { cp.AddContourPoint(new ContourPoint(q, null)); cx += q.X; cy += q.Y; cz += q.Z; }\n                cx /= pts.Count; cy /= pts.Count; cz /= pts.Count;\n                Setup(cp, \"H\" + h + \"-R\" + (k + 1).ToString(\"00\") + \"S\" + (j + 1).ToString(\"00\"), \"2\", \"PL\" + F(TH));\n                if (cp.Insert())\n                {\n                    ok++;\n                    Rec rc = new Rec(); rc.P = cp; rc.C = new Point(cx, cy, cz); rc.R = 0.0;\n                    foreach (Point q in pts) rc.R = Math.Max(rc.R, Dist(q.X, q.Y, q.Z, cx, cy, cz));\n                    headPlates.Add(rc);\n                }\n                else bad++;\n            }\n        }\n    }\n    // axial position (from the top / left outer tip) of a head mid-surface point at height z above the head tangent plane\n    static double HeadA(int h, double z)\n    {\n        double a = TH + HH - z;\n        return h == 1 ? a : OAL - a;\n    }\n    static double Dist(double x1, double y1, double z1, double x2, double y2, double z2)\n    {\n        return Math.Sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) + (z1 - z2) * (z1 - z2));\n    }\n\n    static void Skirt()\n    {\n        double zTop = HTOT - (XT2 + SF);\n        double r = R + TMAX;\n        MakeBeam(new Point(OX, 0, 0), new Point(OX, 0, zTop), \"SKIRT\", \"3\", Pipe(2.0 * r, TMAX));\n        MakeBeam(new Point(OX, 0, 0), new Point(OX, 0, 25.0), \"BASE-RING\", \"3\", Pipe(2.0 * (r + 60.0), 120.0));\n    }\n\n    // two saddles at 0.2 L from the tangent lines (Zick layout of the drawing): three ribs and a base plate each, 120 degree contact\n    static void Saddles()\n    {\n        double ro = R + TMAX, s60 = Math.Sin(60.0 * DEG), c60 = Math.Cos(60.0 * DEG);\n        double[] pos = new double[] { XT1 + 0.2 * LS, XT2 - 0.2 * LS };\n        for (int s = 0; s < pos.Length; s++)\n        {\n            double a = pos[s];\n            double[] ax = new double[] { a - BS / 2.0 + 6.0, a, a + BS / 2.0 - 6.0 };\n            for (int k = 0; k < ax.Length; k++)\n            {\n                ContourPlate rib = new ContourPlate();\n                for (int i = 0; i <= 12; i++)\n                {\n                    double th = (-60.0 + 120.0 * i / 12.0) * DEG;\n                    rib.AddContourPoint(new ContourPoint(new Point(OX + ax[k], -ro * Math.Sin(th), ZC - ro * Math.Cos(th)), null));\n                }\n                rib.AddContourPoint(new ContourPoint(new Point(OX + ax[k], -ro * s60, 20.0), null));\n                rib.AddContourPoint(new ContourPoint(new Point(OX + ax[k], ro * s60, 20.0), null));\n                Setup(rib, \"SD\" + (s + 1) + \"-RIB\" + (k + 1), \"3\", \"PL12\"); Ins(rib);\n            }\n            ContourPlate bp = new ContourPlate();\n            bp.AddContourPoint(new ContourPoint(new Point(OX + a - BS / 2.0, -ro * s60, 10.0), null));\n            bp.AddContourPoint(new ContourPoint(new Point(OX + a + BS / 2.0, -ro * s60, 10.0), null));\n            bp.AddContourPoint(new ContourPoint(new Point(OX + a + BS / 2.0, ro * s60, 10.0), null));\n            bp.AddContourPoint(new ContourPoint(new Point(OX + a - BS / 2.0, ro * s60, 10.0), null));\n            Setup(bp, \"SD\" + (s + 1) + \"-BASE\", \"3\", \"PL20\"); Ins(bp);\n        }\n    }\n\n    // point on the nozzle axis, s mm beyond the outer surface of the shell or head (negative = inside)\n    static Point Ax(Nz n, double s)\n    {\n        if (n.Kind == \"HEAD\") return AxP(-s);\n        return P(n.A, R + n.Cs + s, n.An);\n    }\n\n    static readonly double[][] FLG = new double[][] {\n        new double[] { 60.3, 152.4, 19.1 }, new double[] { 88.9, 190.5, 23.9 }, new double[] { 114.3, 228.6, 23.9 }, new double[] { 168.3, 279.4, 25.4 },\n        new double[] { 219.1, 342.9, 28.6 }, new double[] { 273.1, 406.4, 30.2 }, new double[] { 323.9, 482.6, 31.8 }, new double[] { 406.4, 596.9, 35.1 },\n        new double[] { 457.2, 635.0, 38.9 }, new double[] { 508.0, 698.5, 42.9 }, new double[] { 609.6, 812.8, 47.8 } };\n\n    static void Nozzle(Nz n)\n    {\n        double padT = n.Pad ? n.Te : 0.0;\n        Step(\"neck \" + n.M, delegate { InsBeam(Ax(n, -n.Cs), Ax(n, n.Pr), \"NZ-\" + n.M, \"4\", Pipe(n.Od, n.Tn)); });\n        if (MODEL_FLANGES) Step(\"flange \" + n.M, delegate { NzFlange(n); });\n        if (n.Pad) Step(\"pad \" + n.M, delegate { InsBeam(Ax(n, 0.0), Ax(n, n.Te), \"PD-\" + n.M, \"4\", Pipe(n.Dp, (n.Dp - n.Od) / 2.0)); });\n        Step(\"opening \" + n.M, delegate\n        {\n            Point a = Ax(n, -n.Cs - 150.0), b = Ax(n, padT + 100.0);\n            if (n.Kind == \"SHELL\")\n            {\n                Part host = courseParts[Math.Max(0, Math.Min(n.C, courseParts.Length) - 1)];\n                if (host != null) CutProfile(host, a, b, \"D\" + F(n.Od));\n                return;\n            }\n            foreach (Rec r in headPlates)\n                if (SegDist(r.C, a, b) <= n.Od / 2.0 + r.R + 2.0) CutProfile(r.P, a, b, \"D\" + F(n.Od));\n        });\n    }\n\n    static void NzFlange(Nz n)\n    {\n        bool man = System.Text.RegularExpressions.Regex.IsMatch(n.D, \"man(way|hole)\", System.Text.RegularExpressions.RegexOptions.IgnoreCase);\n        double di = n.Od - 2.0 * n.Tn, odf = 0.0, tf = 0.0, tc = 0.0;\n        if (!man)\n        {\n            foreach (double[] r in FLG) if (Math.Abs(n.Od - r[0]) < 0.08 * r[0]) { odf = r[1]; tf = r[2]; break; }\n        }\n        if (odf <= 0.0)\n        {\n            if (man) { odf = di + 222.0; tf = 12.0; tc = 14.0; }\n            else { odf = n.Od * 1.6; tf = Math.Max(16.0, n.Od * 0.1); }\n        }\n        InsBeam(Ax(n, n.Pr - tf), Ax(n, n.Pr), \"FL-\" + n.M, \"4\", Pipe(odf, (odf - di) / 2.0));\n        if (man) InsBeam(Ax(n, n.Pr), Ax(n, n.Pr + tc), \"CV-\" + n.M, \"4\", new string[] { \"D\" + F(odf) });\n    }\n\n    static double SegDist(Point p, Point a, Point b)\n    {\n        double dx = b.X - a.X, dy = b.Y - a.Y, dz = b.Z - a.Z, l2 = dx * dx + dy * dy + dz * dz;\n        double t = l2 < 1e-9 ? 0.0 : ((p.X - a.X) * dx + (p.Y - a.Y) * dy + (p.Z - a.Z) * dz) / l2;\n        t = Math.Max(0.0, Math.Min(1.0, t));\n        return Dist(p.X, p.Y, p.Z, a.X + t * dx, a.Y + t * dy, a.Z + t * dz);\n    }\n    static void CutProfile(Part host, Point a, Point b, string profile)\n    {\n        Beam c = new Beam(a, b);\n        c.Profile.ProfileString = profile;\n        c.Class = BooleanPart.BooleanOperativeClassName;\n        c.Position.Plane = Position.PlaneEnum.MIDDLE; c.Position.Depth = Position.DepthEnum.MIDDLE;\n        BooleanPart bp = new BooleanPart();\n        bp.Father = host; bp.SetOperativePart(c); bp.Type = BooleanPart.BooleanTypeEnum.BOOLEAN_CUT;\n        Ins(bp);\n    }\n}\n";
+function vsTekData(d){const pi=Math.PI,R=d.R,tH=d.tH,sph=!!d.sph,VT=!!(d.vt||sph),SF=sph?0:d.SF,cs=sph?[]:d.cs.slice(),ws=d.ws.slice(),tmax=Math.max(tH,...d.cs),
+ hh=sph?R:d.hh0;let hq=d.hq;if(sph){hq=[];for(let i=0;i<=90;i++){const a=i/90*pi/2;hq.push([R*Math.cos(a),R*Math.sin(a)])}}
+const Ls=sph?0:d.Ls,xT1=tH+hh+SF,xT2=xT1+Ls,OAL=xT2+SF+hh+tH,sk=sph?0:(d.vt?d.sk:0),H=OAL+sk,Ro=R+tmax,
+ cu=[xT1];ws.forEach(w=>cu.push(cu[cu.length-1]+w));
+/* head mid surface: inner profile pushed out by half the thickness along the normal, then thinned to a polyline that follows the knuckle */
+const n=hq.length,mid=hq.map((p,i)=>{const a=hq[Math.max(i-1,0)],b=hq[Math.min(i+1,n-1)],dr=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dr,dz)||1;return[p[0]+tH/2*dz/L,p[1]-tH/2*dr/L]});mid[0][1]=0;mid[n-1][0]=0;
+const keep=[0];let last=0,lastAng=null,acc=0;for(let i=1;i<n-1;i++){const dr=mid[i+1][0]-mid[i][0],dz=mid[i+1][1]-mid[i][1],ang=Math.atan2(dz,dr);acc+=Math.hypot(mid[i][0]-mid[i-1][0],mid[i][1]-mid[i-1][1]);if(lastAng===null)lastAng=ang;
+ if(Math.abs(ang-lastAng)>=10*pi/180||acc>=.35*R){keep.push(i);lastAng=ang;acc=0}}keep.push(n-1);
+const mp=keep.map(i=>mid[i]);
+/* nozzles: same axial position, course and angle as nzG of the layout drawing */
+const noz=d.nz.map((z,j)=>{let kind='SHELL',A=0,Cs=0,C=0,An=z.o||0;
+ if(sph){if(j==0){kind='HEAD';Cs=tH;An=0}else{kind='EQ';A=R+tH;Cs=tH}}
+ else if(z.c==0){kind='HEAD';Cs=tH;An=0}
+ else{const i=Math.min(z.c,cs.length)-1;kind='SHELL';C=i+1;Cs=cs[i];A=z.ax>0?xT1+Math.min(z.ax,Ls):cu[i]+ws[i]*(.5+(j%2?.2:-.2))}
+ return{m:z.mk,sv:z.sv,nps:z.n,cls:z.cls,od:z.OD,tn:z.tn,an:An,a:A,pr:z.p,cs:Cs,c:C,kind,pad:!!z.pad,dp:z.Dp||0,te:z.te||0}});
+return{VT,sph,R,tH,SF,hh,Ls,xT1,xT2,OAL,sk,H,Ro,tmax,cs,ws,cu,mp,noz,bs:Math.max(.15*d.D,150),hs:!sph&&!VT?.14*d.D+50:0,D:d.D,mat:d.mat,head:d.head}}
+function vsTekMacro(d,o){o=o||{};const g=vsTekData(d),f=v=>{const s=(+v).toFixed(3);return s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s},S=JSON.stringify,B=v=>v?'true':'false',cm=s=>String(s==null?'':s).replace(/[\r\n]+/g,' '),NL=String.fromCharCode(10);
+const nz=g.noz.map(x=>`        new Nz(${S(x.m)}, ${S(x.sv)}, ${S(x.kind)}, ${f(x.nps)}, ${Math.round(x.cls||0)}, ${f(x.od)}, ${f(x.tn)}, ${f(x.an)}, ${f(x.a)}, ${f(x.pr)}, ${f(x.cs)}, ${x.c}, ${B(x.pad)}, ${f(x.dp)}, ${f(x.te)}),`).join(NL),
+hp=g.mp.map(p=>f(p[0])+', '+f(p[1])).join(', ');
+const hdr=[NL+'    // ---- settings ----',
+'    const string GRADE = '+S(o.grade||'A36')+';            // Tekla material grade: use one that exists in your material catalog',
+'    const string TAG = "V";               // part name prefix',
+'    const int FACETS = '+(o.facets||24)+';                // flat plates around each head ring (24 = 15 degree facets)',
+'    static readonly bool MODEL_SUPPORT = '+(o.sup===false?'false':'true')+', MODEL_FLANGES = '+(o.fl===false?'false':'true')+';',
+'',
+'    // ---- vessel data (mm) ----',
+'    // '+cm(g.sph?'Sphere on a vertical axis, two hemispheres':g.VT?'Vertical vessel on a skirt: top = outer tip of the top head':'Horizontal vessel on saddles: left = outer tip of the left head'),
+'    static readonly bool VT = '+B(g.VT)+';',
+'    const double R = '+f(g.R)+', TH = '+f(g.tH)+', SF = '+f(g.SF)+', HH = '+f(g.hh)+', LS = '+f(g.Ls)+';   // inside radius, head thickness, straight flange, head depth, tangent to tangent',
+'    const double XT1 = '+f(g.xT1)+', XT2 = '+f(g.xT2)+', OAL = '+f(g.OAL)+', SK = '+f(g.sk)+', TMAX = '+f(g.tmax)+';',
+'    const double HTOT = '+f(g.H)+';          // vertical vessel: height of the top outer tip above the skirt base (Z = 0)',
+'    const double BS = '+f(g.bs)+', HS = '+f(g.hs)+', ZC = '+f(g.Ro+g.hs)+';   // saddle width, saddle height, axis elevation of a horizontal vessel (Z = 0 = underside of the saddle base plates)',
+'',
+'    // shell courses from the first tangent line: thickness, width, start position',
+'    static readonly double[] CT = new double[] { '+g.cs.map(f).join(', ')+' };',
+'    static readonly double[] CW = new double[] { '+g.ws.map(f).join(', ')+' };',
+'    static readonly double[] CU = new double[] { '+g.cu.slice(0,g.cs.length).map(f).join(', ')+' };',
+'    // head mid surface, from the tangent line to the apex: radius, height above the tangent line',
+'    static readonly double[] HP = new double[] { '+hp+' };',
+'',
+'    // mark, description, SHELL/HEAD/EQ, NPS, flange class, OD, wall, angle, axial position, projection, parent thickness, course, pad, pad OD, pad t',
+'    static readonly Nz[] NOZ = new Nz[] {',nz,'    };',''].join(NL),
+mk='public static class PetroPowerVessel'+NL+'{',csBody=VS_CS.replace(mk,()=>mk+hdr);
+return `// petroPower - Tekla Structures 3D model builder for the pressure vessel, Tekla 2020 to 2024 (generated ${new Date().toISOString().slice(0,10)})
+// Vessel: ${cm(g.head)} | ${cm(g.mat)}
+// Units: mm. ${g.VT?'Vertical axis: Z = 0 at the skirt base, X = 0 / Y = 0 on the vessel axis.':'Horizontal axis along +X: Z = 0 at the underside of the saddle base plates, Y = 0 on the vessel axis.'} Angles: degrees, as in the nozzle orientation table of petroPower (${g.VT?'0 = right (+X), 90 = front (-Y)':'0 = top, 90 = front (-Y), 180 = bottom, 270 = rear'}).
+// Built from the same data as the CAD drawings: shell courses, straight flanges, both heads, ${g.VT?'skirt and base ring':'two saddles'}, nozzles with necks, pads, flanges and openings.
+//
+// HOW TO RUN (test on a copy of a model first):
+//  1. Save this .cs file in a Tekla macro folder (the "macros" folder of your model, or the folder set in
+//     Settings > Options > Advanced Options > Macros directory).
+//  2. In Tekla: Applications & components > Macros, pick the file, Run. Watch the status bar: it ends with the number of objects created.
+//  Do NOT add assembly reference lines of your own and do NOT copy Tekla.Structures.dll next to the macro: Tekla 2024 already references its own
+//  DLLs when it compiles a macro, and a second reference gives error CS1703 or "Could not load file or assembly".
+//  Option B (if the macro list does not accept the file): make a C# console app (.NET Framework 4.8) that references
+//  Tekla.Structures.dll and Tekla.Structures.Model.dll from the Tekla bin folder, delete the Script class below
+//  and call PetroPowerVessel.Build() from Main with a Tekla model open.
+//
+// NOT MODELLED: weld preparations, nozzle flange bolts and gaskets (manway covers are plain discs), internals, lifting lugs, name plate,
+// ladders and platforms, insulation, anchor bolts and chairs, saddle wear plates. Shell courses are modelled as rolled cylinders (one part per course), not as separate plates.
+// Heads are modelled as flat facets on the mid surface. Parts are built one by one: if one fails, the others still build, the status bar shows the first error,
+// and the full list of errors is written to petroPower_vessel_macro_log.txt on your Desktop.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Tekla.Structures;
+using Tekla.Structures.Geometry3d;
+using Tekla.Structures.Model;
+using Tekla.Structures.Model.Operations;
+
+namespace Tekla.Technology.Akit.UserScript
+{
+    public class Script
+    {
+        public static void Run(Tekla.Technology.Akit.IScript akit) { PetroPowerVessel.Build(); }
+    }
+}
+
+${csBody}
+`}
+function vsTekRows(d,o){o=o||{};const g=vsTekData(d),r=[['Mark','Type','Thk mm','Size mm','Position','Remark']],fl=Math.round;
+g.cs.forEach((t,i)=>r.push(['S'+(i+1),'Shell course (rolled cylinder)',t,'OD '+fl(2*(g.R+t))+' x '+fl(g.ws[i])+' wide','from '+fl(g.cu[i])+' mm','']));
+if(g.SF>0){r.push(['SF1','Straight flange, head 1',g.tH,'OD '+fl(2*(g.R+g.tH))+' x '+fl(g.SF),'','']);r.push(['SF2','Straight flange, head 2',g.tH,'OD '+fl(2*(g.R+g.tH))+' x '+fl(g.SF),'','']) }
+const fc=o.facets||24,nr=g.mp.length-1;[1,2].forEach(h=>r.push(['H'+h+'-R..S..',g.sph?'Sphere hemisphere facet':'Head facet plate',g.tH,'cone ring x '+fc+' sectors',nr+' rings x '+fc+' = '+nr*fc+' plates','flat facets on the mid surface']));
+if(o.sup!==false){if(g.VT&&g.sk>0){r.push(['SKIRT','Skirt',g.tmax,'OD '+fl(2*(g.R+g.tmax))+' x '+fl(g.sk),'','']);r.push(['BASE-RING','Base ring (screening)',25,'OD '+fl(2*(g.R+g.tmax+60))+' ring width 120','','base ring by the Designer'])}
+ if(!g.VT){[1,2].forEach(s=>{r.push(['SD'+s+'-RIB1..3','Saddle ribs',12,'120 deg contact, width '+fl(g.bs),s==1?'0.2 L from tangent line 1':'0.2 L from tangent line 2','Zick screening']);r.push(['SD'+s+'-BASE','Saddle base plate',20,fl(g.bs)+' x '+fl(1.74*g.Ro),'','']) })}}
+g.noz.forEach(x=>{const where=x.kind=='SHELL'?'S'+x.c+', '+x.an+' deg, at '+fl(x.a)+' mm':x.kind=='EQ'?'equator, '+x.an+' deg':'head tip, on the axis';
+ r.push([x.m,'Nozzle neck NPS '+x.nps+' class '+(x.cls||''),x.tn,'OD '+x.od+' proj '+x.pr,where,x.sv]);
+ if(x.pad)r.push(['PD-'+x.m,'Reinforcing pad',x.te,'OD '+x.dp+' ID '+x.od,'','']);
+ if(o.fl!==false){const man=/man(way|hole)/i.test(x.sv);r.push(['FL-'+x.m,man?'Manway flange':'Nozzle flange (B16.5 class 150 envelope)','','','at the nozzle tip',x.cls&&x.cls!=150?'class '+x.cls+': envelope approximated by class 150 sizes, replace from your catalog':'']);if(man)r.push(['CV-'+x.m,'Manway cover disc',14,'','on the flange',''])}});
+return r}
+function vsGeom(g){const DEG=Math.PI/180,ZC=g.Ro+g.hs,P=(a,r,phi)=>{const f=phi*DEG;return g.VT?[r*Math.cos(f),-r*Math.sin(f),g.H-a]:[a,-r*Math.sin(f),ZC+r*Math.cos(f)]};return{P,ZC}}
+function vsDxf3d(d){const g=vsTekData(d),{P,ZC}=vsGeom(g),NS=48,out=[],f=v=>(+v).toFixed(3),
+ face=(l,a,b,c,e)=>out.push([0,'3DFACE',8,l,10,f(a[0]),20,f(a[1]),30,f(a[2]),11,f(b[0]),21,f(b[1]),31,f(b[2]),12,f(c[0]),22,f(c[1]),32,f(c[2]),13,f((e||c)[0]),23,f((e||c)[1]),33,f((e||c)[2])]),
+ ring=(l,a0,r0,a1,r1,n)=>{for(let j=0;j<n;j++){const p0=360*j/n,p1=360*(j+1)/n;face(l,P(a0,r0,p0),P(a0,r0,p1),P(a1,r1,p1),P(a1,r1,p0))}};
+g.cs.forEach((t,i)=>ring('SHELL',g.cu[i],g.R+t,g.cu[i]+g.ws[i],g.R+t,NS));
+if(g.SF>0){ring('HEAD',g.tH+g.hh,g.R+g.tH,g.xT1,g.R+g.tH,NS);ring('HEAD',g.xT2,g.R+g.tH,g.xT2+g.SF,g.R+g.tH,NS)}
+[1,2].forEach(h=>{const A=z=>{const a=g.tH+g.hh-z;return h==1?a:g.OAL-a};for(let k=0;k<g.mp.length-1;k++)ring('HEAD',A(g.mp[k][1]),g.mp[k][0],A(g.mp[k+1][1]),g.mp[k+1][0],NS)});
+if(g.VT&&g.sk>0){const zt=g.H-(g.xT2+g.SF),r=g.R+g.tmax,q=(a)=>[r*Math.cos(a),-r*Math.sin(a)];for(let j=0;j<NS;j++){const a0=2*Math.PI*j/NS,a1=2*Math.PI*(j+1)/NS,p=q(a0),s=q(a1);face('SUPPORT',[p[0],p[1],0],[s[0],s[1],0],[s[0],s[1],zt],[p[0],p[1],zt])}}
+if(!g.VT){const ro=g.Ro,s6=Math.sin(Math.PI/3);[g.xT1+.2*g.Ls,g.xT2-.2*g.Ls].forEach(a=>{const x0=a-g.bs/2,x1=a+g.bs/2,y=ro*s6,zt=ZC-.5*ro;face('SUPPORT',[x0,-y,0],[x1,-y,0],[x1,y,0],[x0,y,0]);face('SUPPORT',[x0,-y,zt],[x1,-y,zt],[x1,y,zt],[x0,y,zt]);face('SUPPORT',[x0,-y,0],[x1,-y,0],[x1,-y,zt],[x0,-y,zt]);face('SUPPORT',[x0,y,0],[x1,y,0],[x1,y,zt],[x0,y,zt]);face('SUPPORT',[x0,-y,0],[x0,y,0],[x0,y,zt],[x0,-y,zt]);face('SUPPORT',[x1,-y,0],[x1,y,0],[x1,y,zt],[x1,-y,zt])})}
+g.noz.forEach(x=>{const ax=s=>x.kind=='HEAD'?P(-s,0,0):P(x.a,g.R+x.cs+s,x.an),a=ax(-x.cs),b=ax(x.pr),u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...u),e=u.map(v=>v/L),t=Math.abs(e[2])<.9?[0,0,1]:[1,0,0],
+  c1=[e[1]*t[2]-e[2]*t[1],e[2]*t[0]-e[0]*t[2],e[0]*t[1]-e[1]*t[0]],m1=Math.hypot(...c1),v1=c1.map(v=>v/m1),v2=[e[1]*v1[2]-e[2]*v1[1],e[2]*v1[0]-e[0]*v1[2],e[0]*v1[1]-e[1]*v1[0]],rr=x.od/2,N=16,
+  pt=(base,k)=>[0,1,2].map(i=>base[i]+rr*(Math.cos(2*Math.PI*k/N)*v1[i]+Math.sin(2*Math.PI*k/N)*v2[i]));for(let k=0;k<N;k++)face('NOZZLE',pt(a,k),pt(a,k+1),pt(b,k+1),pt(b,k))});
+const LAY={SHELL:7,HEAD:3,SUPPORT:6,NOZZLE:4},G=(...a)=>a.join(NLn)+NLn,NLn='\n';let o=G(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',0,'ENDSEC',0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',70,4);
+Object.entries(LAY).forEach(([k,v])=>o+=G(0,'LAYER',2,k,70,0,62,v,6,'CONTINUOUS'));o+=G(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');out.forEach(e=>o+=G(...e));return o+G(0,'ENDSEC',0,'EOF')}
+function vsTekHTML(d){const g=vsTekData(d),fc=24,nr=g.mp.length-1,np=g.noz.filter(x=>x.pad).length;
+return `<div class="card" id="vs_tekla"><h2>9 · Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds this vessel as a Tekla 3D model from the same data as the CAD drawings: ${g.sph?'':`<b>${g.cs.length}</b> shell course${g.cs.length==1?'':'s'}${g.SF>0?', two straight flanges':''}, `}${g.sph?'two hemispheres':'both heads'} as flat facets (<b>${2*nr*fc}</b> plates, ${nr} rings × ${fc} sectors per head), ${g.sph?'':g.VT?'the skirt and base ring, ':'two saddles with ribs and base plates, '}<b>${g.noz.length}</b> nozzle${g.noz.length==1?'':'s'} with necks, bolting flanges, <b>${np}</b> reinforcing pad${np==1?'':'s'} and openings cut in the shell or head. Tekla models cannot be written as a file outside Tekla, so the download is a macro that you run inside Tekla 2020 to 2024.</p>
+<div class="fld"><label>Steel grade in Tekla<input id="vs_tkg" value="A36" style="width:110px"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="vs_tks" checked> ${g.VT?'Skirt and base ring':'Saddles'}</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="vs_tkf" checked> Nozzle flanges</label></div>
+<div class="ctrl"><button class="btn go" id="vs_tkm">Download Tekla macro (.cs)</button><button class="btn" id="vs_tkp">Download part list (CSV)</button><button class="btn" id="vs_tkd">Download 3D DXF (Tekla reference model)</button></div>
+<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in a Tekla macro folder (for example the macros folder of your model), open a copy of your model, then Applications &amp; components &gt; Macros, pick the file and Run. The status bar ends with the number of objects created. <b>Do not</b> add <code>#pragma reference</code> lines or copy the Tekla DLLs next to the macro: Tekla 2024 already loads them, and a second reference gives the CS1703 / "Could not load file or assembly" compile errors. <b>Check after the run:</b> the steel grade must exist in your material catalog (change it at the top of the macro if not), and the pipe profile name PD&lt;OD&gt;*&lt;wall&gt; must be accepted by your profile catalog (the macro tries PIPE, CHS, O and a solid bar if it is refused, and lists this in the log). Shell courses are rolled cylinders (one part per course) and heads are flat facets, so they are for layout, clash checking and weights, not for plate-by-plate detailing. Flange sizes use the ASME B16.5 class 150 envelope for every class. Not modelled: weld preparations, flange bolts and gaskets (manway covers are plain discs), internals, lifting lugs, ladders and platforms, anchor bolts and saddle wear plates. This macro was generated here and has not been run inside Tekla, so test it on a copy before using the model.</p></div>`}
+function vsTekBind(d){if(!$('#vs_tkm'))return;const gv=()=>({grade:$('#vs_tkg').value.trim()||'A36',sup:$('#vs_tks').checked,fl:$('#vs_tkf').checked}),dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()},nm='vessel-ID'+Math.round(d.D);
+$('#vs_tkm').onclick=()=>dl(nm+'-tekla2024-model.cs','\ufeff'+vsTekMacro(d,gv()),'text/plain');
+$('#vs_tkp').onclick=()=>dl(nm+'-tekla-part-list.csv','\ufeff'+vsTekRows(d,gv()).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+$('#vs_tkd').onclick=()=>dl(nm+'-3d-reference.dxf',vsDxf3d(d),'application/dxf')}
+
 const cadGen=d=>{
 const SC=[5,10,15,20,25,30,40,50,75,100,150,200,250,300,500,750,1000],pi=Math.PI,
 bb=V=>{let a=1e18,b=1e18,c=-1e18,e=-1e18;const f=(x,y)=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);e=Math.max(e,y)};V.forEach(o=>{if(o.t=='C'){f(o.c[0]-o.r,o.c[1]-o.r);f(o.c[0]+o.r,o.c[1]+o.r)}else if(o.t=='T'){const w=o.s.length*o.h*.62;f(o.p[0]-(o.c?w/2:0),o.p[1]-o.h);f(o.p[0]+(o.c?w/2:w),o.p[1]+o.h)}else(o.pts||[o.p,o.q]).forEach(p=>f(p[0],p[1]))});return[a,b,c,e]},
@@ -1792,7 +1922,8 @@ ${weldH}
 ${repH}
 ${nzH}
 ${cadH}
-<p class="note">Green = passes, amber = needs a decision or an input, red = fails. Screening only: allowable stresses are from the Sec. II-D table values coded here, so check them against the edition you design to. Nozzle reinforcement (UG-37), external pressure, wind, seismic and saddle loads are not included. Design thickness, PWHT and RT must be confirmed by the Designer.</p>`;$('#drc').onclick=()=>{const q=[hdr,...rr.map(x=>x.slice(0,10)),[],['Governing',gov[0],'MAWP MPa',N(mwc,2),'Hydrotest MPa',N(Ph,2),'Empty kg',N(emp,0)]],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([q.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='component-report.csv';a.click()};{let G;try{G=cadGen(cdD)}catch(e){console.error(e)}const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};[['1','ga','vessel-1-layout'],['2','weld','vessel-2-welding-details'],['3','saddle','vessel-3-saddle-support']].forEach(([n,k,f])=>{const q=G&&G[k];if(q){$('#dcp'+n).innerHTML=q.svg;$('#dcad'+n).onclick=()=>dl(f+'.dxf',q.dxf,'application/dxf');$('#dsv'+n).onclick=()=>dl(f+'.svg',q.svgFile,'image/svg+xml')}else{$('#dcad'+n).disabled=$('#dsv'+n).disabled=true;$('#dcp'+n).innerHTML='<p class="note" style="padding:10px">'+(n=='3'&&G?'The saddle drawing is made for horizontal vessels on saddles. This vessel is vertical or spherical.':'Drawing could not be generated.')+'</p>'}})}};
+${(()=>{try{return vsTekHTML(cdD)}catch(e){console.error(e);return ''}})()}
+<p class="note">Green = passes, amber = needs a decision or an input, red = fails. Screening only: allowable stresses are from the Sec. II-D table values coded here, so check them against the edition you design to. Nozzle reinforcement (UG-37), external pressure, wind, seismic and saddle loads are not included. Design thickness, PWHT and RT must be confirmed by the Designer.</p>`;$('#drc').onclick=()=>{const q=[hdr,...rr.map(x=>x.slice(0,10)),[],['Governing',gov[0],'MAWP MPa',N(mwc,2),'Hydrotest MPa',N(Ph,2),'Empty kg',N(emp,0)]],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([q.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='component-report.csv';a.click()};{let G;try{G=cadGen(cdD)}catch(e){console.error(e)}const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};[['1','ga','vessel-1-layout'],['2','weld','vessel-2-welding-details'],['3','saddle','vessel-3-saddle-support']].forEach(([n,k,f])=>{const q=G&&G[k];if(q){$('#dcp'+n).innerHTML=q.svg;$('#dcad'+n).onclick=()=>dl(f+'.dxf',q.dxf,'application/dxf');$('#dsv'+n).onclick=()=>dl(f+'.svg',q.svgFile,'image/svg+xml')}else{$('#dcad'+n).disabled=$('#dsv'+n).disabled=true;$('#dcp'+n).innerHTML='<p class="note" style="padding:10px">'+(n=='3'&&G?'The saddle drawing is made for horizontal vessels on saddles. This vessel is vertical or spherical.':'Drawing could not be generated.')+'</p>'}});try{vsTekBind(cdD)}catch(e){console.error(e)}}};
 s.querySelectorAll('input,select').forEach(e=>e.oninput=e.onchange=calc);$('#df').onchange=()=>{const f=FL[+Sv('df')];if(f[1]!=null){$('#dg').value=f[1];$('#dle').value=f[2]}calc()};nzDraw();$('#dnz').addEventListener('input',()=>calc());$('#dnz').addEventListener('change',()=>calc());$('#dnz').onclick=e=>{const b=e.target;if(b.id=='dna'){nzRd();NZ.push({mk:'N'+(NZ.length+1),sv:'Spare',n:2,s:2,c:1,p:200,o:0,ax:0});nzDraw();calc()}else if(b.classList.contains('zd')){nzRd();NZ.splice(+b.closest('.fld').dataset.i,1);nzDraw();calc()}};calc()})();
 /* ---- show each 3D card only with its own fit-up chip ---- */
 (function(){const s=document.getElementById('fitup'),u=s&&s.querySelector('#uch');if(!u)return;const upd=()=>{const b=u.querySelector('button[aria-pressed=true]'),k=b&&b.dataset.k;s.querySelectorAll('[data-fu]').forEach(c=>c.hidden=c.dataset.fu!=k)};u.addEventListener('click',upd);upd()})();
@@ -2290,10 +2421,6 @@ let o=g(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',0,'ENDSEC',0,'SECTION',2,
 [['PLATE',8],['CUT',7],['CUTOUT',1],['CEN',3],['REMNANT',5],['TEXT',2]].forEach(([k,c])=>o+=g(0,'LAYER',2,k,70,0,62,c,6,'CONTINUOUS'));
 o+=g(0,'ENDTAB',0,'TABLE',2,'STYLE',70,1,0,'STYLE',2,'STANDARD',70,0,40,0,41,1,50,0,71,0,42,2.5,3,'txt',4,'',0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
 return o+E.join('')+g(0,'ENDSEC',0,'EOF')}
-function cutHTML(C,I,N,R){const pc=N?cutParts(I,R,N,0):[],nsh=pc.filter(x=>x.k=='SHELL').length,npd=pc.filter(x=>x.k=='PAD').length,dd=pc.length?'':' disabled',th=['Part','Mark','t mm','Width','Length','Qty','Unit kg','Total kg'].map(x=>`<th>${x}</th>`).join(''),
-tb=C.rows.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${F(r[6],1)}</td><td>${F(r[7],1)}</td></tr>`).join(''),
-nb=C.rawN.map(g=>`<tr><td class="l">${g.p}</td><td>${g.t}</td><td>${g.w}</td><td>${g.raw}</td><td>${g.raw}</td></tr>`).join('');
-return`<div class="card"><h2>Plate cutting sheet</h2><p class="note" style="margin:0 0 8px">Cut list from the layout above on ${C.PW} x ${C.PL} mm stock: full-length shell plates plus one closing plate per course (trim on site), bottom as 1500 mm strips split at ${C.PL} mm, roof counted by area + 20 % for laps. Pad rows are square blanks for the nozzle, manhole and clean-out reinforcing pads; they are not in the raw plate count below because the nesting card cuts them from remnants. Per tank.</p><div class="scroll"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div><div class="spec"><span>Net plate (shell + bottom) ${F(C.net)} kg</span><span>Roof ${F(C.roof.net)} kg net</span></div><h3>Raw plates (${C.PW} x ${C.PL}), per tank</h3><div class="scroll"><table><thead><tr><th>Part</th><th>t mm</th><th>Strip width</th><th>Raw plates</th><th></th></tr></thead><tbody>${nb}<tr><td class="l">Roof</td><td>${C.roof.t}</td><td>-</td><td>${C.roof.raw}</td><td></td></tr></tbody></table></div><div class="spec"><span>Raw plate ${F(C.rawKg)} kg per tank</span></div><div class="ctrl"><button class="btn go" id="tk_cut">Download cutting sheet (CSV)</button><button class="btn go" id="tk_cutnest"${N?'':' disabled'}>Download DXF · nested raw plates (zero waste)</button><button class="btn" id="tk_cutdxf"${dd}>Download DXF · separate plates with cut-outs</button></div><p class="note">${N?`<b>Nested DXF:</b> the same layout as the cutting animation below. Every raw plate (${C.PW} × ${C.PL} mm) is drawn full size in mm with its shell plates, bottom strips and reinforcing pads placed where the nesting puts them, the openings cut out, and the remnants marked for return to stock. Edges shared by two pieces are drawn once and edges on the plate border are left out, so each cut line is cut once. Layers: PLATE, CUT, CUTOUT, CEN, REMNANT, TEXT. <b>Separate plates DXF:</b> only the <b>${nsh}</b> shell plate${nsh==1?'':'s'} with openings and <b>${npd}</b> pad${npd==1?'':'s'}, one part each. Roof plates are counted by area and are not drawn.`:'The DXF needs the nesting layout, which could not be built for these inputs.'}</p><p class="note">Layout is theoretical: the drawing set nesting marks and any clean-out course plate govern. Weld gaps, trim allowance and plate grade are not included.</p></div>`}
 function nest(I,R,C){const PW=C.PW,PL=C.PL,it=[],NZ=nzList(I,R),big=[];
 R.pl.forEach((p,i)=>it.push({m:'SR'+String(i+1).padStart(2,'0'),t:R.ta[i],w:p.h,L:p.c,ci:i,sh:1}));
 C.rows.filter(r=>r[0]=='Bottom').forEach(r=>it.push({m:r[1],t:r[2],w:r[3],L:r[4]*r[5]}));
@@ -2363,203 +2490,7 @@ root.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{play=false;btn();ro
 $('#nst_csv').onclick=()=>{const k=(L,W,t)=>(L*W*t*STEEL/1e9).toFixed(1),c=[['Thk mm','Raw plate','Mark','x mm','y mm','Length mm','Width mm','kg'],...N.g.flatMap(g=>[...g.pcs.map(c=>[g.t,'P'+(c.p+1),c.m,Math.round(c.x),Math.round(c.y),Math.round(c.L),Math.round(c.W),k(c.L,c.W,g.t)]),...g.rem.map(r=>[g.t,'P'+(r.p+1),'REMNANT',Math.round(r.x),Math.round(r.y),Math.round(r.L),Math.round(r.W),k(r.L,r.W,g.t)])]),[],['Opening','Course','Piece','From piece start mm','From piece top mm','Opening mm','Pad mm'],...N.hl.map(r=>[r.m,r.c,r.pc,Math.round(r.x),Math.round(r.y),r.od,r.pad?r.Dp:'']),[],['Course','First seam at deg'],...N.starts.map(s=>[s.c,s.deg.toFixed(1)])];dl('tank-nesting.csv','\ufeff'+c.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
 load(0)}
 function readI(){const I={};FL.forEach(([k])=>{const v=q('#tk_'+k).value;I[k]=num.has(k)?+v:v});I.courses=lst(I.courses);I.tdr=lst(I.tdr);while(I.tdr.length<I.courses.length)I.tdr.push(0);I.snoz=nz(q('#tk_noz').value);I.rnoz=nz(q('#tk_rnoz').value);return I}
-/* ---- bottom fabrication: 3D animation (canvas, own projection) ---- */
-const BFC=`<div class="card" id="bfcard"><h2>Bottom fabrication · 3D animation</h2><p class="note" style="margin:0 0 8px">Lap-welded tank bottom, step by step, drawn from your diameter, bottom plate, projection and plate length. Drag the picture to turn it, or click a step to jump to it.</p>
-<div class="row"><div><canvas id="bfc" class="stage" style="width:100%;display:block;touch-action:none;cursor:grab" role="img" aria-label="3D animation of storage tank bottom fabrication"></canvas>
-<div class="ctrl"><button class="btn go" id="bfp">❚❚ Pause</button><button class="btn" id="bfr">↺ Replay</button><button class="btn" id="bfv">Reset view</button><input type="range" id="bfs" min="0" max="1000" value="0" aria-label="Animation position"></div><div class="spec" id="bfo"></div></div>
-<div><ol class="steps" id="bfl"></ol></div></div>
-<p class="note">Plate thickness, lap and the sand pad are exaggerated so they can be seen. The layout (strip width 1500 mm, staggered end joints, lap seams, about 300 mm left unwelded at the seam ends) is typical practice, not a drawing: follow your approved drawing, WPS and the API 650 edition in force. If the tank needs an annular ring (API 650 5.5), the annular plates are laid and butt-welded first and the sketch plates lap onto them.</p></div>`;
-function bfInit(){
-const cv=q('#bfc'),cx=cv.getContext('2d'),ee=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const STG=[['Prepare the foundation','Check the ringwall level and the compacted sand pad, then mark the centre point and two centre lines. Everything is set out from the centre.',3],
-['Lay the plates','Start with the centre strip, then lay strips outward on both sides. Each plate laps its neighbour by at least 5 × thickness (not less than 32 mm: check your API 650 edition). Stagger the end joints so four plates never meet at one corner.',7],
-['Fit up and tack','Pull the laps tight with clamps and wedges, check the lap width, then tack every 300 to 500 mm. A gap under the lap gives a weak, leaking fillet.',3],
-['Weld the lap seams','Short end seams first, centre outward, then the long seams. Two welders start in the middle of each seam and work outward (back-step) to balance shrinkage. Leave about 300 mm unwelded at the seam ends until the shell is welded.',9],
-['Cut the circle','Scribe the bottom outside circle from the centre (shell OD + 2 × projection) and cut the oversize plates to it. Grind the cut edge smooth.',4],
-['Mark the shell circle','Scribe the shell circle from the same centre. The bottom projects beyond the shell by the projection you entered; the first shell course is set on this line.',3],
-['Vacuum box test','Brush soap solution on each seam, set the box and pull a vacuum (21 to 35 kPa, 3 to 5 psig per API 650). Bubbles mean a leak: mark it, grind out, reweld and retest.',7]];
-const ST=[];let tt=0;STG.forEach(s=>{ST.push(tt);tt+=s[2]});const TT=tt;
-q('#bfl').innerHTML=STG.map((s,i)=>`<li tabindex="0"><b>${i+1}. ${s[0]}</b>${s[1]}</li>`).join('');
-const lis=[...q('#bfl').children];
-let G,T=0,play=true,dirty=true,last=0,W=600,H=432,DPR=1,K=.1,CX=0,CY=0,cur=-1;const cam={yaw:-.6,pit:.95};
-function clipPoly(xa,xb,ya,yb,Rr){const ym=ya*yb>0?Math.min(Math.abs(ya),Math.abs(yb)):0,xm=Math.sqrt(Math.max(Rr*Rr-ym*ym,0));xa=Math.max(xa,-xm);xb=Math.min(xb,xm);if(xb-xa<1)return null;const N=14,top=[],bot=[];for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N,h=Math.sqrt(Math.max(Rr*Rr-x*x,0));top.push([x,Math.min(yb,h)]);bot.push([x,Math.max(ya,-h)])}return top.concat(bot.reverse())}
-function geo(){const g=id=>+q('#'+id).value,D=g('tk_d')||6200,bt=g('tk_bt')||10,bp=g('tk_bp')||50,pl=g('tk_pl')||6000,t1=+String(q('#tk_tdr').value).split(',')[0]||6,R=D/2,ro=R+t1,rb=ro+bp,rc=rb+250,pw=1500,lap=Math.max(32,5*bt),lapV=Math.max(lap,rb*.02),tv=rb*.012,zr=rb*.04;
-const rs=[0];for(let k=1;(k-.5)*pw-lapV<rb;k++)rs.push(k,-k);
-const pcs=[],seams=[];
-rs.forEach((r,ri)=>{const a=Math.abs(r);let ya,yb;if(r==0){ya=-pw/2;yb=pw/2}else if(r>0){ya=(r-.5)*pw-lapV;yb=(r+.5)*pw}else{ya=-(a+.5)*pw;yb=-(a-.5)*pw+lapV}
-const off=a%2?pl/2:0,ed=[-rc-1],n0=Math.ceil(rc/pl)+1;for(let k=-n0;k<=n0;k++){const x=off+k*pl;if(x>-rc&&x<rc)ed.push(x)}ed.push(rc+1);
-for(let i=0;i<ed.length-1;i++){const xa=ed[i]-(i>0?lapV:0),xb=ed[i+1],big=clipPoly(xa,xb,ya,yb,rc),fin=clipPoly(xa,xb,ya,yb,rb);if(!big||!fin)continue;const z=zr+tv+a*tv*.9+i*tv*.45;pcs.push({big,fin,z,ri,i});
-if(i>0){const x=xa,m=Math.sqrt(Math.max(rb*rb-x*x,0))-300,lo=Math.max(ya,-m),hi=Math.min(yb,m);if(hi-lo>200)seams.push({a:[x,lo],b:[x,hi],z:z+tv*.6,k:0,ri,i})}}
-if(r!=0){const y=r>0?ya:yb,m=Math.sqrt(Math.max(rb*rb-y*y,0))-300;if(m>200)seams.push({a:[-m,y],b:[m,y],z:zr+tv+a*tv*.9+tv*1.1,k:1,ri,i:0})}});
-seams.sort((p,q2)=>p.k-q2.k||p.ri-q2.ri||p.i-q2.i);let cum=0;seams.forEach(s=>{s.len=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]);s.c0=cum;cum+=s.len});
-const tacks=[];seams.forEach(s=>{const n=Math.max(2,Math.floor(s.len/450)+1);for(let j=0;j<n;j++){const f=j/(n-1);tacks.push([s.a[0]+(s.b[0]-s.a[0])*f,s.a[1]+(s.b[1]-s.a[1])*f,s.z])}});
-pcs.sort((p,q2)=>p.ri-q2.ri||p.i-q2.i);pcs.forEach((p,i)=>p.o=i);
-return{D,bt,bp,pl,R,ro,rb,rc,pw,lap,lapV,tv,zr,pcs,seams,tacks,Lw:cum,gr:rb+1400}}
-function fit(){const r=cv.getBoundingClientRect();if(r.width<10)return false;const d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width),h=Math.round(w*.72);if(cv.width!=w*d||cv.height!=h*d||cv.style.height!=h+'px'){cv.width=w*d;cv.height=h*d;cv.style.height=h+'px'}W=w;H=h;DPR=d;return true}
-const col=n=>getComputedStyle(cv).getPropertyValue(n).trim()||'#888';
-function P(x,y,z){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),xr=x*c-y*s,yr=x*s+y*c,cp=Math.cos(cam.pit),sp=Math.sin(cam.pit);return[CX+xr*K,CY-(z*cp+yr*sp)*K]}
-function path(pts,z){cx.beginPath();pts.forEach((p,i)=>{const s=P(p[0],p[1],z);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath()}
-function circ(r,n=96){const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([r*Math.cos(t),r*Math.sin(t)])}return a}
-function plate(pts,z,fill,line,shade,alpha){const n=pts.length,tv=G.tv;cx.globalAlpha=alpha;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],A=P(a[0],a[1],z),B=P(b[0],b[1],z),A2=P(a[0],a[1],z-tv),B2=P(b[0],b[1],z-tv);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.lineTo(B2[0],B2[1]);cx.lineTo(A2[0],A2[1]);cx.closePath();cx.fillStyle=fill;cx.fill();cx.fillStyle='rgba(0,0,0,.5)';cx.fill()}
-path(pts,z);cx.fillStyle=fill;cx.fill();if(shade){cx.fillStyle='rgba(0,0,0,'+shade+')';cx.fill()}cx.strokeStyle=line;cx.lineWidth=1;cx.stroke();cx.globalAlpha=1}
-function line(a,b,z,c,w,dash){const A=P(a[0],a[1],z),B=P(b[0],b[1],z);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.strokeStyle=c;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([])}
-function txt(s,x,y,z,c,al){const p=P(x,y,z);cx.font='600 13px system-ui,sans-serif';cx.textAlign=al||'center';cx.lineWidth=4;cx.strokeStyle=col('--bg');cx.strokeText(s,p[0],p[1]);cx.fillStyle=c;cx.fillText(s,p[0],p[1])}
-function torch(x,y,z,k){const g=G,A=P(x,y,z),B=P(x+g.rb*.05,y-g.rb*.05,z+g.rb*.16);cx.beginPath();cx.moveTo(B[0],B[1]);cx.lineTo(A[0],A[1]);cx.strokeStyle=col('--ink');cx.lineWidth=4;cx.stroke();cx.beginPath();cx.arc(A[0],A[1],10,0,7);cx.fillStyle='rgba(255,120,0,.35)';cx.fill();cx.beginPath();cx.arc(A[0],A[1],4,0,7);cx.fillStyle='#ffe27a';cx.fill();cx.strokeStyle='#ffb020';cx.lineWidth=1.5;for(let i=0;i<5;i++){const a=T*30+i*1.9+k,l=8+6*Math.abs(Math.sin(a*1.7));cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(A[0]+Math.cos(a)*l,A[1]-Math.abs(Math.sin(a))*l);cx.stroke()}}
-const u=i=>cl((T-ST[i])/STG[i][2]);
-function draw(){if(!fit())return;const g=G,steel=col('--steel'),ink=col('--ink'),weld=col('--weld'),ok=col('--ok'),mut=col('--mut'),ln=col('--line');cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
-K=Math.min(W*.47,H*.45)/g.gr;CX=W/2;CY=H*.53;
-const s0=ee(u(0));
-/* ground, ringwall, sand */
-cx.globalAlpha=.5*s0;path(circ(g.gr),0);cx.fillStyle=ln;cx.fill();cx.globalAlpha=s0;
-const rw0=g.R-200,rw1=g.R+400,N=96;for(let i=0;i<N;i++){const a=i/N*6.2832,b=(i+1)/N*6.2832,A=P(rw1*Math.cos(a),rw1*Math.sin(a),g.zr),B=P(rw1*Math.cos(b),rw1*Math.sin(b),g.zr),A2=P(rw1*Math.cos(a),rw1*Math.sin(a),0),B2=P(rw1*Math.cos(b),rw1*Math.sin(b),0);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.lineTo(B2[0],B2[1]);cx.lineTo(A2[0],A2[1]);cx.closePath();cx.fillStyle=mut;cx.fill();cx.fillStyle='rgba(0,0,0,.35)';cx.fill()}
-path(circ(g.R-200),g.zr*.96);cx.fillStyle='#c9b27a';cx.globalAlpha=.6*s0;cx.fill();cx.globalAlpha=s0;
-cx.beginPath();[g.rw1=rw1,rw0].forEach(r=>{circ(r).forEach((p,i)=>{const s=P(p[0],p[1],g.zr);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath()});cx.fillStyle=mut;cx.globalAlpha=.75*s0;cx.fill('evenodd');cx.globalAlpha=1;
-/* centre lines */
-const cu=ee(u(0)),L=g.gr*.9*cu;line([-L,0],[L,0],g.zr+2,weld,1.5,[10,4,2,4]);line([0,-L],[0,L],g.zr+2,weld,1.5,[10,4,2,4]);
-if(T<ST[1]+.01)txt('centre lines',L*.8,-g.gr*.04,g.zr+2,weld);
-/* plates */
-const n=g.pcs.length,uL=T<ST[1]?0:u(1);const settled=[],fall=[];
-g.pcs.forEach((p,k)=>{if(T<ST[1])return;const s=k/(n+.8),pr=cl((uL-s)/(1.8/(n+.8)));if(pr<=0)return;(pr>=1?settled:fall).push([p,pr])});
-const si=T>=ST[4],cut=u(4),offc=T<ST[4]+STG[4][2]&&T>=0,th=cut*6.2832;
-const draw1=(p,pr)=>{const z=p.z+(1-ee(pr))*g.rb*.5,a=Math.min(1,pr*3);
- if(T<ST[4]){plate(p.big,z,steel,ink,0,a)}
- else if(T<ST[4]+STG[4][2]){cx.save();cx.beginPath();const w=[[0,0]];for(let i=0;i<=40;i++){const t=th+(6.2832-th)*i/40;w.push([(g.rc+600)*Math.cos(t),(g.rc+600)*Math.sin(t)])}w.forEach((q2,i)=>{const s=P(q2[0],q2[1],z);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath();cx.clip();plate(p.big,z,steel,ink,.25,a);cx.restore();plate(p.fin,z,steel,ink,0,a)}
- else plate(p.fin,z,steel,ink,0,a)};
-settled.sort((p,q2)=>p[0].z-q2[0].z||p[0].o-q2[0].o).forEach(x=>draw1(x[0],x[1]));fall.forEach(x=>draw1(x[0],x[1]));
-/* tack */
-const tk=T<ST[2]?0:ee(u(2));if(tk>0)g.tacks.slice(0,Math.ceil(g.tacks.length*tk)).forEach(t=>{const s=P(t[0],t[1],t[2]+g.tv*.3);cx.beginPath();cx.arc(s[0],s[1],3,0,7);cx.fillStyle='#ffd24a';cx.fill();cx.strokeStyle=ink;cx.lineWidth=.8;cx.stroke()});
-/* weld */
-const wp=T<ST[3]?0:u(3)*g.Lw,tp=T<ST[6]?0:u(6)*g.Lw;let torches=[];
-g.seams.forEach(s=>{const f=cl((wp-s.c0)/s.len);if(f<=0)return;const m=[(s.a[0]+s.b[0])/2,(s.a[1]+s.b[1])/2],a=[m[0]+(s.a[0]-m[0])*f,m[1]+(s.a[1]-m[1])*f],b=[m[0]+(s.b[0]-m[0])*f,m[1]+(s.b[1]-m[1])*f];line(a,b,s.z,weld,3.2);if(f<1&&T<ST[4]){torches.push([a,s.z],[b,s.z])}
- const ft=cl((tp-s.c0)/s.len);if(ft>0){const e=[s.a[0]+(s.b[0]-s.a[0])*ft,s.a[1]+(s.b[1]-s.a[1])*ft];line(s.a,e,s.z+1,ok,3.6);if(ft<1&&T<ST[6]+STG[6][2]){const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,w=g.rb*.12,h=g.rb*.07,bh=g.rb*.07,c=[e[0],e[1]],q1=[c[0]-ux*w-uy*h,c[1]-uy*w+ux*h],q2=[c[0]+ux*w-uy*h,c[1]+uy*w+ux*h],q3=[c[0]+ux*w+uy*h,c[1]+uy*w-ux*h],q4=[c[0]-ux*w+uy*h,c[1]-uy*w-ux*h],z=s.z+g.tv*.4;path([q1,q2,q3,q4],z);cx.strokeStyle=ink;cx.lineWidth=1.5;cx.stroke();[q1,q2,q3,q4].forEach(v=>line(v,v,z,ink,0));[q1,q2,q3,q4].forEach(v=>{const A=P(v[0],v[1],z),B=P(v[0],v[1],z+bh);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.strokeStyle=ink;cx.lineWidth=1.5;cx.stroke()});path([q1,q2,q3,q4],z+bh);cx.fillStyle='rgba(120,190,255,.45)';cx.fill();cx.stroke()}}});
-torches.forEach((t,i)=>torch(t[0][0],t[0][1],t[1],i));
-/* cut */
-const zt=g.zr+g.tv*1.2+g.pcs.reduce((m,p)=>Math.max(m,p.z),0)-g.zr-g.tv;
-if(T>=ST[4]){const th2=T<ST[5]?th:6.2832;if(th2>0){cx.beginPath();for(let i=0;i<=80;i++){const t=th2*i/80,s=P(g.rb*Math.cos(t),g.rb*Math.sin(t),zt);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])}cx.strokeStyle=weld;cx.lineWidth=2.5;cx.stroke()}
- if(cut<1&&cut>0)torch(g.rb*Math.cos(th),g.rb*Math.sin(th),zt,3);if(T>=ST[4]+STG[4][2]*.5)txt('bottom OD '+Math.round(g.rb*2)+' mm',0,-g.rb-750,g.zr,ink)}
-/* shell circle */
-if(T>=ST[5]){const a=T<ST[6]?ee(u(5))*6.2832:6.2832,zs=zt+g.tv*.2;cx.beginPath();for(let i=0;i<=80;i++){const t=a*i/80,s=P(g.ro*Math.cos(t),g.ro*Math.sin(t),zs);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])}cx.setLineDash([8,4]);cx.strokeStyle=ink;cx.lineWidth=2;cx.stroke();cx.setLineDash([]);
- if(a<6.28)line([0,0],[g.ro*Math.cos(a),g.ro*Math.sin(a)],zs,mut,1.2);const c0=P(0,0,zs);cx.beginPath();cx.arc(c0[0],c0[1],4,0,7);cx.fillStyle=ink;cx.fill();
- if(u(5)>.8||T>=ST[6]){line([g.ro,0],[g.rb,0],zs,weld,4);txt('projection '+g.bp+' mm',g.rb+g.gr*.12,0,zs,weld);txt('shell OD '+Math.round(g.ro*2)+' mm',0,g.ro*.45,zs,ink)}}
-/* title */
-const si2=Math.min(STG.length-1,ST.findIndex((s,i)=>T<s+STG[i][2]));const idx=si2<0?STG.length-1:si2;cx.font='700 15px system-ui,sans-serif';cx.textAlign='left';cx.fillStyle=ink;cx.fillText((idx+1)+'/'+STG.length+'  '+STG[idx][0],12,22);
-if(idx!=cur){cur=idx;lis.forEach((l,i)=>{l.classList.toggle('on',i==idx);l.classList.toggle('done',i<idx)})}
-q('#bfs').value=Math.round(T/TT*1000);
-const pc=Math.round(u(idx)*100);q('#bfo').innerHTML=[`Bottom OD ${Math.round(g.rb*2)} mm · PL ${g.bt} mm`,`${g.pcs.length} plates · lap ${Math.round(g.lap)} mm`,`${g.seams.length} lap seams · ${(g.Lw/1000).toFixed(1)} m of weld`,`${STG[idx][0]} ${pc}%`].map(x=>`<span>${x}</span>`).join('');dirty=false}
-function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(play&&T<TT){T=Math.min(TT,T+dt);dirty=true;if(T>=TT){play=false;q('#bfp').textContent='▶ Play'}}if((dirty||play)&&!root.hidden)draw();requestAnimationFrame(loop)}
-const reb=()=>{try{G=geo();dirty=true}catch(e){console.error(e)}};reb();
-q('#bfp').onclick=()=>{if(T>=TT)T=0;play=!play;q('#bfp').textContent=play?'❚❚ Pause':'▶ Play';dirty=true};
-q('#bfr').onclick=()=>{T=0;play=true;q('#bfp').textContent='❚❚ Pause';dirty=true};
-q('#bfv').onclick=()=>{cam.yaw=-.6;cam.pit=.95;dirty=true};
-q('#bfs').oninput=e=>{T=+e.target.value/1000*TT;dirty=true};
-lis.forEach((l,i)=>{const f=()=>{T=ST[i]+.01;dirty=true};l.onclick=f;l.onkeydown=e=>e.key=='Enter'&&f()});
-let dg=false,lx=0,ly=0;cv.onpointerdown=e=>{dg=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};cv.onpointermove=e=>{if(!dg)return;cam.yaw+=(e.clientX-lx)*.008;cam.pit=cl(cam.pit+(e.clientY-ly)*.006,.2,1.5);lx=e.clientX;ly=e.clientY;dirty=true};cv.onpointerup=cv.onpointercancel=()=>{dg=false;cv.style.cursor='grab'};
-['tk_d','tk_bt','tk_bp','tk_pl','tk_tdr'].forEach(id=>q('#'+id).addEventListener('change',reb));q('#tk_run').addEventListener('click',reb);q('#tk_rst').addEventListener('click',()=>setTimeout(reb,0));
-addEventListener('resize',()=>dirty=true);new MutationObserver(()=>dirty=true).observe(document.documentElement,{attributes:true});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){play=false;T=TT;q('#bfp').textContent='▶ Play'}
-requestAnimationFrame(loop)}
-/* ---- shell assembly and fit-up: 3D animation ---- */
-const SHC=`<div class="card" id="shcard"><h2>Shell assembly and fit-up · 3D animation</h2><p class="note" style="margin:0 0 8px">How the shell goes up on the finished bottom: guide blocks, erecting course 1, fitting and welding the vertical seams, fitting course 2 on clips and wedges, then repeating up the tank. Drawn from your diameter, course heights and plate length. Drag to turn it, or click a step.</p>
-<div class="row"><div><canvas id="sw_c" class="stage" style="width:100%;display:block;touch-action:none;cursor:grab" role="img" aria-label="3D animation of storage tank shell assembly and fit-up"></canvas>
-<div class="ctrl"><button class="btn go" id="sw_p">❚❚ Pause</button><button class="btn" id="sw_r">↺ Replay</button><button class="btn" id="sw_v">Reset view</button><input type="range" id="sw_s" min="0" max="1000" value="0" aria-label="Animation position"></div><div class="spec" id="sw_o"></div></div>
-<div><ol class="steps" id="sw_l"></ol></div></div>
-<p class="note">Plate thickness, gaps, clips and wedges are exaggerated so they can be seen. Plate count per course comes from the plate length you entered; real plans, sequence and limits come from your drawings, WPS and the API 650 edition in force. Peaking, banding, plumb and roundness limits are in the tolerance table below.</p></div>`;
-function shInit(){
-const cv=q('#sw_c'),cx=cv.getContext('2d'),ee=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),TP=6.2832;
-const STG=[['Set out the shell circle','Scribe the shell circle from the centre on the finished bottom. Weld guide blocks (stop angles) on the outside of the circle, about every half plate, to hold the first course on the line.',3],
-['Erect course 1','Rolled plates are lifted one at a time and stood against the guide blocks. Brace each plate plumb with a temporary support until the next one is in. Leave an open gap at each vertical seam for fit-up.',6],
-['Fit up the vertical seams','Close each seam to the root gap in the WPS (about 3 mm) with strongbacks, pins and wedges. Line up the plate faces, then check peaking with a 900 mm sweep board before and after tacking.',5],
-['Weld the vertical seams','Weld opposite seams at the same time so shrinkage is balanced, from the bottom up, back-stepping. Take the strongbacks off as the weld passes them and back-gouge before the second side.',7],
-['Fit up course 2','Weld fit-up clips (lugs) on the top edge of course 1 about every metre. Lower each plate of course 2 onto the clips, offset its vertical seams from the course below (API 650: at least 5 × thickness), then drive the wedges to set the root gap and align the plates. Tack every 300 to 500 mm.',8],
-['Weld course 2','Weld the vertical seams of course 2 first, then the horizontal seam with two welders going the same way round the tank from opposite starting points.',6],
-['Build up the courses','Repeat the cycle for each remaining course: erect, fit up, tack, weld the vertical seams, then the horizontal seam. Check plumb and roundness as you go.',7],
-['Weld shell to bottom','Weld the shell-to-bottom joint inside and outside with welders opposite each other going the same direction. Then do the final checks: plumb, roundness at 0.3 m, peaking and banding.',5]];
-const ST=[];let tt=0;STG.forEach(s=>{ST.push(tt);tt+=s[2]});const TT=tt;
-q('#sw_l').innerHTML=STG.map((s,i)=>`<li tabindex="0"><b>${i+1}. ${s[0]}</b>${s[1]}</li>`).join('');
-const lis=[...q('#sw_l').children];
-let G,T=0,play=true,dirty=true,last=0,W=600,H=432,DPR=1,K=.1,CX=0,CY=0,cur=-1,Q=[];const cam={yaw:-.6,pit:.78};
-function sgeo(){const g=id=>+q('#'+id).value,D=g('tk_d')||6200,bt=g('tk_bt')||10,bp=g('tk_bp')||50,pl=g('tk_pl')||6000,hs=String(q('#tk_courses').value).split(',').map(Number).filter(x=>x>0),tl=String(q('#tk_tdr').value).split(',').map(Number);if(!hs.length)hs.push(1500);const nc=hs.length,R=D/2,t1=tl[0]||6,ro=R+t1,rb=ro+bp,rO=R+rb*.012,np=cl(Math.ceil(TP*ro/pl),3,48),zr=rb*.04,tv=rb*.012,zs=zr+tv,hg=rb*.012;let z=zs;const hh=hs.map((h,i)=>{const a=z+i*hg;z+=h;return[a,a+h]});return{D,bt,bp,R,ro,rb,rO,np,nc,zr,tv,zs,hg,gapV:rb*.014,hs,hh,h0:hs[0],h1:hs[1]||0,Ht:z-zs+(nc-1)*hg,gr:rb+1400,tx:rO-R}}
-function fit(){const r=cv.getBoundingClientRect();if(r.width<10)return false;const d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width),h=Math.round(w*.78);if(cv.width!=w*d||cv.height!=h*d||cv.style.height!=h+'px'){cv.width=w*d;cv.height=h*d;cv.style.height=h+'px'}W=w;H=h;DPR=d;return true}
-const col=n=>getComputedStyle(cv).getPropertyValue(n).trim()||'#888';
-const shd=(c,s)=>{cx.fillStyle=c;const h=cx.fillStyle;if(h[0]!='#')return c;const n=parseInt(h.slice(1),16);return`rgb(${(n>>16&255)*(1-s)|0},${(n>>8&255)*(1-s)|0},${(n&255)*(1-s)|0})`};
-function P(x,y,z){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),xr=x*c-y*s,yr=x*s+y*c,cp=Math.cos(cam.pit),sp=Math.sin(cam.pit);return[CX+xr*K,CY-(z*cp+yr*sp)*K]}
-const dep=(x,y,z)=>(x*Math.sin(cam.yaw)+y*Math.cos(cam.yaw))*Math.cos(cam.pit)-z*Math.sin(cam.pit);
-function path(pts,z){cx.beginPath();pts.forEach((p,i)=>{const s=P(p[0],p[1],z);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath()}
-function circ(r,n=96){const a=[];for(let i=0;i<n;i++){const t=i/n*TP;a.push([r*Math.cos(t),r*Math.sin(t)])}return a}
-function qd(pts,fill,shade,a){const m=[0,0,0];pts.forEach(p=>{m[0]+=p[0];m[1]+=p[1];m[2]+=p[2]});Q.push({k:0,d:dep(m[0]/pts.length,m[1]/pts.length,m[2]/pts.length),pts,fill,shade,a:a==null?1:a})}
-function ql(a,b,c,w,bias){Q.push({k:1,d:dep((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2)-(bias||80),a,b,c,w})}
-function panel(r,a0,a1,z0,z1,dz,al){const ns=Math.max(3,Math.ceil((a1-a0)/.12)),sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),pt=(a,rr,z)=>[rr*Math.cos(a),rr*Math.sin(a),z+dz],ink=col('--ink'),steel=col('--steel');
-for(let s=0;s<ns;s++){const aa=a0+(a1-a0)*s/ns,bb=a0+(a1-a0)*(s+1)/ns,am=(aa+bb)/2,f=-(Math.cos(am)*sy+Math.sin(am)*cy);qd([pt(aa,r,z0),pt(bb,r,z0),pt(bb,r,z1),pt(aa,r,z1)],steel,f>0?.06+.3*(1-f):.34,al);qd([pt(aa,r,z1),pt(bb,r,z1),pt(bb,G.R,z1),pt(aa,G.R,z1)],steel,.02,al)}
-[a0,a1].forEach(a=>ql(pt(a,r+2,z0),pt(a,r+2,z1),ink,1.2,5))}
-function box(r,ang,z,w,d,h,fill){const ca=Math.cos(ang),sa=Math.sin(ang),pt=(u,v,zz)=>[(r+v)*ca-u*sa,(r+v)*sa+u*ca,zz],c=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];for(let i=0;i<4;i++){const A=c[i],B=c[(i+1)%4];qd([pt(A[0],A[1],z),pt(B[0],B[1],z),pt(B[0],B[1],z+h),pt(A[0],A[1],z+h)],fill,.28)}qd(c.map(p=>pt(p[0],p[1],z+h)),fill,0)}
-function txt(s,x,y,z,c){const p=P(x,y,z);cx.font='600 13px system-ui,sans-serif';cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle=col('--bg');cx.strokeText(s,p[0],p[1]);cx.fillStyle=c;cx.fillText(s,p[0],p[1])}
-function torch(x,y,z,k){const g=G,A=P(x,y,z),B=P(x+g.rb*.05,y-g.rb*.05,z+g.rb*.16);cx.beginPath();cx.moveTo(B[0],B[1]);cx.lineTo(A[0],A[1]);cx.strokeStyle=col('--ink');cx.lineWidth=4;cx.stroke();cx.beginPath();cx.arc(A[0],A[1],10,0,7);cx.fillStyle='rgba(255,120,0,.35)';cx.fill();cx.beginPath();cx.arc(A[0],A[1],4,0,7);cx.fillStyle='#ffe27a';cx.fill();cx.strokeStyle='#ffb020';cx.lineWidth=1.5;for(let i=0;i<5;i++){const a=T*30+i*1.9+k,l=8+6*Math.abs(Math.sin(a*1.7));cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(A[0]+Math.cos(a)*l,A[1]-Math.abs(Math.sin(a))*l);cx.stroke()}}
-const u=i=>cl((T-ST[i])/STG[i][2]);
-function draw(){if(!fit())return;const g=G,steel=col('--steel'),ink=col('--ink'),weld=col('--weld'),ok=col('--ok'),mut=col('--mut'),ln=col('--line'),np=g.np,span=TP/np,cp=Math.cos(cam.pit),sp=Math.sin(cam.pit),sy=Math.sin(cam.yaw),cyw=Math.cos(cam.yaw),nc=g.nc,M=nc-2,GP=Math.ceil(np/2);
-cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';Q=[];
-let hc=g.h0;if(T>=ST[4])hc+=g.h1*ee(cl(u(4)*1.5));if(T>=ST[6])hc=g.h0+g.h1+(g.Ht-g.h0-g.h1)*ee(u(6));if(T>=ST[7])hc=g.Ht;
-const he=(hc*cp+2*g.gr*sp)/2*1.08;K=Math.min(W*.47/g.gr,H*.46/he);CX=W/2;CY=H/2+hc*cp*K/2+10;
-/* ground, ringwall, sand, bottom */
-cx.globalAlpha=.5;path(circ(g.gr),0);cx.fillStyle=ln;cx.fill();cx.globalAlpha=1;
-const rw0=g.R-200,rw1=g.R+400,N=96;for(let i=0;i<N;i++){const a=i/N*TP,b=(i+1)/N*TP,A=P(rw1*Math.cos(a),rw1*Math.sin(a),g.zr),B=P(rw1*Math.cos(b),rw1*Math.sin(b),g.zr),A2=P(rw1*Math.cos(a),rw1*Math.sin(a),0),B2=P(rw1*Math.cos(b),rw1*Math.sin(b),0);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.lineTo(B2[0],B2[1]);cx.lineTo(A2[0],A2[1]);cx.closePath();cx.fillStyle=shd(mut,.3);cx.fill()}
-cx.beginPath();[rw1,rw0].forEach(r=>{circ(r).forEach((p,i)=>{const s=P(p[0],p[1],g.zr);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath()});cx.fillStyle=mut;cx.globalAlpha=.75;cx.fill('evenodd');cx.globalAlpha=1;
-path(circ(g.rb),g.zs);cx.fillStyle=shd(steel,.1);cx.fill();cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke();
-/* shell circle scribe */
-const a0=T<ST[1]?ee(u(0))*TP:TP;if(a0>0){cx.beginPath();for(let i=0;i<=80;i++){const t=a0*i/80,s=P(g.ro*Math.cos(t),g.ro*Math.sin(t),g.zs+2);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])}cx.setLineDash([8,4]);cx.strokeStyle=weld;cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
-/* guide blocks */
-const ngb=2*np,vg=T<ST[0]?0:Math.ceil(ngb*(T>=ST[1]?1:cl((u(0)-.35)/.65)));for(let k=0;k<vg;k++)box(g.rO+g.rb*.014,(k+.5)*TP/ngb,g.zs,g.rb*.03,g.rb*.014,g.rb*.03,'#ffd24a');
-/* gap, drops */
-const ga=(T<ST[2]?2.2:T<ST[3]?2.2-1.2*ee(u(2)):1)*g.gapV/g.rO;
-const prog=(c,j)=>{const L=1.8/(np+.8);if(c==0){if(T<ST[1])return 0;if(T>=ST[2])return 1;return cl((u(1)-j/(np+.8))/L)}if(c==1){if(T<ST[4])return 0;if(T>=ST[5])return 1;return cl((cl(u(4)/.6)-j/(np+.8))/L)}if(T<ST[6])return 0;if(T>=ST[7])return 1;return cl((u(6)-(c-2)/(M+.5))/(1.5/(M+.5)))};
-const wdg=ee(cl((u(4)-.6)/.3)),ex1=T<ST[4]||T>=ST[5]?0:g.hg*3*(1-wdg),cranes=[],torches=[],seamZ=c=>(g.hh[c][1]+(g.hh[c+1]?g.hh[c+1][0]:g.hh[c][1]))/2;
-const fV=(c,j)=>{if(c==0){if(T<ST[3])return 0;if(T>=ST[4])return 1;return cl(u(3)*GP-(j%GP))}if(c==1){if(T<ST[5])return 0;if(T>=ST[6])return 1;return cl(u(5)/.45*GP-(j%GP))}return cl((prog(c,j)-.6)/.4)};
-for(let c=0;c<nc;c++){const off=(c%2)*span/2,z0=g.hh[c][0],z1=g.hh[c][1],ex=c==1?ex1:0,dH=g.hs[c]*.9+g.rb*.3;
- for(let j=0;j<np;j++){const pr=prog(c,j);if(pr<=0)continue;const dz=(1-ee(pr))*dH+ex,al=Math.min(1,pr*3),pa=off+j*span+ga/2,pb=off+(j+1)*span-ga/2;panel(g.rO,pa,pb,z0,z1,dz,al);if(pr<1){const am=(pa+pb)/2;cranes.push([g.rO*Math.cos(am),g.rO*Math.sin(am),z1+dz])}
-  const f=fV(c,j),th=off+j*span,x=(g.rO+5)*Math.cos(th),y=(g.rO+5)*Math.sin(th);if(f>0&&prog(c,j)>=1&&prog(c,(j+np-1)%np)>=1){const zt=z0+ex+(z1-z0)*f;ql([x,y,z0+ex],[x,y,zt],weld,3.4,60);if(f<1)torches.push([x,y,zt])}}}
-/* strongbacks, peaking board */
-const fv0=j=>fV(0,j);let bj=0,bf=-9;for(let j=0;j<np;j++){const f=-(Math.cos(j*span)*sy+Math.sin(j*span)*cyw);if(f>bf){bf=f;bj=j}}
-const sbShow=(c,j,t)=>{const th=(c%2)*span/2+j*span,z0=g.hh[c][0]+(c==1?ex1:0),h=g.hs[c];[.22,.78].forEach(k=>{box(g.rO+g.rb*.008,th,z0+h*k,g.rb*.05,g.rb*.012,g.rb*.014,'#9aa7b4');box(g.rO+g.rb*.008,th+g.rb*.03/g.rO,z0+h*k,g.rb*.012,g.rb*.016,g.rb*.02,'#ff8a1f')})};
-if(T>=ST[2]&&T<ST[4]){for(let j=0;j<np;j++){if(u(2)*1.3*np>j||T>=ST[3])if(fv0(j)<.55&&prog(0,j)>=1)sbShow(0,j)}}
-if(T>=ST[4]&&T<ST[6])for(let j=0;j<np;j++)if(fV(1,j)<.55&&prog(1,j)>=1&&prog(1,(j+np-1)%np)>=1)sbShow(1,j);
-if(T>=ST[2]+STG[2][2]*.55&&T<ST[3]){const th=bj*span,zb=g.hh[0][0]+g.hs[0]*.5,r=g.rO+g.rb*.02;for(let i=0;i<8;i++){const a=th+(-450+900*i/8)/g.rO,b=th+(-450+900*(i+1)/8)/g.rO;ql([r*Math.cos(a),r*Math.sin(a),zb],[r*Math.cos(b),r*Math.sin(b),zb],ink,5,300)}}
-/* fit-up lugs + tack dots (course 1 top edge) */
-if(T>=ST[4]&&T<ST[6]){const nl=np*3,vl=Math.ceil(nl*(T>=ST[5]?1:cl(u(4)/.25))),zt=g.hh[0][1];for(let k=0;k<vl;k++){const a=(k+.3)*TP/nl;box(g.rO+g.rb*.008,a,zt-g.rb*.05,g.rb*.018,g.rb*.014,g.rb*.04,'#9aa7b4');box(g.rO+g.rb*.008,a,zt-g.rb*.012,g.rb*.012,g.rb*.02,g.rb*.026,'#ff8a1f')}
- const tkn=8*np,vt=Math.ceil(tkn*(T>=ST[5]?1:cl((u(4)-.85)/.15))),zz=seamZ(0);for(let k=0;k<vt;k++){const a=k*TP/tkn,r=g.rO+4;ql([r*Math.cos(a),r*Math.sin(a),zz],[r*Math.cos(a)+1,r*Math.sin(a),zz],'#ffd24a',5,120)}}
-/* horizontal and base welds */
-const arcW=(r,z,a,b,c)=>{const n=Math.max(2,Math.ceil((b-a)/.1));for(let i=0;i<n;i++){const s=a+(b-a)*i/n,e=a+(b-a)*(i+1)/n;ql([r*Math.cos(s),r*Math.sin(s),z],[r*Math.cos(e),r*Math.sin(e),z],c,3.4,60)}};
-const ring=(r,z,hp)=>{if(hp<=0)return;arcW(r,z,0,Math.PI*hp,weld);arcW(r,z,Math.PI,Math.PI+Math.PI*hp,weld);if(hp<1)[0,Math.PI].forEach(o=>torches.push([r*Math.cos(o+Math.PI*hp),r*Math.sin(o+Math.PI*hp),z]))};
-ring(g.rO+4,seamZ(0),T<ST[5]?0:T>=ST[6]?1:cl((u(5)-.5)/.45));
-for(let c=1;c<nc-1;c++){const p=prog(c+1,0);if(p>=.85)ring(g.rO+4,seamZ(c),1)}
-ring(g.rO+6,g.zs+3,T<ST[7]?0:T>=ST[7]+STG[7][2]?1:ee(u(7)));
-/* draw sorted */
-Q.sort((a,b)=>b.d-a.d);Q.forEach(it=>{cx.globalAlpha=it.a==null?1:it.a;if(it.k){const A=P(...it.a),B=P(...it.b);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.strokeStyle=it.c;cx.lineWidth=it.w;cx.stroke()}else{cx.beginPath();it.pts.forEach((p,i)=>{const s=P(p[0],p[1],p[2]);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath();const f=shd(it.fill,it.shade);cx.fillStyle=f;cx.fill();cx.strokeStyle=f;cx.lineWidth=.8;cx.stroke()}});cx.globalAlpha=1;
-cranes.forEach(c=>{const A=P(c[0],c[1],c[2]),B=P(c[0],c[1],c[2]+g.rb*.5);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.strokeStyle=ink;cx.lineWidth=1.5;cx.stroke();cx.beginPath();cx.arc(B[0],B[1],4,0,7);cx.fillStyle=ink;cx.fill()});
-torches.forEach((t,i)=>torch(t[0],t[1],t[2],i));
-/* labels */
-if(T<ST[1]&&u(0)>.9)txt('shell OD '+Math.round(g.ro*2)+' mm',0,0,g.zs+2,weld);
-if(T>=ST[0]&&T<ST[1]&&vg>2){txt('guide blocks',(g.rO+g.rb*.2)*Math.cos(.5*TP/ngb),(g.rO+g.rb*.2)*Math.sin(.5*TP/ngb),g.zs,mut)}
-if(T>=ST[2]&&T<ST[3]){const th=bj*span,r=g.rO+g.rb*.12;txt('root gap ≈ 3 mm, strongback + wedge',r*Math.cos(th),r*Math.sin(th),g.hh[0][1]+g.rb*.04,ink);if(u(2)>.55)txt('peaking board 900 mm',r*Math.cos(th),r*Math.sin(th),g.hh[0][0]+g.hs[0]*.5,weld)}
-if(T>=ST[4]&&T<ST[5]){const th=.4,r=g.rO+g.rb*.12;txt('fit-up clip + wedge',r*Math.cos(th),r*Math.sin(th),g.hh[0][1],ink);if(u(4)>.3)txt('course 2 seams offset from course 1',0,-g.rO-g.rb*.1,g.hh[0][1]+g.hs[1]+g.rb*.05,weld)}
-if(T>=ST[6]&&T<ST[7]&&M>0){const m=Math.min(M,Math.floor(u(6)*(M+.5))+1)+2;txt('course '+Math.min(m,nc)+' of '+nc,0,-g.rO-g.rb*.15,g.zs,weld)}
-if(T>=ST[7]+STG[7][2]*.6)txt('check plumb, roundness, peaking, banding',0,-g.rO-g.rb*.15,g.zs,ok);
-/* title and readouts */
-const si=ST.findIndex((s,i)=>T<s+STG[i][2]),idx=si<0?STG.length-1:si;cx.font='700 15px system-ui,sans-serif';cx.textAlign='left';cx.fillStyle=ink;cx.fillText((idx+1)+'/'+STG.length+'  '+STG[idx][0],12,22);
-if(idx!=cur){cur=idx;lis.forEach((l,i)=>{l.classList.toggle('on',i==idx);l.classList.toggle('done',i<idx)})}
-q('#sw_s').value=Math.round(T/TT*1000);
-q('#sw_o').innerHTML=[`Shell OD ${Math.round(g.ro*2)} mm`,`${np} plates per course · ${nc} courses`,`Height ${(sum(g.hs)/1000).toFixed(1)} m`,`${STG[idx][0]} ${Math.round(u(idx)*100)}%`].map(x=>`<span>${x}</span>`).join('');dirty=false}
-function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(play&&T<TT){T=Math.min(TT,T+dt);dirty=true;if(T>=TT){play=false;q('#sw_p').textContent='▶ Play'}}if((dirty||play)&&!root.hidden)draw();requestAnimationFrame(loop)}
-const reb=()=>{try{G=sgeo();dirty=true}catch(e){console.error(e)}};reb();
-q('#sw_p').onclick=()=>{if(T>=TT)T=0;play=!play;q('#sw_p').textContent=play?'❚❚ Pause':'▶ Play';dirty=true};
-q('#sw_r').onclick=()=>{T=0;play=true;q('#sw_p').textContent='❚❚ Pause';dirty=true};
-q('#sw_v').onclick=()=>{cam.yaw=-.6;cam.pit=.78;dirty=true};
-q('#sw_s').oninput=e=>{T=+e.target.value/1000*TT;dirty=true};
-lis.forEach((l,i)=>{const f=()=>{T=ST[i]+.01;dirty=true};l.onclick=f;l.onkeydown=e=>e.key=='Enter'&&f()});
-let dg=false,lx=0,ly=0;cv.onpointerdown=e=>{dg=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};cv.onpointermove=e=>{if(!dg)return;cam.yaw+=(e.clientX-lx)*.008;cam.pit=cl(cam.pit+(e.clientY-ly)*.006,.2,1.5);lx=e.clientX;ly=e.clientY;dirty=true};cv.onpointerup=cv.onpointercancel=()=>{dg=false;cv.style.cursor='grab'};
-['tk_d','tk_bt','tk_bp','tk_pl','tk_tdr','tk_courses'].forEach(id=>q('#'+id).addEventListener('change',reb));q('#tk_run').addEventListener('click',reb);q('#tk_rst').addEventListener('click',()=>setTimeout(reb,0));
-addEventListener('resize',()=>dirty=true);new MutationObserver(()=>dirty=true).observe(document.documentElement,{attributes:true});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){play=false;T=TT;q('#sw_p').textContent='▶ Play'}
-requestAnimationFrame(loop)}
-/* ---- Tekla Structures 2020: 3D model export (Open API macro built from the nesting / DXF layout) ---- */
+/* ---- Tekla Structures 2020 to 2024: 3D model export (Open API macro built from the nesting / DXF layout, drawings and roof / stair data) ---- */
 function teklaClip(xa,xb,ya,yb,Rr){const ym=ya*yb>0?Math.min(Math.abs(ya),Math.abs(yb)):0,xm=Math.sqrt(Math.max(Rr*Rr-ym*ym,0));xa=Math.max(xa,-xm);xb=Math.min(xb,xm);if(xb-xa<1)return null;const NN=12,top=[],bt=[];for(let i=0;i<=NN;i++){const x=xa+(xb-xa)*i/NN,h=Math.sqrt(Math.max(Rr*Rr-x*x,0));top.push([x,Math.min(yb,h)]);bt.push([x,Math.max(ya,-h)])}
 const all=top.concat(bt.reverse()),out=[];all.forEach(p=>{const l=out[out.length-1];if(!l||Math.hypot(p[0]-l[0],p[1]-l[1])>.5)out.push(p)});while(out.length>2&&Math.hypot(out[0][0]-out[out.length-1][0],out[0][1]-out[out.length-1][1])<=.5)out.pop();return out.length>2?out:null}
 function teklaData(I,R,N){const n=I.courses.length,Rin=I.d/2,ta=R.ta,PW=I.pw||1500,PL=I.pl||6000,H=sum(I.courses);
@@ -2571,7 +2502,14 @@ const Rb=Rin+ta[0]+I.bp,bot=[],ed=[-Rb];while(ed[ed.length-1]+PW<Rb)ed.push(ed[e
 for(let i=0;i<ed.length-1;i++){const a=ed[i],b=ed[i+1],y=a<=0&&b>=0?0:Math.min(Math.abs(a),Math.abs(b)),ch=2*Math.sqrt(Math.max(0,Rb*Rb-y*y)),k=Math.max(1,Math.ceil(ch/PL)),len=ch/k;
 for(let j=0;j<k;j++){const pts=teklaClip(-ch/2+j*len,-ch/2+(j+1)*len,a,b,Rb);if(pts)bot.push({m:'BS'+String(i+1).padStart(2,'0')+(k>1?'-'+(j+1):''),t:R.tb,pts})}}
 const hl=new Map(N.hl.map(h=>[h.m,h.pc])),noz=nzList(I,R).map(x=>({m:x.m,d:x.d,loc:x.loc,od:x.od,an:x.an,el:x.el,pr:x.pr,ci:x.ci+1,t:x.t,cl:!!x.cl,pad:!!x.pad,Dp:x.Dp,tp:x.tp,pc:hl.get(x.m)||''}));
-return{shell,bot,noz,H,Rin,rise:R.rise,rt:R.rt,rOut:Rin+ta[n-1],anch:{n:I.na,d:I.ad,a0:I.a0,r:Rin+ta[0]+120}}}
+/* top angle size from the input (same reading as the construction detail) */
+const nu=(String(I.ta||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number),tl=nu[0]||65,tl2=nu.length>=3?nu[1]:tl,tt=nu.length>=3?nu[2]:(nu[1]||6);
+/* roof structure: same rafter count, centre ring and channel size as the roof structure drawing */
+const nr=Math.max(8,2*Math.ceil(Math.PI*I.d/1700/2)),Dc=I.d>12000?900:690,rc=Dc/2,Lh=Rin-rc,rmm=(Rin+rc)/2,sp=2*Math.PI*rmm/1000/nr,w=1.2+.077*R.rt+.15,Mm=w*sp*Math.pow(Lh/1000,2)/8,Zr=Mm*7.09,sel=UPN.find(u=>u[0]>=100&&u[1]>=Zr)||UPN[UPN.length-1];
+/* handrail and helical stairway: same radius, start angle, riser count as the handrail and stairway drawings */
+const ao=+I.s0||0,stn=Math.ceil(H/200);
+return{shell,bot,noz,H,Rin,tb:R.tb,bp:I.bp,rise:R.rise,rt:R.rt,rOut:Rin+ta[n-1],anch:{n:I.na,d:I.ad,a0:I.a0,r:Rin+ta[0]+120},
+topA:{a:tl,b:tl2,t:tt,nm:String(I.ta||'')},raf:{n:nr,h:sel[0],ring:Dc},rail:{r:Rin+ta[n-1]+30,ao},stair:{n:stn,rc:Rin+ta[0]+400,s0:ao,rs:H/stn}}}
 const TEKLA_CS=`public static class PetroPowerTank
 {
     class Sh { public string M; public int C; public double T, H, Z, A0, A1;
@@ -2582,18 +2520,41 @@ const TEKLA_CS=`public static class PetroPowerTank
         public Nz(string m, string d, string loc, double od, double an, double el, double pr, int c, double t, bool cl, bool pad, double dp, double tp, string pc)
         { M = m; D = d; Loc = loc; Od = od; An = an; El = el; Pr = pr; C = c; T = t; Cl = cl; Pad = pad; Dp = dp; Tp = tp; Pc = pc; } }
 
-    static double OX; static string Tag; static int ok, bad;
+    const double DEG = Math.PI / 180.0;
+    static double OX; static string Tag; static int ok, bad; static string firstErr = "";
+    static bool edgeChecked; static int edgeCfg;
+    static List<Part> roofPlates = new List<Part>();
 
     static string F(double v) { return v.ToString("0.###", CultureInfo.InvariantCulture); }
     // polar point: angle in degrees clockwise from +Y (same convention as the petroPower drawings)
-    static Point Pol(double r, double ang, double z) { double a = ang * Math.PI / 180.0; return new Point(OX + r * Math.Sin(a), r * Math.Cos(a), z); }
+    static Point Pol(double r, double ang, double z) { double a = ang * DEG; return new Point(OX + r * Math.Sin(a), r * Math.Cos(a), z); }
     static Point Xyz(double x, double y, double z) { return new Point(OX + x, y, z); }
+    // point on the tangent line at angle an: radial distance r, sideways offset tOff
+    static Point Q(double an, double r, double tOff, double z)
+    {
+        double a = an * DEG;
+        return new Point(OX + r * Math.Sin(a) + tOff * Math.Cos(a), r * Math.Cos(a) - tOff * Math.Sin(a), z);
+    }
     static void Ins(ModelObject o) { if (o.Insert()) ok++; else bad++; }
+    static string log = "";
+    static void Fail(string what, Exception e) { bad++; if (firstErr.Length < 300) firstErr += what + ": " + e.Message + "  "; log += "FAILED " + what + ": " + e.ToString() + "\\r\\n\\r\\n"; }
+    static void Step(string what, Action a) { try { a(); } catch (Exception e) { Fail(what, e); } }
     static void Setup(Part p, string name, string cls, string profile)
     {
         p.Name = Tag + "-" + name; p.Class = cls; p.Profile.ProfileString = profile;
         p.Material.MaterialString = GRADE;
         p.Position.Plane = Position.PlaneEnum.MIDDLE; p.Position.Depth = Position.DepthEnum.MIDDLE; p.Position.Rotation = Position.RotationEnum.FRONT;
+    }
+
+    // roof surface (mid plane of the roof plate): a pyramid of ROOF_FACETS flat facets, resting on the top angle
+    static double RZ0() { return HTOT + (MODEL_TOP_ANGLE ? TOP_T : 0.0) + ROOF_T / 2.0; }
+    static double RoofZ(double r, double ang)
+    {
+        double fw = 360.0 / ROOF_FACETS;
+        double a = ang % 360.0; if (a < 0) a += 360.0;
+        double mid = (Math.Floor(a / fw) + 0.5) * fw;
+        double d = r * Math.Cos((a - mid) * DEG);
+        return RZ0() + RISE * (1.0 - d / (DIN / 2.0));
     }
 
     public static void Build()
@@ -2608,7 +2569,8 @@ const TEKLA_CS=`public static class PetroPowerTank
                 BuildOne();
             }
             model.CommitChanges();
-            Operation.DisplayPrompt("petroPower: " + ok + " objects created, " + bad + " failed.");
+            Operation.DisplayPrompt("petroPower: " + ok + " objects created, " + bad + " failed. " + firstErr);
+            try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "petroPower_macro_log.txt"), "petroPower macro: " + ok + " objects created, " + bad + " failed" + "\\r\\n\\r\\n" + log); } catch (Exception) { }
         }
         catch (Exception e) { Operation.DisplayPrompt("petroPower macro stopped: " + e.Message); }
     }
@@ -2616,52 +2578,75 @@ const TEKLA_CS=`public static class PetroPowerTank
     static void BuildOne()
     {
         Dictionary<string, Part> shell = new Dictionary<string, Part>();
-        foreach (Sh s in SHELL) { Part p = Shell(s); if (p != null) shell[s.M] = p; }
-        foreach (Bt b in BOTTOM) Bottom(b);
-        Roof();
-        foreach (Nz n in NOZ)
-        {
-            if (n.Loc == "SHELL")
-            {
-                if (n.Pc != "" && shell.ContainsKey(n.Pc)) Cut(shell[n.Pc], n);
-                Neck(n, Pol(DIN / 2.0, n.An, n.El), Pol(DIN / 2.0 + n.T + n.Pr, n.An, n.El));
-                if (n.Pad) Pad(n);
-            }
-            else
-            {
-                double z = HTOT + RISE * (1.0 - n.El / (DIN / 2.0));
-                Neck(n, Pol(n.El, n.An, z), Pol(n.El, n.An, z + n.Pr));
-                if (n.Pad)
-                {
-                    Beam b = new Beam(Pol(n.El, n.An, z), Pol(n.El, n.An, z + n.Tp));
-                    Setup(b, "PD-" + n.M, "4", "PD" + F(n.Dp) + "*" + F((n.Dp - n.Od) / 2.0)); Ins(b);
-                }
-            }
-        }
-        for (int i = 0; i < ANCH_N; i++)
-        {
-            double a = ANCH_A0 + i * 360.0 / ANCH_N;
-            Beam b = new Beam(Pol(ANCH_R, a, 0), Pol(ANCH_R, a, 500));
-            Setup(b, "AB" + (i + 1).ToString("00"), "5", "D" + F(ANCH_D)); Ins(b);
-        }
+        foreach (Sh s in SHELL) { Sh sh = s; Step("shell " + sh.M, delegate { Part p = Shell(sh); if (p != null) shell[sh.M] = p; }); }
+        foreach (Bt b in BOTTOM) { Bt bb = b; Step("bottom " + bb.M, delegate { Bottom(bb); }); }
+        Step("roof", delegate { Roof(); });
+        foreach (Nz n in NOZ) { Nz nn = n; Step("nozzle " + nn.M, delegate { Nozzle(nn, shell); }); }
+        Step("anchor bolts", delegate { Anchors(); });
+        if (MODEL_TOP_ANGLE) Step("top angle", delegate { TopAngle(); });
+        if (MODEL_ROOF_STRUCT) Step("roof structure", delegate { RoofStructure(); });
+        if (MODEL_HANDRAIL) Step("roof handrail", delegate { Handrail(); });
+        if (MODEL_STAIR) Step("stairway", delegate { Stairway(); });
     }
 
-    // shell plate = curved plate on edge: a PolyBeam along the plate arc (arcs of 90 degrees or less), profile height = course height
-    static Part Shell(Sh s)
+    // ---- curved plate on edge: a PolyBeam along the plate arc (arcs of 90 degrees or less), profile height = plate height ----
+    static PolyBeam ArcBeam(double rm, double a0, double a1, double zc)
     {
-        double rm = DIN / 2.0 + s.T / 2.0, zc = s.Z + s.H / 2.0;
-        int k = (int)Math.Ceiling((s.A1 - s.A0) / 90.0); if (k < 1) k = 1;
-        double d = (s.A1 - s.A0) / k;
+        int k = (int)Math.Ceiling((a1 - a0) / 90.0); if (k < 1) k = 1;
+        double d = (a1 - a0) / k;
         PolyBeam pb = new PolyBeam();
-        pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, s.A0, zc), null));
+        pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, a0, zc), null));
         for (int i = 0; i < k; i++)
         {
-            pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, s.A0 + (i + 0.5) * d, zc), new Chamfer(0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ARC_POINT)));
-            pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, s.A0 + (i + 1) * d, zc), null));
+            pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, a0 + (i + 0.5) * d, zc), new Chamfer(0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ARC_POINT)));
+            pb.Contour.AddContourPoint(new ContourPoint(Pol(rm, a0 + (i + 1) * d, zc), null));
         }
-        Setup(pb, s.M, "1", SHELL_PROFILE.Replace("{H}", F(s.H)).Replace("{T}", F(s.T)));
-        if (pb.Insert()) { ok++; return pb; }
-        bad++; return null;
+        return pb;
+    }
+    // plate on edge can come out flat (height horizontal) depending on profile name and rotation, so the first plate is measured:
+    // four combinations (rotation TOP or FRONT, profile height-first or thickness-first) are tried until the plate is h tall in Z
+    static readonly Position.RotationEnum[] EDGE_ROT = new Position.RotationEnum[] { Position.RotationEnum.TOP, Position.RotationEnum.FRONT, Position.RotationEnum.TOP, Position.RotationEnum.FRONT };
+    static string EdgeProfile(double h, double t, int cfg)
+    {
+        if (cfg >= 2) return "PL" + F(t) + "*" + F(h);
+        return SHELL_PROFILE.Replace("{H}", F(h)).Replace("{T}", F(t));
+    }
+    static PolyBeam MakeEdge(string name, string cls, double rm, double a0, double a1, double zc, double h, double t, int cfg)
+    {
+        PolyBeam pb = ArcBeam(rm, a0, a1, zc);
+        Setup(pb, name, cls, EdgeProfile(h, t, cfg));
+        pb.Position.Rotation = EDGE_ROT[cfg];
+        return pb;
+    }
+    static double ZExtent(Part p)
+    {
+        Solid sd = p.GetSolid();
+        return sd.MaximumPoint.Z - sd.MinimumPoint.Z;
+    }
+    static Part EdgePlate(string name, string cls, double rm, double a0, double a1, double zc, double h, double t)
+    {
+        if (!edgeChecked)
+        {
+            edgeChecked = true;
+            for (int c = 0; c < 4; c++)
+            {
+                PolyBeam tp = MakeEdge(name, cls, rm, a0, a1, zc, h, t, c);
+                if (!tp.Insert()) continue;
+                bool good;
+                try { good = Math.Abs(ZExtent(tp) - h) < 2.0; } catch (Exception) { good = (c == 0); }
+                if (good) { edgeCfg = c; ok++; return tp; }
+                tp.Delete();
+            }
+            edgeCfg = 0;
+        }
+        PolyBeam pb = MakeEdge(name, cls, rm, a0, a1, zc, h, t, edgeCfg);
+        if (!pb.Insert()) { bad++; return null; }
+        ok++; return pb;
+    }
+
+    static Part Shell(Sh s)
+    {
+        return EdgePlate(s.M, "1", DIN / 2.0 + s.T / 2.0, s.A0, s.A1, s.Z + s.H / 2.0, s.H, s.T);
     }
 
     static void Bottom(Bt b)
@@ -2673,43 +2658,262 @@ const TEKLA_CS=`public static class PetroPowerTank
 
     static void Roof()
     {
+        roofPlates = new List<Part>();
+        double rv = ROOF_R / Math.Cos(Math.PI / ROOF_FACETS);   // facet corner radius: the facet edge middles sit on the shell outside radius
         for (int i = 0; i < ROOF_FACETS; i++)
         {
             double a0 = 360.0 * i / ROOF_FACETS, a1 = 360.0 * (i + 1) / ROOF_FACETS;
             ContourPlate cp = new ContourPlate();
-            cp.AddContourPoint(new ContourPoint(Xyz(0, 0, HTOT + RISE), null));
-            cp.AddContourPoint(new ContourPoint(Pol(ROOF_R, a0, HTOT), null));
-            cp.AddContourPoint(new ContourPoint(Pol(ROOF_R, a1, HTOT), null));
-            Setup(cp, "RF" + (i + 1).ToString("00"), "3", "PL" + F(ROOF_T)); Ins(cp);
+            cp.AddContourPoint(new ContourPoint(Xyz(0, 0, RoofZ(0, 0)), null));
+            cp.AddContourPoint(new ContourPoint(Pol(rv, a0, RoofZ(rv, a0)), null));
+            cp.AddContourPoint(new ContourPoint(Pol(rv, a1, RoofZ(rv, a1)), null));
+            Setup(cp, "RF" + (i + 1).ToString("00"), "3", "PL" + F(ROOF_T));
+            if (cp.Insert()) { ok++; roofPlates.Add(cp); } else { bad++; roofPlates.Add(null); }
         }
     }
 
-    static void Neck(Nz n, Point a, Point b)
+    // pipe profile names differ between Tekla environments: candidates tried in this order (the last is a solid round bar so that something always shows)
+    static string[] Pipe(double od, double wall)
     {
-        Beam p = new Beam(a, b);
-        Setup(p, "NZ-" + n.M, "4", n.Cl ? "RHS" + F(n.Od) + "*" + F(n.Od) + "*" + F(NECK_T) : "PD" + F(n.Od) + "*" + F(NECK_T)); Ins(p);
+        return new string[] { "PD" + F(od) + "*" + F(wall), "PIPE" + F(od) + "*" + F(wall), "CHS" + F(od) + "*" + F(wall), "O" + F(od) + "*" + F(wall), "D" + F(od) };
+    }
+    static bool InsBeam(Point a, Point b, string name, string cls, string[] profs)
+    {
+        for (int i = 0; i < profs.Length; i++)
+        {
+            Beam p = new Beam(a, b);
+            Setup(p, name, cls, profs[i]);
+            if (p.Insert())
+            {
+                ok++;
+                if (i > 0) log += "NOTE " + name + " made with profile " + profs[i] + " (" + profs[0] + " was refused)" + Environment.NewLine + Environment.NewLine;
+                return true;
+            }
+        }
+        bad++;
+        log += "FAILED " + name + ": Tekla refused every profile: " + string.Join(", ", profs) + Environment.NewLine + Environment.NewLine;
+        if (firstErr.Length < 300) firstErr += name + ": profile refused  ";
+        return false;
+    }
+    // each part of a nozzle is made on its own, so one refused part never stops the others
+    static void Sub(string what, Nz n, Action a) { try { a(); } catch (Exception e) { Fail(what + " " + n.M, e); } }
+
+    static void Nozzle(Nz n, Dictionary<string, Part> shell)
+    {
+        if (n.Loc == "SHELL" && n.Cl) { Sub("clean-out", n, delegate { CleanOut(n, shell); }); return; }
+        if (n.Loc == "SHELL")
+        {
+            Sub("neck", n, delegate { Neck(n); });
+            Sub("flange", n, delegate { Flange(n); });
+            if (n.Pad) Sub("pad", n, delegate { Pad(n); });
+            if (n.Pc != "" && shell.ContainsKey(n.Pc)) Sub("opening in shell plate", n, delegate { Cut(shell[n.Pc], n); });
+            return;
+        }
+        double z = RoofZ(n.El, n.An);
+        double slope = RISE / (DIN / 2.0);
+        Sub("neck", n, delegate { InsBeam(Pol(n.El, n.An, z - n.Od / 2.0 * slope - 5.0), Pol(n.El, n.An, z + n.Pr), "NZ-" + n.M, "4", Pipe(n.Od, NECK_T)); });
+        Sub("flange", n, delegate { Flange(n); });
+        Sub("opening in roof", n, delegate { RoofOpening(n, z); });
+        if (n.Pad)
+        {
+            Sub("pad", n, delegate
+            {
+                Beam b = new Beam(Pol(n.El, n.An, z + ROOF_T / 2.0), Pol(n.El, n.An, z + ROOF_T / 2.0 + n.Tp));
+                Setup(b, "PD-" + n.M, "4", "PD" + F(n.Dp) + "*" + F((n.Dp - n.Od) / 2.0)); Ins(b);
+            });
+        }
     }
 
-    static void Pad(Nz n)
+    // bolted flange on the tip of a round nozzle (neck ends at the flange face). Sizes: ASME B16.5 class 150 picked by pipe OD;
+    // manways use the bolting flange, cover plate and bolt circle of the manway drawing. Square clean-out doors have their own flange above.
+    static readonly double[][] FLG = new double[][] {
+        new double[] { 60.3, 152.4, 19.1 }, new double[] { 88.9, 190.5, 23.9 }, new double[] { 114.3, 228.6, 23.9 }, new double[] { 168.3, 279.4, 25.4 },
+        new double[] { 219.1, 342.9, 28.6 }, new double[] { 273.1, 406.4, 30.2 }, new double[] { 323.9, 482.6, 31.8 }, new double[] { 406.4, 596.9, 35.1 },
+        new double[] { 457.2, 635.0, 38.9 }, new double[] { 508.0, 698.5, 42.9 }, new double[] { 609.6, 812.8, 47.8 } };
+
+    // point on the nozzle axis, s mm beyond the flange face (shell nozzle: radial; roof nozzle: vertical); u, v = offsets across the axis
+    static Point NzAx(Nz n, double re, double zt, double s, double u, double v)
     {
-        double ro = DIN / 2.0 + n.T;
+        if (n.Loc == "SHELL") return Q(n.An, re + s, u, n.El + v);
+        Point c = Pol(n.El, n.An, zt + s);
+        return new Point(c.X + u, c.Y + v, c.Z);
+    }
+
+    static void Flange(Nz n)
+    {
+        if (n.Cl) return;
+        bool man = System.Text.RegularExpressions.Regex.IsMatch(n.D, "man(way|hole)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        double di = n.Od - 2.0 * NECK_T, odf = 0.0, tf = 0.0, tc = 0.0;
+        if (!man)
+        {
+            foreach (double[] r in FLG) if (Math.Abs(n.Od - r[0]) < 0.08 * r[0]) { odf = r[1]; tf = r[2]; break; }
+        }
+        if (odf <= 0.0)
+        {
+            if (man) { odf = di + 222.0; tf = 12.0; tc = 14.0; }
+            else { odf = n.Od * 1.6; tf = Math.Max(16.0, n.Od * 0.1); }
+        }
+        double re = DIN / 2.0 + n.T + n.Pr;
+        double zt = n.Loc == "SHELL" ? 0.0 : RoofZ(n.El, n.An) + n.Pr;
+        InsBeam(NzAx(n, re, zt, -tf, 0.0, 0.0), NzAx(n, re, zt, 0.0, 0.0, 0.0), "FL-" + n.M, "4", Pipe(odf, (odf - di) / 2.0));
+        if (!man) return;
+        InsBeam(NzAx(n, re, zt, 0.0, 0.0, 0.0), NzAx(n, re, zt, tc, 0.0, 0.0), "CV-" + n.M, "4", Pipe(odf, odf / 2.0 - 0.5));
+        double bc = di + 158.0;
+        int nh = 4 * (int)Math.Round(di / 609.6 * (n.Loc == "SHELL" ? 7.0 : 5.0));
+        if (nh < 8) nh = 8;
+        for (int i = 0; i < nh; i++)
+        {
+            double ph = (i + 0.5) * 2.0 * Math.PI / nh, u = bc / 2.0 * Math.Cos(ph), v = bc / 2.0 * Math.Sin(ph);
+            Beam bolt = new Beam(NzAx(n, re, zt, -tf - 5.0, u, v), NzAx(n, re, zt, tc + 20.0, u, v));
+            Setup(bolt, "NB-" + n.M + "-" + (i + 1).ToString("00"), "5", "D20"); Ins(bolt);
+        }
+    }
+
+    // shell nozzle neck: pipe, or four wall plates for the square clean-out door
+    static void Neck(Nz n)
+    {
+        double ri = DIN / 2.0, re = DIN / 2.0 + n.T + n.Pr;
         if (!n.Cl)
         {
-            Beam b = new Beam(Pol(ro, n.An, n.El), Pol(ro + n.Tp, n.An, n.El));
-            Setup(b, "PD-" + n.M, "4", "PD" + F(n.Dp) + "*" + F((n.Dp - n.Od) / 2.0)); Ins(b);
+            InsBeam(Pol(ri, n.An, n.El), Pol(re, n.An, n.El), "NZ-" + n.M, "4", Pipe(n.Od, NECK_T));
+            return;
         }
-        else
+        double h = n.Od / 2.0 + NECK_T / 2.0;
+        double rs = Math.Sqrt((DIN / 2.0 + n.T / 2.0) * (DIN / 2.0 + n.T / 2.0) - h * h);
+        double z0 = n.El - h - NECK_T / 2.0, z1 = n.El + h + NECK_T / 2.0, t = n.Od / 2.0;
+        for (int s = -1; s <= 1; s += 2)
         {
-            // square clean-out pad: flat plate on the tangent plane, opening cut afterwards
-            double a = n.An * Math.PI / 180.0, rc = ro + n.Tp / 2.0, h = n.Dp / 2.0;
-            double cx = rc * Math.Sin(a), cy = rc * Math.Cos(a), ux = Math.Cos(a), uy = -Math.Sin(a);
-            ContourPlate cp = new ContourPlate();
-            cp.AddContourPoint(new ContourPoint(Xyz(cx - ux * h, cy - uy * h, n.El - h), null));
-            cp.AddContourPoint(new ContourPoint(Xyz(cx + ux * h, cy + uy * h, n.El - h), null));
-            cp.AddContourPoint(new ContourPoint(Xyz(cx + ux * h, cy + uy * h, n.El + h), null));
-            cp.AddContourPoint(new ContourPoint(Xyz(cx - ux * h, cy - uy * h, n.El + h), null));
-            Setup(cp, "PD-" + n.M, "4", "PL" + F(n.Tp));
-            if (cp.Insert()) { ok++; Cut(cp, n); } else bad++;
+            ContourPlate w = new ContourPlate();
+            w.AddContourPoint(new ContourPoint(Q(n.An, rs, s * h, z0), null));
+            w.AddContourPoint(new ContourPoint(Q(n.An, re, s * h, z0), null));
+            w.AddContourPoint(new ContourPoint(Q(n.An, re, s * h, z1), null));
+            w.AddContourPoint(new ContourPoint(Q(n.An, rs, s * h, z1), null));
+            Setup(w, "NZ-" + n.M + (s < 0 ? "-L" : "-R"), "4", "PL" + F(NECK_T)); Ins(w);
+        }
+        for (int s = -1; s <= 1; s += 2)
+        {
+            ContourPlate v = new ContourPlate();
+            double zz = n.El + s * h;
+            v.AddContourPoint(new ContourPoint(Q(n.An, rs, -t, zz), null));
+            v.AddContourPoint(new ContourPoint(Q(n.An, re, -t, zz), null));
+            v.AddContourPoint(new ContourPoint(Q(n.An, re, t, zz), null));
+            v.AddContourPoint(new ContourPoint(Q(n.An, rs, t, zz), null));
+            Setup(v, "NZ-" + n.M + (s < 0 ? "-B" : "-T"), "4", "PL" + F(NECK_T)); Ins(v);
+        }
+    }
+
+    // flush-type clean-out door (clean-out door detail): the door bottom sits on the tank bottom, so the centre is never lower than half the door height
+    static double CdZc(Nz n) { return Math.Max(n.El, n.Od / 2.0); }
+    static void CleanOut(Nz n, Dictionary<string, Part> shell)
+    {
+        double b = n.Od, h = n.Od, tn = Math.Max(n.T, 8.0), tf = 14.0, tc = 14.0, pr = Math.Max(n.Pr, 100.0);
+        double zc = CdZc(n), z0 = zc - h / 2.0;
+        double ro = DIN / 2.0 + n.T, re = ro + pr;
+        double hh = b / 2.0 + tn / 2.0, crad = Math.Min(b / 2.0, 150.0);
+        double rs = Math.Sqrt((DIN / 2.0 + n.T / 2.0) * (DIN / 2.0 + n.T / 2.0) - hh * hh);
+        double w = b / 2.0 + 38.0, zlo = z0 - BOT_T / 2.0, zhi = z0 + h + tn + 38.0;
+        // every part of the door is built in its own protected step, so one failure does not stop the others
+        Step("CD opening in shell plate", delegate { if (n.Pc != "" && shell.ContainsKey(n.Pc)) OpeningCut(shell[n.Pc], n.An, DIN / 2.0 - 150.0, ro + n.Tp + 100.0, b, z0 - 30.0, z0 + h, crad); });
+        // reinforcing pad: rolled plate, from the door bottom up to the door top plus the pad margin
+        Step("CD pad", delegate
+        {
+            double hp = h + (n.Dp - b) / 2.0, rm = ro + n.Tp / 2.0, span = n.Dp / rm / DEG;
+            Part pad = EdgePlate("PD-" + n.M, "4", rm, n.An - span / 2.0, n.An + span / 2.0, z0 + hp / 2.0, hp, n.Tp);
+            if (pad != null)
+            {
+                OpeningCut(pad, n.An, ro - 150.0, ro + n.Tp + 100.0, b, z0 - 30.0, z0 + h, crad);
+                try { PadCorners(pad, n.An, ro - 200.0, ro + n.Tp + 100.0, rm * Math.Sin(span * DEG / 2.0), z0 + hp, crad + (n.Dp - b) / 2.0); } catch (Exception e) { Fail("CD pad corners", e); }
+            }
+        });
+        // neck: two side walls and a top plate (the bottom plate closes the bottom)
+        Step("CD neck sides", delegate
+        {
+            for (int s = -1; s <= 1; s += 2)
+            {
+                ContourPlate sw = new ContourPlate();
+                sw.AddContourPoint(new ContourPoint(Q(n.An, rs, s * hh, z0), null));
+                sw.AddContourPoint(new ContourPoint(Q(n.An, re, s * hh, z0), null));
+                sw.AddContourPoint(new ContourPoint(Q(n.An, re, s * hh, z0 + h), null));
+                sw.AddContourPoint(new ContourPoint(Q(n.An, rs, s * hh, z0 + h), null));
+                Setup(sw, "NZ-" + n.M + (s < 0 ? "-L" : "-R"), "4", "PL" + F(tn)); Ins(sw);
+            }
+        });
+        Step("CD neck top", delegate
+        {
+            ContourPlate tpl = new ContourPlate();
+            double wt = b / 2.0 + tn, zt = z0 + h + tn / 2.0;
+            tpl.AddContourPoint(new ContourPoint(Q(n.An, rs, -wt, zt), null));
+            tpl.AddContourPoint(new ContourPoint(Q(n.An, re, -wt, zt), null));
+            tpl.AddContourPoint(new ContourPoint(Q(n.An, re, wt, zt), null));
+            tpl.AddContourPoint(new ContourPoint(Q(n.An, rs, wt, zt), null));
+            Setup(tpl, "NZ-" + n.M + "-T", "4", "PL" + F(tn)); Ins(tpl);
+        });
+        // flange frame (opening cut) and bolted cover plate, both 38 mm wider than the opening on each side
+        Step("CD flange", delegate
+        {
+            ContourPlate fl = new ContourPlate();
+            double rf = re + tf / 2.0;
+            fl.AddContourPoint(new ContourPoint(Q(n.An, rf, -w, zlo), null));
+            fl.AddContourPoint(new ContourPoint(Q(n.An, rf, w, zlo), null));
+            fl.AddContourPoint(new ContourPoint(Q(n.An, rf, w, zhi), new Chamfer(crad + 38.0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ROUNDING)));
+            fl.AddContourPoint(new ContourPoint(Q(n.An, rf, -w, zhi), new Chamfer(crad + 38.0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ROUNDING)));
+            Setup(fl, "FL-" + n.M, "4", "PL" + F(tf)); Ins(fl);
+            OpeningCut(fl, n.An, re - 20.0, re + tf + 20.0, b, z0, z0 + h, crad);
+        });
+        Step("CD cover plate", delegate
+        {
+            ContourPlate cv = new ContourPlate();
+            double rcv = re + tf + tc / 2.0;
+            cv.AddContourPoint(new ContourPoint(Q(n.An, rcv, -w, zlo), null));
+            cv.AddContourPoint(new ContourPoint(Q(n.An, rcv, w, zlo), null));
+            cv.AddContourPoint(new ContourPoint(Q(n.An, rcv, w, zhi), new Chamfer(crad + 38.0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ROUNDING)));
+            cv.AddContourPoint(new ContourPoint(Q(n.An, rcv, -w, zhi), new Chamfer(crad + 38.0, 0, Chamfer.ChamferTypeEnum.CHAMFER_ROUNDING)));
+            Setup(cv, "CV-" + n.M, "4", "PL" + F(tc)); Ins(cv);
+        });
+        Step("CD bottom extension", delegate
+        {
+            ContourPlate ext = new ContourPlate();
+            double rx = re + tf + tc + BOT_PROJ;
+            double ze = BOT_T / 2.0 - CD_BOT_T / 2.0;
+            ext.AddContourPoint(new ContourPoint(Q(n.An, ro, -w, ze), null));
+            ext.AddContourPoint(new ContourPoint(Q(n.An, rx, -w, ze), null));
+            ext.AddContourPoint(new ContourPoint(Q(n.An, rx, w, ze), null));
+            ext.AddContourPoint(new ContourPoint(Q(n.An, ro, w, ze), null));
+            Setup(ext, "BP-" + n.M, "2", "PL" + F(CD_BOT_T)); Ins(ext);
+        });
+        // M20 bolts round the opening: both sides every 100 mm and a rounded top corner (same pattern as the detail drawing)
+        Step("CD bolts", delegate
+        {
+            double rr = Math.Min(b / 2.0, 150.0), ra = rr + 19.0;
+            List<double[]> bp = new List<double[]>();
+            for (double y = 50.0; y <= h - rr; y += 100.0) { bp.Add(new double[] { -(b / 2.0 + 19.0), y }); bp.Add(new double[] { b / 2.0 + 19.0, y }); }
+            int na = Math.Max(3, (int)Math.Round(Math.PI / 2.0 * ra / 100.0));
+            for (int i = 0; i <= na; i++)
+            {
+                double a = Math.PI / 2.0 * i / na;
+                bp.Add(new double[] { -(b / 2.0 - rr) - ra * Math.Cos(a), h - rr + ra * Math.Sin(a) });
+                bp.Add(new double[] { (b / 2.0 - rr) + ra * Math.Cos(a), h - rr + ra * Math.Sin(a) });
+            }
+            for (int i = 0; i < bp.Count; i++)
+            {
+                Beam bolt = new Beam(Q(n.An, re - 5.0, bp[i][0], z0 + bp[i][1]), Q(n.An, re + tf + tc + 20.0, bp[i][0], z0 + bp[i][1]));
+                Setup(bolt, "CDB" + (i + 1).ToString("00"), "5", "D20"); Ins(bolt);
+            }
+        });
+    }
+
+    // reinforcing pad: rolled plate on the shell (square, same size as the pad in the nesting), hole cut, round pads trimmed to a circle
+    static void Pad(Nz n)
+    {
+        double rm = DIN / 2.0 + n.T + n.Tp / 2.0;
+        double span = n.Dp / rm / DEG;
+        Part pad = EdgePlate("PD-" + n.M, "4", rm, n.An - span / 2.0, n.An + span / 2.0, n.El, n.Dp, n.Tp);
+        if (pad == null) return;
+        Cut(pad, n);
+        if (!n.Cl)
+        {
+            double ro = DIN / 2.0 + n.T;
+            CutProfile(pad, Pol(ro - 150.0, n.An, n.El), Pol(ro + n.Tp + 40.0, n.An, n.El), "PD" + F(n.Dp + 400.0) + "*200");
         }
     }
 
@@ -2717,31 +2921,254 @@ const TEKLA_CS=`public static class PetroPowerTank
     static void Cut(Part host, Nz n)
     {
         double r1 = DIN / 2.0 - 150, r2 = DIN / 2.0 + n.T + (n.Pad ? n.Tp : 0) + 100;
-        Beam c = new Beam(Pol(r1, n.An, n.El), Pol(r2, n.An, n.El));
-        c.Profile.ProfileString = n.Cl ? "PL" + F(n.Od) + "*" + F(n.Od) : "D" + F(n.Od);
+        double zc = n.Cl ? CdZc(n) : n.El;
+        CutProfile(host, Pol(r1, n.An, zc), Pol(r2, n.An, zc), n.Cl ? "PL" + F(n.Od) + "*" + F(n.Od) : "D" + F(n.Od));
+    }
+    // planar cutting plate (polygon in the tangent plane, extruded radially from rA to rB); returns false if Tekla refused it
+    static bool PlaneCut(Part host, double an, double rA, double rB, List<double[]> poly)
+    {
+        ContourPlate c = new ContourPlate();
+        double rm = (rA + rB) / 2.0;
+        for (int i = 0; i < poly.Count; i++) c.AddContourPoint(new ContourPoint(Q(an, rm, poly[i][0], poly[i][1]), null));
+        c.Profile.ProfileString = "PL" + F(rB - rA);
+        c.Class = BooleanPart.BooleanOperativeClassName;
+        c.Position.Depth = Position.DepthEnum.MIDDLE;
+        BooleanPart bp = new BooleanPart();
+        bp.Father = host; bp.SetOperativePart(c); bp.Type = BooleanPart.BooleanTypeEnum.BOOLEAN_CUT;
+        bool r = bp.Insert();
+        if (r) ok++; else bad++;
+        return r;
+    }
+    // opening with the two top corners rounded (outside view of the clean-out door); falls back to a square cut if Tekla refuses the plate
+    static void OpeningCut(Part host, double an, double rA, double rB, double wd, double zb, double zt, double rad)
+    {
+        List<double[]> pl = new List<double[]>();
+        pl.Add(new double[] { -wd / 2.0, zb });
+        pl.Add(new double[] { wd / 2.0, zb });
+        int k = 12;
+        for (int i = 0; i <= k; i++) { double t = Math.PI / 2.0 * i / k; pl.Add(new double[] { wd / 2.0 - rad + rad * Math.Cos(t), zt - rad + rad * Math.Sin(t) }); }
+        for (int i = 0; i <= k; i++) { double t = Math.PI / 2.0 + Math.PI / 2.0 * i / k; pl.Add(new double[] { -wd / 2.0 + rad + rad * Math.Cos(t), zt - rad + rad * Math.Sin(t) }); }
+        bool done = false;
+        try { done = PlaneCut(host, an, rA, rB, pl); } catch (Exception e) { Fail("rounded opening", e); }
+        if (!done) CutProfile(host, Q(an, rA, 0, (zb + zt) / 2.0), Q(an, rB, 0, (zb + zt) / 2.0), "PL" + F(wd) + "*" + F(zt - zb));
+    }
+    // rounds the two top corners of the pad: cuts away the corner pieces outside a quarter circle of radius rad
+    static void PadCorners(Part pad, double an, double rA, double rB, double half, double zt, double rad)
+    {
+        for (int sd = -1; sd <= 1; sd += 2)
+        {
+            List<double[]> pl = new List<double[]>();
+            double xe = sd * half;
+            pl.Add(new double[] { xe + sd * 30.0, zt + 30.0 });
+            pl.Add(new double[] { xe + sd * 30.0, zt - rad });
+            int k = 12;
+            for (int i = 0; i <= k; i++)
+            {
+                double t = Math.PI / 2.0 * i / k;
+                pl.Add(new double[] { xe - sd * rad + sd * rad * Math.Cos(t), zt - rad + rad * Math.Sin(t) });
+            }
+            pl.Add(new double[] { xe - sd * rad, zt + 30.0 });
+            PlaneCut(pad, an, rA, rB, pl);
+        }
+    }
+    static void CutProfile(Part host, Point a, Point b, string profile)
+    {
+        Beam c = new Beam(a, b);
+        c.Profile.ProfileString = profile;
         c.Class = BooleanPart.BooleanOperativeClassName;
         c.Position.Plane = Position.PlaneEnum.MIDDLE; c.Position.Depth = Position.DepthEnum.MIDDLE;
         BooleanPart bp = new BooleanPart();
         bp.Father = host; bp.SetOperativePart(c); bp.Type = BooleanPart.BooleanTypeEnum.BOOLEAN_CUT;
         Ins(bp);
     }
+
+    // round opening through every roof facet that the nozzle touches
+    static double SegDist(double px, double py, double ax, double ay, double bx, double by)
+    {
+        double dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+        double t = l2 > 0 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+        if (t < 0) t = 0; else if (t > 1) t = 1;
+        double qx = ax + t * dx - px, qy = ay + t * dy - py;
+        return Math.Sqrt(qx * qx + qy * qy);
+    }
+    static bool Hits(double cx, double cy, double rad, double x0, double y0, double x1, double y1)
+    {
+        if (SegDist(cx, cy, 0, 0, x0, y0) < rad || SegDist(cx, cy, x0, y0, x1, y1) < rad || SegDist(cx, cy, x1, y1, 0, 0) < rad) return true;
+        double d1 = x0 * cy - y0 * cx;
+        double d2 = (x1 - x0) * (cy - y0) - (y1 - y0) * (cx - x0);
+        double d3 = -x1 * (cy - y1) + y1 * (cx - x1);
+        return (d1 >= 0 && d2 >= 0 && d3 >= 0) || (d1 <= 0 && d2 <= 0 && d3 <= 0);
+    }
+    static void RoofOpening(Nz n, double z)
+    {
+        double cx = n.El * Math.Sin(n.An * DEG), cy = n.El * Math.Cos(n.An * DEG), rad = n.Od / 2.0;
+        double rv = ROOF_R / Math.Cos(Math.PI / ROOF_FACETS);
+        for (int i = 0; i < roofPlates.Count; i++)
+        {
+            if (roofPlates[i] == null) continue;
+            double a0 = 360.0 * i / ROOF_FACETS * DEG, a1 = 360.0 * (i + 1) / ROOF_FACETS * DEG;
+            if (Hits(cx, cy, rad, rv * Math.Sin(a0), rv * Math.Cos(a0), rv * Math.Sin(a1), rv * Math.Cos(a1)))
+                CutProfile(roofPlates[i], Pol(n.El, n.An, z - 300.0), Pol(n.El, n.An, z + 300.0), "D" + F(n.Od));
+        }
+    }
+
+    static void Anchors()
+    {
+        for (int i = 0; i < ANCH_N; i++)
+        {
+            double a = ANCH_A0 + i * 360.0 / ANCH_N;
+            Beam b = new Beam(Pol(ANCH_R, a, 0), Pol(ANCH_R, a, 500));
+            Setup(b, "AB" + (i + 1).ToString("00"), "5", "D" + F(ANCH_D)); Ins(b);
+        }
+    }
+
+    // top angle on the outside of the last course: vertical leg against the shell, horizontal leg on top (construction detail 2)
+    static void TopAngle()
+    {
+        int nf = 96;
+        double k = 1.0 / Math.Cos(Math.PI / nf);
+        double ro = ROOF_R, t = TOP_T;
+        for (int i = 0; i < nf; i++)
+        {
+            double a0 = 360.0 * i / nf, a1 = 360.0 * (i + 1) / nf;
+            double rv = (ro + t / 2.0) * k;
+            ContourPlate v = new ContourPlate();
+            v.AddContourPoint(new ContourPoint(Pol(rv, a0, HTOT - (TOP_A - t)), null));
+            v.AddContourPoint(new ContourPoint(Pol(rv, a1, HTOT - (TOP_A - t)), null));
+            v.AddContourPoint(new ContourPoint(Pol(rv, a1, HTOT + t), null));
+            v.AddContourPoint(new ContourPoint(Pol(rv, a0, HTOT + t), null));
+            Setup(v, "TA-V" + (i + 1).ToString("00"), "6", "PL" + F(t)); Ins(v);
+            double r1 = (ro + t) * k, r2 = (ro + TOP_B) * k;
+            ContourPlate h = new ContourPlate();
+            h.AddContourPoint(new ContourPoint(Pol(r1, a0, HTOT + t / 2.0), null));
+            h.AddContourPoint(new ContourPoint(Pol(r2, a0, HTOT + t / 2.0), null));
+            h.AddContourPoint(new ContourPoint(Pol(r2, a1, HTOT + t / 2.0), null));
+            h.AddContourPoint(new ContourPoint(Pol(r1, a1, HTOT + t / 2.0), null));
+            Setup(h, "TA-H" + (i + 1).ToString("00"), "6", "PL" + F(t)); Ins(h);
+        }
+    }
+
+    // rafters under the roof and the centre ring (roof structure drawing)
+    static void RoofStructure()
+    {
+        double c = Math.Cos(Math.Atan(RISE / (DIN / 2.0)));
+        double rc = RING_D / 2.0;
+        double off = (ROOF_T / 2.0 + RAF_H / 2.0) / c;
+        for (int i = 0; i < RAF_N; i++)
+        {
+            double a = 360.0 * (i + 0.5) / RAF_N;
+            double r1 = rc + 60.0, r2 = DIN / 2.0;
+            Beam b = new Beam(Pol(r1, a, RoofZ(r1, a) - off), Pol(r2, a, RoofZ(r2, a) - off));
+            Setup(b, "RAF" + (i + 1).ToString("00"), "8", RAFTER_PROFILE.Replace("{H}", F(RAF_H))); Ins(b);
+        }
+        double zt = RoofZ(rc, 180.0 / ROOF_FACETS) - ROOF_T / 2.0;
+        Beam ring = new Beam(Xyz(0, 0, zt - 400.0), Xyz(0, 0, zt));
+        Setup(ring, "RING", "8", "PD" + F(RING_D) + "*8"); Ins(ring);
+    }
+
+    // roof handrail: posts every HR_PIT, top rail 1100, mid rail 550, toe plate 150, opening at the stair top (handrail drawing)
+    static void Handrail()
+    {
+        double rh = HR_R, z0 = HTOT + (MODEL_TOP_ANGLE ? TOP_T : 0.0);
+        double hf = HR_OW / 2.0 / rh / DEG, a1 = HR_AO + hf, a2 = HR_AO + 360.0 - hf;
+        double len = (a2 - a1) * DEG * rh;
+        int np = (int)Math.Ceiling(len / HR_PIT) + 1;
+        for (int i = 0; i < np; i++)
+        {
+            double a = a1 + (a2 - a1) * i / (np - 1);
+            Beam p = new Beam(Pol(rh + 25.0, a, z0), Pol(rh + 25.0, a, z0 + 1100.0));
+            Setup(p, "HP" + (i + 1).ToString("00"), "9", "L50*50*5"); Ins(p);
+        }
+        PolyBeam top = ArcBeam(rh - 25.0, a1, a2, z0 + 1075.0);
+        Setup(top, "HR-TOP", "9", "L50*50*5"); Ins(top);
+        PolyBeam mid = ArcBeam(rh - 25.0, a1, a2, z0 + 525.0);
+        Setup(mid, "HR-MID", "9", "L50*50*5"); Ins(mid);
+        EdgePlate("HR-TOE", "9", rh - 2.5, a1, a2, z0 + 75.0, 150.0, 5.0);
+    }
+
+    // helical stairway round the shell: treads, tread supports, two stringers, posts and two rails (stairway drawing)
+    static void Stairway()
+    {
+        double ri = ST_RC - ST_W / 2.0, ro = ST_RC + ST_W / 2.0;
+        for (int i = 0; i < ST_N; i++)
+        {
+            double a0 = ST_S0 + 360.0 * i / ST_N, a1 = ST_S0 + 360.0 * (i + 1) / ST_N;
+            double zt = (i + 1) * ST_RS;
+            ContourPlate t = new ContourPlate();
+            t.AddContourPoint(new ContourPoint(Pol(ri, a0, zt - 2.5), null));
+            t.AddContourPoint(new ContourPoint(Pol(ro, a0, zt - 2.5), null));
+            t.AddContourPoint(new ContourPoint(Pol(ro, a1, zt - 2.5), null));
+            t.AddContourPoint(new ContourPoint(Pol(ri, a1, zt - 2.5), null));
+            Setup(t, "TR" + (i + 1).ToString("000"), "10", "PL5"); Ins(t);
+            for (int k = 0; k < 2; k++)
+            {
+                double ak = a0 + (a1 - a0) * (k == 0 ? 0.12 : 0.88);
+                Beam b = new Beam(Pol(ri, ak, zt - 30.0), Pol(ro, ak, zt - 30.0));
+                Setup(b, "TS" + (i + 1).ToString("000") + (k == 0 ? "A" : "B"), "10", "L50*50*5"); Ins(b);
+            }
+        }
+        for (int s = 0; s < 2; s++)
+        {
+            double r = s == 0 ? ri + 10.0 : ro - 10.0;
+            PolyBeam sb = new PolyBeam();
+            for (int k = 0; k <= ST_N; k++)
+            {
+                double z = k * ST_RS - 180.0; if (z < 60.0) z = 60.0;
+                sb.Contour.AddContourPoint(new ContourPoint(Pol(r, ST_S0 + 360.0 * k / ST_N, z), null));
+            }
+            Setup(sb, s == 0 ? "STR-IN" : "STR-OUT", "10", STRINGER_PROFILE); Ins(sb);
+        }
+        double g = 2.0 * Math.PI * ST_RC / ST_N;
+        int m = (int)Math.Ceiling(1500.0 / g); if (m < 1) m = 1;
+        double rp = ro - 25.0;
+        for (int i = 0; i < ST_N; i += m) StairPost(i, rp);
+        if ((ST_N - 1) % m != 0) StairPost(ST_N - 1, rp);
+        for (int row = 0; row < 2; row++)
+        {
+            PolyBeam rl = new PolyBeam();
+            for (int k = 0; k < ST_N; k++)
+                rl.Contour.AddContourPoint(new ContourPoint(Pol(rp, ST_S0 + 360.0 * (k + 0.5) / ST_N, (k + 1) * ST_RS + (row == 0 ? 1000.0 : 500.0)), null));
+            Setup(rl, row == 0 ? "SR-TOP" : "SR-MID", "11", RAIL_PROFILE); Ins(rl);
+        }
+    }
+    static void StairPost(int i, double rp)
+    {
+        double am = ST_S0 + 360.0 * (i + 0.5) / ST_N, zt = (i + 1) * ST_RS;
+        Beam p = new Beam(Pol(rp, am, zt), Pol(rp, am, zt + 1000.0));
+        Setup(p, "SP" + (i + 1).ToString("000"), "11", "L50*50*5"); Ins(p);
+    }
 }`;
-function teklaMacro(I,R,N,o){o=o||{};const d=teklaData(I,R,N),f=v=>{const s=(+v).toFixed(3);return s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s},S=JSON.stringify,B=v=>v?'true':'false',cm=s=>String(s==null?'':s).replace(/[\r\n]+/g,' '),tanks=o.tanks||1;
+function teklaMacro(I,R,N,o){o=o||{};const d=teklaData(I,R,N),f=v=>{const s=(+v).toFixed(3);return s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s},S=JSON.stringify,B=v=>v?'true':'false',cm=s=>String(s==null?'':s).replace(/[\r\n]+/g,' '),tanks=o.tanks||1,fl=v=>v===false?'false':'true';
 const sh=d.shell.map(s=>`        new Sh(${S(s.m)}, ${s.ci+1}, ${f(s.t)}, ${f(s.h)}, ${f(s.z)}, ${f(s.a0)}, ${f(s.a1)}),`).join('\n'),
 bt=d.bot.map(b=>`        new Bt(${S(b.m)}, ${f(b.t)}, new double[] { ${b.pts.map(p=>f(p[0])+', '+f(p[1])).join(', ')} }),`).join('\n'),
 nz=d.noz.map(x=>`        new Nz(${S(x.m)}, ${S(x.d)}, ${S(x.loc)}, ${f(x.od)}, ${f(x.an)}, ${f(x.el)}, ${f(x.pr)}, ${x.ci}, ${f(x.t)}, ${B(x.cl)}, ${B(x.pad)}, ${f(x.Dp)}, ${f(x.tp)}, ${S(x.pc)}),`).join('\n');
 const NL=String.fromCharCode(10),hdr=[NL+'    // ---- settings ----',
-'    const string GRADE = '+S(o.grade||'A36')+';            // Tekla material grade',
+'    const string GRADE = '+S(o.grade||'A36')+';            // Tekla material grade: use one that exists in your material catalog',
 '    const double NECK_T = '+f(o.neck||8)+';              // nozzle neck wall thickness (not in the tank inputs)',
 '    const int TANKS = '+tanks+';                 // number of tanks, placed along +X',
 '    const double SPACING = '+f(o.sp||(I.d+4000))+';        // centre-to-centre distance',
 '    const string TAG = "TK";              // part name prefix',
-'    const string SHELL_PROFILE = "PL{H}*{T}";   // plate on edge: height first, then thickness',
+'    const string SHELL_PROFILE = "PL{H}*{T}";   // plate on edge: height first, then thickness (the macro also tries the swapped name and other rotations by itself until the plate stands upright)',
+'    const string RAFTER_PROFILE = "UPN{H}";     // roof rafter channel: change to a channel name that exists in your profile catalog',
+'    const string STRINGER_PROFILE = "UPN120";   // stair stringer channel',
+'    const string RAIL_PROFILE = "PD33.7*3.2";   // stair handrail pipe DN25',
+'    // switch parts of the model on or off',
+'    static readonly bool MODEL_TOP_ANGLE = '+fl(o.ta)+', MODEL_ROOF_STRUCT = '+fl(o.roof)+', MODEL_HANDRAIL = '+fl(o.rail)+', MODEL_STAIR = '+fl(o.stair)+';',
 '',
 '    // ---- tank data ----',
 '    const double DIN = '+f(d.Rin*2)+', HTOT = '+f(d.H)+', RISE = '+f(d.rise)+', ROOF_T = '+f(d.rt)+', ROOF_R = '+f(d.rOut)+';',
+'    const double BOT_T = '+f(d.tb)+', BOT_PROJ = '+f(d.bp)+';',
+'    const double CD_BOT_T = 14;           // bottom plate under the clean-out door (its top stays flush with the bottom plate top)',
 '    const int ROOF_FACETS = 24;',
 '    const int ANCH_N = '+d.anch.n+'; const double ANCH_D = '+f(d.anch.d)+', ANCH_A0 = '+f(d.anch.a0)+', ANCH_R = '+f(d.anch.r)+';',
+'    // top angle '+cm(d.topA.nm)+': vertical leg, horizontal leg, thickness',
+'    const double TOP_A = '+f(d.topA.a)+', TOP_B = '+f(d.topA.b)+', TOP_T = '+f(d.topA.t)+';',
+'    // roof structure: rafters, channel height, centre ring diameter',
+'    const int RAF_N = '+d.raf.n+'; const double RAF_H = '+f(d.raf.h)+', RING_D = '+f(d.raf.ring)+';',
+'    // roof handrail: radius, opening angle (stair top), opening width, post pitch',
+'    const double HR_R = '+f(d.rail.r)+', HR_AO = '+f(d.rail.ao)+', HR_OW = 1000, HR_PIT = 1200;',
+'    // helical stairway: risers, centre line radius, width, start angle, riser height',
+'    const int ST_N = '+d.stair.n+'; const double ST_RC = '+f(d.stair.rc)+', ST_W = 800, ST_S0 = '+f(d.stair.s0)+', ST_RS = '+f(d.stair.rs)+';',
 '',
 '    // mark, course, thickness, height, bottom elevation, start angle, end angle',
 '    static readonly Sh[] SHELL = new Sh[] {',sh,'    };',
@@ -2751,26 +3178,29 @@ const NL=String.fromCharCode(10),hdr=[NL+'    // ---- settings ----',
 '    static readonly Nz[] NOZ = new Nz[] {',nz,'    };',''].join(NL),
 mk='public static class PetroPowerTank'+NL+'{',
 csBody=TEKLA_CS.replace(mk,()=>mk+hdr);
-return `// petroPower - Tekla Structures 2020 model builder (generated ${new Date().toISOString().slice(0,10)})
+return `// petroPower - Tekla Structures 3D model builder for Tekla 2020 to 2024 (generated ${new Date().toISOString().slice(0,10)})
 // Tank: ${cm(I.name)} | ${cm(I.customer)} | ${cm(I.project)}
 // Units: mm. Origin = tank centre at bottom plate level (X, Y = 0, Z = 0). Angles: degrees clockwise from +Y.
-// Built from the nesting layout: shell plate marks and start angles, bottom strips, openings, pads and nozzles.
+// Built from the same data as the drawings: nesting layout (shell plate marks and start angles, bottom strips, openings, pads),
+// nozzles, anchor bolts, top angle, roof facets, roof rafters and centre ring, roof handrail and helical stairway.
 //
 // HOW TO RUN (test on a copy of a model first):
-//  A) Tekla macro: save this file in a Tekla macro folder (see Settings > Options > Advanced > Macros directory),
-//     then Applications & components > Macros, pick the file and Run.
-//  B) If your setup does not accept the #pragma lines, make a C# console app (.NET Framework 4.6.1 or later) that
-//     references Tekla.Structures.dll and Tekla.Structures.Model.dll from the Tekla bin folder, delete the
-//     Script class below and call PetroPowerTank.Build() from Main.
+//  1. Save this .cs file in a Tekla macro folder (the "macros" folder of your model, or the folder set in
+//     Settings > Options > Advanced Options > Macros directory).
+//  2. In Tekla: Applications & components > Macros, pick the file, Run. Watch the status bar: it ends with the number of objects created.
+//  Do NOT add assembly reference lines of your own and do NOT copy Tekla.Structures.dll next to the macro: Tekla 2024 already references its own
+//  DLLs when it compiles a macro, and a second reference gives error CS1703 or "Could not load file or assembly".
+//  Option B (if the macro list does not accept the file): make a C# console app (.NET Framework 4.8) that references
+//  Tekla.Structures.dll and Tekla.Structures.Model.dll from the Tekla bin folder, delete the Script class below
+//  and call PetroPowerTank.Build() from Main with a Tekla model open.
 //
-// NOT MODELLED: top angle, stairs, platforms, roof structure, roof openings, bottom lap, weld preparations.
-// Shell plates are curved PolyBeams with a plate profile. If a plate shows lying flat in Tekla, change SHELL_PROFILE.
-#pragma warning disable 1633
-#pragma reference "Tekla.Structures.dll"
-#pragma reference "Tekla.Structures.Model.dll"
+// NOT MODELLED: wind or stiffening rings, name plate, bottom lap (sketch plates are modelled as butt strips), weld preparations,
+// nozzle flanges, stair brackets and landings.
+// Parts are built one by one: if one fails, the others still build, the status bar shows the first error, and the full list of errors is written to petroPower_macro_log.txt on your Desktop.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using Tekla.Structures;
 using Tekla.Structures.Geometry3d;
 using Tekla.Structures.Model;
@@ -2786,184 +3216,137 @@ namespace Tekla.Technology.Akit.UserScript
 
 ${csBody}
 `}
-function teklaRows(I,R,N,o){const d=teklaData(I,R,N),r=[['Mark','Type','Course','Thk mm','Size mm','Angle start-end deg / position','Opening on plate']];
+const FLG=[[60.3,152.4,19.1],[88.9,190.5,23.9],[114.3,228.6,23.9],[168.3,279.4,25.4],[219.1,342.9,28.6],[273.1,406.4,30.2],[323.9,482.6,31.8],[406.4,596.9,35.1],[457.2,635,38.9],[508,698.5,42.9],[609.6,812.8,47.8]];
+function flRows(x,r,o){const nt=o.neck||8,man=/man(way|hole)/i.test(x.d),di=x.od-2*nt;let odf=0,tf=0,tc=0;if(!man){const q=FLG.find(a=>Math.abs(x.od-a[0])<.08*a[0]);if(q){odf=q[1];tf=q[2]}}
+if(!odf){if(man){odf=di+222;tf=12;tc=14}else{odf=x.od*1.6;tf=Math.max(16,x.od*.1)}}
+r.push(['FL-'+x.m,'Nozzle flange (B16.5 class 150 size)','',tf,'OD '+Math.round(odf*10)/10+' ID '+Math.round(di*10)/10,'at the nozzle tip','']);
+if(man){const nh=Math.max(8,4*Math.round(di/609.6*(x.loc=='SHELL'?7:5)));r.push(['CV-'+x.m,'Manway cover plate','',tc,'DIA '+Math.round(odf),'on the flange','']);r.push(['NB-'+x.m+'..','Manway bolts D20','','','D20','x '+nh+' on bolt circle '+Math.round(di+158),''])}}
+function teklaRows(I,R,N,o){o=o||{};const d=teklaData(I,R,N),r=[['Mark','Type','Course','Thk mm','Size mm','Angle start-end deg / position','Opening on plate']];
 d.shell.forEach(s=>r.push([s.m,'Shell plate (curved)','C'+(s.ci+1),s.t,Math.round(s.h)+' x '+Math.round(s.L)+' arc',s.a0.toFixed(1)+' - '+s.a1.toFixed(1),d.noz.filter(x=>x.pc==s.m).map(x=>x.m).join(' ')]));
 d.bot.forEach(b=>{const xs=b.pts.map(p=>p[0]),ys=b.pts.map(p=>p[1]);r.push([b.m,'Bottom plate','',b.t,Math.round(Math.max(...xs)-Math.min(...xs))+' x '+Math.round(Math.max(...ys)-Math.min(...ys))+' (trimmed to circle)','centre ' + Math.round((Math.max(...xs)+Math.min(...xs))/2)+', '+Math.round((Math.max(...ys)+Math.min(...ys))/2),''])});
-d.noz.forEach(x=>{r.push([x.m,x.loc=='SHELL'?'Shell nozzle':'Roof nozzle',x.ci>0?'C'+x.ci:'',o.neck||8,(x.cl?x.od+' x '+x.od:'OD '+x.od)+' proj '+x.pr,x.an+' deg, '+(x.loc=='SHELL'?'el ':'radius ')+x.el,x.pc]);if(x.pad)r.push(['PD-'+x.m,'Reinforcing pad','',x.tp,x.cl?x.Dp+' x '+x.Dp:'OD '+x.Dp+' ID '+x.od,x.an+' deg','']);});
+d.noz.forEach(x=>{r.push([x.m,x.loc=='SHELL'?'Shell nozzle':'Roof nozzle',x.ci>0?'C'+x.ci:'',o.neck||8,(x.cl?x.od+' x '+x.od:'OD '+x.od)+' proj '+x.pr,x.an+' deg, '+(x.loc=='SHELL'?'el ':'radius ')+x.el,x.pc]);if(x.pad)r.push(['PD-'+x.m,'Reinforcing pad','',x.tp,x.cl?x.Dp+' x '+(x.od+(x.Dp-x.od)/2)+' (door bottom to pad top)':'OD '+x.Dp+' ID '+x.od,x.an+' deg','']);
+if(!x.cl)flRows(x,r,o);
+if(x.cl){const tn=Math.max(x.t,8);r.push(['NZ-'+x.m+'-L/R/T','Clean-out neck plates (2 sides + top)','',tn,(x.od+2*tn)+' wide x '+x.pr,x.an+' deg, door bottom flush with tank bottom','']);r.push(['FL-'+x.m,'Clean-out flange frame','',14,(x.od+76)+' x '+(x.od+tn+38+d.tb/2),'opening '+x.od+' x '+x.od,'']);r.push(['CV-'+x.m,'Clean-out cover plate','',14,(x.od+76)+' x '+(x.od+tn+38+d.tb/2),'','']);r.push(['BP-'+x.m,'Bottom plate under clean-out door','',14,(x.od+76)+' wide','top flush with the bottom plate','']);r.push(['CDB..','Clean-out bolts M20','','','D20 x 58','about 18 around the opening','']);}});
 for(let i=0;i<d.anch.n;i++)r.push(['AB'+String(i+1).padStart(2,'0'),'Anchor bolt','','D'+d.anch.d,'L 500',(d.anch.a0+i*360/d.anch.n).toFixed(1)+' deg at R '+Math.round(d.anch.r),'']);
 for(let i=0;i<24;i++)r.push(['RF'+String(i+1).padStart(2,'0'),'Roof plate (facet)','',d.rt,'cone facet',(i*15)+' - '+((i+1)*15)+' deg','']);
+if(o.ta!==false){r.push(['TA-V01..96','Top angle, vertical leg (96 facets)','',d.topA.t,d.topA.a+' high',d.topA.nm,'']);r.push(['TA-H01..96','Top angle, horizontal leg (96 facets)','',d.topA.t,d.topA.b+' wide',d.topA.nm,''])}
+if(o.roof!==false){for(let i=0;i<d.raf.n;i++)r.push(['RAF'+String(i+1).padStart(2,'0'),'Roof rafter','','','UPN'+d.raf.h,(360*(i+.5)/d.raf.n).toFixed(1)+' deg','']);r.push(['RING','Roof centre ring','',8,'OD '+d.raf.ring+' x 400','centre',''])}
+if(o.rail!==false){r.push(['HP01..','Roof handrail posts','','','L50x50x5 H 1100','pitch 1200, opening at '+d.rail.ao+' deg','']);r.push(['HR-TOP / HR-MID','Roof handrail rails','','','L50x50x5','R '+Math.round(d.rail.r),'']);r.push(['HR-TOE','Roof handrail toe plate','',5,'150 high','R '+Math.round(d.rail.r),''])}
+if(o.stair!==false){r.push(['TR001..'+String(d.stair.n).padStart(3,'0'),'Stair treads','',5,'800 x '+Math.round(2*Math.PI*d.stair.rc/d.stair.n)+' going',d.stair.n+' risers x '+d.stair.rs.toFixed(1),'']);r.push(['TS...','Tread supports','','','L50x50x5 x 800','2 per tread','']);r.push(['STR-IN / STR-OUT','Stair stringers','','','UPN120','start '+d.stair.s0+' deg','']);r.push(['SP...','Stair handrail posts','','','L50x50x5 H 1000','about every 1500','']);r.push(['SR-TOP / SR-MID','Stair handrail rails','','','PD33.7x3.2','1000 and 500 above tread',''])}
 return r}
 function teklaHTML(I,R,N){const d=teklaData(I,R,N),dg=Math.ceil((I.d+4000)/1000)*1000,np=d.noz.filter(x=>x.pad).length;
-return `<div class="card" id="tk_tekla"><h2>Tekla Structures 2020 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the tank as a Tekla 3D model from the same layout as the cutting DXFs: <b>${d.shell.length}</b> shell plate${d.shell.length==1?'':'s'} with the marks and start angles of the nesting, <b>${d.bot.length}</b> bottom plate${d.bot.length==1?'':'s'} from the cutting sheet strips, <b>${d.noz.length}</b> nozzles (necks, openings cut in the plate that carries them) and <b>${np}</b> reinforcing pad${np==1?'':'s'}, 24 roof facets and ${d.anch.n} anchor bolts. Tekla models cannot be written as a file outside Tekla, so the download is a macro that you run inside Tekla 2020.</p>
+return `<div class="card" id="tk_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the tank as a Tekla 3D model from the same data as the drawings: <b>${d.shell.length}</b> shell plate${d.shell.length==1?'':'s'} with the marks and start angles of the nesting, <b>${d.bot.length}</b> bottom plate${d.bot.length==1?'':'s'} from the cutting sheet strips, <b>${d.noz.length}</b> nozzles (necks and openings in the plate that carries them, openings in the roof) with <b>${np}</b> rolled reinforcing pad${np==1?'':'s'}, a bolted flange on every round nozzle (with cover plate and bolts on the manways), the flush clean-out door (neck, flange, cover plate, bolts and a 14 mm bottom plate under the door), 24 roof facets, ${d.anch.n} anchor bolts, the top angle ${d.topA.nm}, <b>${d.raf.n}</b> roof rafters UPN${d.raf.h} with the centre ring, the roof handrail and the helical stairway (<b>${d.stair.n}</b> risers). Tekla models cannot be written as a file outside Tekla, so the download is a macro that you run inside Tekla 2020 to 2024.</p>
 <div class="fld"><label>Steel grade in Tekla<input id="tk_tkg" value="A36" style="width:110px"></label><label>Nozzle neck wall (mm)<input id="tk_tkn" type="number" step="any" value="8"></label><label>Tanks in model<input id="tk_tkc" type="number" min="1" max="20" step="1" value="1"></label><label>Centre spacing (mm)<input id="tk_tks" type="number" step="any" value="${dg}"></label></div>
+<div class="fld"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_ta" checked> Top angle</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_roof" checked> Roof rafters and centre ring</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_rail" checked> Roof handrail</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_stair" checked> Helical stairway</label></div>
 <div class="ctrl"><button class="btn go" id="tk_tkm">Download Tekla macro (.cs)</button><button class="btn" id="tk_tkp">Download part list (CSV)</button><button class="btn" id="tk_tkd">Download 3D DXF (Tekla reference model)</button></div>
-<p class="note"><b>Run:</b> open a copy of your model, then run the .cs file from Applications &amp; components &gt; Macros (or compile it as an Open API console app: the instructions are at the top of the file). <b>Check after the run:</b> shell plates are curved plates on edge: if they appear flat, change SHELL_PROFILE in the macro. Plate thickness, nozzle neck wall and the grade are your settings above. The 3D DXF is a faceted shape of the whole tank: add it in Tekla as a reference model to compare with the built model. Not modelled: top angle, stairs, platforms, roof structure, roof openings, bottom lap and weld preparations. This macro was generated here and not run inside Tekla, so test it on a copy before using the model.</p></div>`}
-function teklaBind(out,I,R,N){if(!q('#tk_tkm'))return;const gv=()=>({grade:q('#tk_tkg').value.trim()||'A36',neck:+q('#tk_tkn').value||8,tanks:Math.max(1,Math.min(20,Math.round(+q('#tk_tkc').value)||1)),sp:+q('#tk_tks').value||I.d+4000}),nm=(String(I.name||'tank').replace(/[^\w\-]+/g,'_')||'tank');
-q('#tk_tkm').onclick=()=>dl(nm+'-tekla2020-model.cs','\ufeff'+teklaMacro(I,R,N,gv()),'text/plain');
-q('#tk_tkp').onclick=()=>dl(nm+'-tekla-part-list.csv','\ufeff'+teklaRows(I,R,N,gv()).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in a Tekla macro folder (for example the macros folder of your model), open a copy of your model, then Applications &amp; components &gt; Macros, pick the file and Run. The status bar ends with the number of objects created. <b>Do not</b> add <code>#pragma reference</code> lines or copy the Tekla DLLs next to the macro: Tekla 2024 already loads them, and a second reference gives the CS1703 / "Could not load file or assembly" compile errors. <b>Check after the run:</b> steel grade and the channel names (UPN, L and PD profiles) must exist in your Tekla catalogs: change the names at the top of the macro if not. The macro measures the first shell plate in Tekla and tries profile name and rotation combinations until the plate stands on edge. Top angle legs are modelled as plates so they always sit the right way up. Not modelled: wind or stiffening rings, name plate, bottom lap, weld preparations, bolts and holes of the nozzle flanges (only the manway flanges get bolts), stair brackets and landings. This macro was generated here and has not been run inside Tekla, so test it on a copy before using the model.</p></div>`}
+function teklaBind(out,I,R,N){if(!q('#tk_tkm'))return;const gv=()=>({grade:q('#tk_tkg').value.trim()||'A36',neck:+q('#tk_tkn').value||8,tanks:Math.max(1,Math.min(20,Math.round(+q('#tk_tkc').value)||1)),sp:+q('#tk_tks').value||I.d+4000,ta:q('#tk_ox_ta').checked,roof:q('#tk_ox_roof').checked,rail:q('#tk_ox_rail').checked,stair:q('#tk_ox_stair').checked}),nm=(String(I.name||'tank').replace(/[^\w\-]+/g,'_')||'tank');
+q('#tk_tkm').onclick=()=>dl(nm+'-tekla2024-model.cs','﻿'+teklaMacro(I,R,N,gv()),'text/plain');
+q('#tk_tkp').onclick=()=>dl(nm+'-tekla-part-list.csv','﻿'+teklaRows(I,R,N,gv()).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
 q('#tk_tkd').onclick=()=>dl(nm+'-3d-reference.dxf',dxf3d(I,R),'application/dxf')}
 
+/*VAL-START*/
+const OKc=m=>({s:'ok',m:m||'OK'}),WNc=m=>({s:'warn',m}),BDc=m=>({s:'bad',m}),NONE={s:'',m:''},REQc={s:'bad',m:'Required',blank:true};
+const tminN=Dm=>Dm<15?5:Dm<36?6:Dm<=60?8:10;            /* API 650 5.6.1.1, new construction */
+const tmin653=Dm=>Dm<15?2.5:Dm<36?3.8:Dm<=60?5:6.4;      /* API 653 4.3.3 minimum for continued service */
+function vrules(c){/* c.s(k)=trimmed string, c.n(k)=number|null */
+const R={},s=c.s,n=c.n,L=k=>{const t=s(k);return t===''?null:t.split(',').map(x=>x.trim()).filter(x=>x!=='').map(Number)};
+const cs=L('courses'),csOK=cs&&cs.length&&cs.every(x=>isFinite(x)&&x>0),H=csOK?cs.reduce((a,b)=>a+b,0):null,D=n('d'),Dm=D>0?D/1000:null;
+const req=(k,f)=>{const v=n(k);if(s(k)==='')return REQc;if(v===null||!isFinite(v))return BDc('Not a number');return f(v)};
+const opt=(k,f)=>{if(s(k)==='')return NONE;const v=n(k);if(v===null||!isFinite(v))return BDc('Not a number');return f(v)};
+const nonneg=(k,mx,wmx,u)=>opt(k,v=>v<0?BDc('Cannot be negative'):v>mx?BDc(`Unrealistic: > ${mx} ${u}`):v>wmx?WNc(`High (> ${wmx} ${u}); confirm with owner`):OKc());
+R.name=s('name')?OKc():REQc;R.customer=s('customer')?OKc():NONE;R.project=s('project')?OKc():NONE;
+R.d=req('d',v=>v<=0?BDc('Must be > 0 mm'):v>61000?BDc('One-foot method (API 650 5.6.3.1) limited to D <= 61 m; use variable-point method'):v<3000?WNc('Very small tank (D < 3 m); check API 650 scope'):OKc(`D = ${(v/1000).toFixed(2)} m`));
+R.courses=(()=>{if(cs===null)return REQc;if(!cs.length)return REQc;const bad=cs.findIndex(x=>!isFinite(x)||x<=0);if(bad>=0)return BDc(`Course ${bad+1} must be a number > 0`);
+if(cs.length>20)return BDc('More than 20 courses is not realistic');const pw=n('pw');if(pw>0&&cs.some(x=>x>pw))return WNc(`A course is taller than stock plate width ${pw} mm: needs splicing`);
+if(cs.slice(0,-1).some(x=>x<1800))return WNc('API 650 5.1.5 prefers shell plate widths >= 1800 mm (allowed, confirm with owner)');return OKc(`${cs.length} courses, H = ${H} mm`)})();
+R.tdr=(()=>{const t=L('tdr');if(t===null)return NONE;if(t.some(x=>!isFinite(x)||x<0))return BDc('Thicknesses must be numbers >= 0 (0 = auto)');if(csOK&&t.length>cs.length)return BDc(`${t.length} values but only ${cs.length} courses`);
+if(t.some(x=>x>45))return BDc('Shell plate > 45 mm exceeds API 650 4.2.5 / 5.6.1 limit');const tm=Dm?tminN(Dm):0,t6=Dm?tmin653(Dm):0;
+const lo=t.find(x=>x>0&&Dm&&x<t6);if(lo!==undefined)return BDc(`${lo} mm is below API 653 4.3.3 minimum ${t6} mm for D = ${Dm.toFixed(1)} m`);
+const lo2=t.find(x=>x>0&&Dm&&x<tm);if(lo2!==undefined)return WNc(`${lo2} mm < API 650 5.6.1.1 new-tank minimum ${tm} mm: only valid for an existing tank assessed to API 653 (tool will adopt the code thickness)`);
+for(let i=1;i<t.length;i++)if(t[i]>0&&t[i-1]>0&&t[i]>t[i-1])return WNc(`Course ${i+1} is thicker than course ${i} (API 650 5.6.1 non-increasing upward)`);
+if(t.some(x=>x>0&&Math.abs(x-Math.round(x))>1e-9&&Math.abs(x*2-Math.round(x*2))>1e-9))return WNc('Not a standard plate thickness');return OKc()})();
+R.hll=req('hll',v=>v<=0?BDc('Must be > 0 mm'):H!==null&&v>H?BDc(`Above shell height ${H} mm (API 650 5.6.1)`):H!==null&&v<0.5*H?WNc('Design level under 50 % of shell height: check capacity intent'):OKc());
+R.nll=req('nll',v=>v<=0?BDc('Must be > 0 mm'):n('hll')>0&&v>n('hll')?BDc('Normal level cannot exceed design liquid level'):OKc());
+R.sg=req('sg',v=>v<=0?BDc('Must be > 0'):v>2.5?BDc('Unrealistic specific gravity (> 2.5)'):v<0.6||v>1.3?WNc('Unusual product SG (< 0.6 or > 1.3); confirm design SG (API 650 5.6.3)'):v<1?OKc('Water-test governs hydrostatic check (tt)'):OKc());
+R.caS=nonneg('caS',13,6,'mm');R.caB=nonneg('caB',13,6,'mm');R.caR=nonneg('caR',13,6,'mm');
+R.sd=req('sd',v=>v<=0?BDc('Must be > 0 MPa'):v>260?BDc('Above any API 650 Table 5-2 allowable (<= ~208 MPa)'):v>208||v<80?WNc('Outside API 650 Table 5-2 range (about 80-208 MPa)'):OKc());
+R.st=req('st',v=>v<=0?BDc('Must be > 0 MPa'):v>300?BDc('Above any API 650 Table 5-2 allowable (<= ~236 MPa)'):n('sd')>0&&v<n('sd')?WNc('St is normally >= Sd (Table 5-2)'):v>236?WNc('Outside API 650 Table 5-2 range'):OKc());
+R.bt=req('bt',v=>v<=0?BDc('Must be > 0 mm'):v<2.5?BDc('Below API 653 4.4 minimum bottom thickness (about 2.5 mm)'):v<6?WNc('< 6 mm (API 650 5.4.1 new bottom): only for existing tank per API 653 4.4'):v<6+(n('caB')||0)?WNc(`Less than 6 + CA = ${6+(n('caB')||0)} mm: tool adopts ${6+(n('caB')||0)} mm`):v>13?WNc('Bottom > 13 mm: annular plate / special design'):OKc());
+R.bp=req('bp',v=>v<0?BDc('Cannot be negative'):v<50?BDc('API 650 5.4.2: bottom must project >= 50 mm beyond shell'):v>150?WNc('Projection > 150 mm is unusual'):OKc());
+R.rt=req('rt',v=>v<=0?BDc('Must be > 0 mm'):v<5?BDc('API 650 5.10.2.2: roof plate >= 5 mm'):v<5+(n('caR')||0)?WNc(`Less than 5 + CA = ${5+(n('caR')||0)} mm: tool adopts that`):v>13?WNc('Roof plate > 13 mm is unusual'):OKc());
+R.slope=req('slope',v=>v<=0?BDc('Must be > 0'):v<0.0625?BDc('API 650 5.10.2.1: slope >= 1:16 (0.0625)'):v>0.75?BDc('API 650 5.10.2.1: slope <= 9:12 (0.75)'):v<0.07||v>0.7?WNc('Close to the API 650 slope limit (0.0625 - 0.75)'):OKc());
+R.rs=nonneg('rs',500000,100000,'kg');
+R.ta=(()=>{const t=s('ta');if(!t)return REQc;const m=t.match(/^L?\s*(\d+(?:\.\d+)?)\s*[xX*]\s*(\d+(?:\.\d+)?)\s*[xX*]\s*(\d+(?:\.\d+)?)$/);if(!m)return BDc('Use format L80x80x8 (leg x leg x thickness)');const a=+m[1],b=+m[2],th=+m[3];
+if(!(a>0&&b>0&&th>0))return BDc('Dimensions must be > 0');if(th>=Math.min(a,b))return BDc('Thickness must be smaller than the leg');if(!Dm)return WNc('Enter diameter to check minimum size');const mn=Dm<=11?[50,5]:Dm<=18?[50,6]:[75,10];
+if(Math.min(a,b)<mn[0]||th<mn[1])return BDc(`API 650 5.1.5.9: minimum L${mn[0]}x${mn[0]}x${mn[1]} for D = ${Dm.toFixed(1)} m`);return a!==b?WNc('Unequal angle: confirm leg orientation'):OKc()})();
+R.pi=opt('pi',v=>v<0?BDc('Vacuum/negative pressure is not covered (API 650 Annex V)'):v>18?BDc('API 650 Annex F limit 18 kPa (2.5 psig)'):v>1?WNc('Above roof-weight limit: Annex F design required'):OKc());
+R.wind=req('wind',v=>v<=0?BDc('Must be > 0 km/h'):v>300?BDc('Unrealistic wind speed (> 300 km/h)'):v>190?WNc('Above API 650 basic 190 km/h: owner-specified, check 5.2.1 / 5.9'):v<100?WNc('Low design wind; confirm site data'):OKc());
+R.na=opt('na',v=>!Number.isInteger(v)||v<0?BDc('Whole number >= 0'):v===0?WNc('No anchors: valid only if API 650 5.11 shows none required'):(()=>{if(v<4)return BDc('At least 4 anchors');if(Dm&&Math.PI*D/v>3000)return BDc(`Spacing ${(Math.PI*D/v).toFixed(0)} mm > 3000 mm (API 650 5.12)`);return v%4?WNc('Number of anchors should be a multiple of 4'):OKc(Dm?`Spacing ${(Math.PI*D/v).toFixed(0)} mm`:'OK')})());
+R.ad=opt('ad',v=>v<=0?BDc('Must be > 0 mm'):v<20?BDc('Below the API 650 5.12 minimum bolt size (about 25 mm / 1 in)'):v<25?WNc('Less than 25 mm (1 in) minimum'):v>64?WNc('Very large bolt: confirm'):OKc());
+R.aa=opt('aa',v=>v<=0?BDc('Must be > 0 MPa'):v>400?BDc('Unrealistic allowable stress'):v<70||v>210?WNc('Outside API 650 Table 5-21 range (about 70-210 MPa)'):OKc());
+const ang=k=>opt(k,v=>v<0||v>360?BDc('Angle must be 0 - 360 deg'):OKc());R.a0=ang('a0');R.s0=ang('s0');
+R.pl=req('pl',v=>v<=0?BDc('Must be > 0 mm'):v>24000?BDc('Unrealistic plate length'):v<3000||v>12192?WNc('Outside normal stock range (3000 - 12192 mm)'):OKc());
+R.pw=req('pw',v=>v<=0?BDc('Must be > 0 mm'):v>4500?BDc('Unrealistic plate width'):v<1200||v>3500?WNc('Outside normal stock range (1200 - 3500 mm)'):OKc());
+R.padf=req('padf',v=>v<=1?BDc('Pad OD must be larger than nozzle OD (> 1)'):v>4?BDc('Unrealistic pad size'):v<1.5||v>2.5?WNc('Usual pad OD is 1.5 - 2.5 x nozzle OD (API 650 5.7.2)'):OKc());
+R.padt=opt('padt',v=>{if(v<0)return BDc('Cannot be negative');const t=(L('tdr')||[]).filter(x=>x>0);const mt=t.length?Math.min(...t):null;return mt&&v>1.5*mt?WNc('Pad thicker than 1.5 x shell (API 650 5.7.2)'):v>50?WNc('Pad > 50 mm is unusual'):OKc()});
+R.pkm=opt('pkm',v=>v<0?BDc('Cannot be negative'):v>13?BDc('API 650 7.5 peaking limit 13 mm'):v>10.4?WNc('Within 13 mm but > 80 % of limit'):OKc());
+R.bdm=opt('bdm',v=>v<0?BDc('Cannot be negative'):v>13?BDc('API 650 7.5 banding limit 13 mm'):v>10.4?WNc('Within 13 mm but > 80 % of limit'):OKc());
+R.plm=opt('plm',v=>{if(v<0)return BDc('Cannot be negative');if(H===null)return WNc('Enter course heights to check plumbness');const lim=Math.min(H/200,125);return v>lim?BDc(`Above limit ${lim.toFixed(0)} mm (H/200, max 125 mm, API 650 7.5)`):v>0.8*lim?WNc(`Within ${lim.toFixed(0)} mm but > 80 % of limit`):OKc(`Limit ${lim.toFixed(0)} mm`)});
+R.rdm=opt('rdm',v=>{if(!Dm)return WNc('Enter diameter to check radius tolerance');const lim=Dm<12?13:Dm<45?19:Dm<75?25:32;return Math.abs(v)>lim?BDc(`Beyond +/-${lim} mm at 0.3 m (API 650 7.5)`):Math.abs(v)>0.8*lim?WNc(`Within +/-${lim} mm but > 80 % of limit`):OKc(`Limit +/-${lim} mm`)});
+return R}
+function vnoz(text,roof,D,H){/* returns {s,m} for nozzle schedule textarea */
+const rows=String(text).split('\n').map(x=>x.trim()).filter(Boolean);if(!rows.length)return NONE;const seen=new Set();let warn='';
+for(let i=0;i<rows.length;i++){const f=rows[i].split(',').map(x=>x.trim()),ln=`Line ${i+1}`;if(f.length<6||!f[0])return BDc(`${ln}: need 6 fields: mark, description, OD, angle, ${roof?'radius':'elevation'}, projection`);
+if(seen.has(f[0]))return BDc(`${ln}: duplicate mark ${f[0]}`);seen.add(f[0]);const [od,an,el,pr]=f.slice(2,6).map(x=>x===''?NaN:Number(x));
+if(!(od>0))return BDc(`${ln}: OD must be a number > 0`);if(!(an>=0&&an<=360))return BDc(`${ln}: angle must be 0 - 360`);if(!isFinite(el)||el<0)return BDc(`${ln}: ${roof?'radius':'elevation'} must be >= 0`);if(!(pr>0))return BDc(`${ln}: projection must be > 0`);
+if(roof&&D&&el+od/2>D/2)return BDc(`${ln}: nozzle falls outside the roof radius ${D/2} mm`);
+if(!roof&&H&&el>H)return BDc(`${ln}: elevation above shell height ${H} mm`);
+if(!roof&&D&&od>D/2)return BDc(`${ln}: OD larger than half the tank diameter`);
+if(!roof&&!/clean/i.test(f[1])&&el<od/2+0&&!warn)warn=`${ln}: nozzle touches the shell-to-bottom corner (API 650 5.7.3)`;
+if(!roof&&od>1000&&!warn)warn=`${ln}: opening > 1000 mm: check API 650 5.7 / 5.8 requirements`}
+return warn?WNc(warn):OKc(`${rows.length} nozzle${rows.length>1?'s':''}`)}
+/*VAL-END*/
+
+/* ---- input validation UI: red = invalid (calculation blocked), amber = allowed with warning, green = OK ---- */
+const VK=FL.map(x=>x[0]),VTA=['noz','rnoz'],vT=new Set();let vOn=false;
+const vctx=()=>({s:k=>{const e=q('#tk_'+k);return e?String(e.value).trim():''},n:k=>{const e=q('#tk_'+k);const t=e?String(e.value).trim():'';return t===''?null:Number(t)}});
+function vEval(){const c=vctx(),R=vrules(c),D=c.n('d'),cs=c.s('courses').split(',').map(x=>+x.trim()).filter(x=>x>0),H=cs.reduce((a,b)=>a+b,0);
+R.noz=vnoz(q('#tk_noz').value,0,D>0?D:0,H);R.rnoz=vnoz(q('#tk_rnoz').value,1,D>0?D:0,0);return R}
+function vPaint(force){if(!vOn)return;const R=vEval(),LB={noz:'Shell nozzles',rnoz:'Roof nozzles'};let nb=0,nw=0,no=0;const bad=[];
+Object.keys(R).forEach(k=>{const r=R[k],e=q('#tk_'+k);if(!e)return;const lab=e.closest('label'),show=!(r.blank&&!vT.has(k)&&!force)&&r.s,st=show?r.s:'';
+if(st==='bad'){nb++;bad.push([k,r.m])}else if(st==='warn')nw++;else if(st==='ok')no++;
+e.dataset.v=st;e.setAttribute('aria-invalid',st==='bad'?'true':'false');
+const lp=lab.querySelector('.vl'),ms=lab.querySelector('.vm');if(lp)lp.dataset.v=st;if(ms){ms.dataset.v=st;ms.textContent=st==='ok'?'':r.m}});
+const sm=q('#tk_vsum');if(sm){sm.innerHTML=`<span class="vs" data-v="bad"><i class="vl" data-v="bad"></i>${nb} invalid</span><span class="vs" data-v="warn"><i class="vl" data-v="warn"></i>${nw} warning${nw==1?'':'s'}</span><span class="vs" data-v="ok"><i class="vl" data-v="ok"></i>${no} valid</span><span class="note" style="margin:0">API 650 / API 653 input checks. Red blocks the calculation.</span>`}
+return{nb,bad,LB}}
+function vGate(){if(!vOn)return true;VK.concat(VTA).forEach(k=>vT.add(k));const r=vPaint(true);if(!r.nb)return true;
+const lab=k=>{const f=FL.find(x=>x[0]===k);return f?f[1]:r.LB[k]};
+q('#tk_out').innerHTML=`<div class="card"><h2><i class="lp" style="background:var(--vr);box-shadow:0 0 7px var(--vr)"></i>${r.nb} input${r.nb==1?' is':'s are'} not accepted</h2><p class="note" style="margin:0 0 8px">The calculation did not run. Fix the red inputs (API 650 / API 653 limits) and press Calculate again.</p><ul class="vlist">${r.bad.map(([k,m])=>`<li><b>${lab(k)}</b>: ${m}</li>`).join('')}</ul></div>`;
+const first=q('#tk_'+r.bad[0][0]);if(first&&first.scrollIntoView)first.scrollIntoView({block:'center',behavior:'smooth'});return false}
+function vInit(){const body=q('#tk_body');VK.forEach(k=>{const e=q('#tk_'+k),lab=e&&e.closest('label');if(!lab||lab.querySelector('.vl'))return;lab.classList.add('vf');lab.insertAdjacentHTML('afterbegin','<i class="vl" data-v=""></i>');lab.insertAdjacentHTML('beforeend','<small class="vm" data-v="" role="status"></small>')});
+VTA.forEach(k=>{const e=q('#tk_'+k),lab=e.closest('label');lab.classList.add('vf');lab.insertAdjacentHTML('afterbegin','<i class="vl" data-v=""></i>');lab.insertAdjacentHTML('beforeend','<small class="vm" data-v="" role="status"></small>')});
+const ctl=q('#tk_run').parentNode;ctl.insertAdjacentHTML('beforebegin','<div id="tk_vsum" class="vsum" aria-live="polite"></div>');
+VK.concat(VTA).forEach(k=>{const e=q('#tk_'+k);const f=()=>{vT.add(k);vPaint()};e.addEventListener('input',f);e.addEventListener('change',f);e.addEventListener('blur',f)});vOn=true;vPaint()}
+function vReset(){vT.clear();vPaint()}
+
 function build(){q('#tk_body').innerHTML=`<div class="hubw"><div class="eyebrow">Storage tanks</div><h1>Tank Design · API 650</h1><p>Welded steel atmospheric tank: shell, bottom, roof, wind, anchorage, weights, plate layout and detailed CAD drawings.</p>
-<div class="card"><h2>Input</h2><div class="fld">${FL.map(([k,l])=>`<label>${l}<input id="tk_${k}" ${num.has(k)?'type="number" step="any"':''} style="width:${['name','customer','project','courses','tdr'].includes(k)?'100%':'110px'}"></label>`).join('')}</div><div class="row"><label class="note">Shell nozzles: mark, description, OD, angle°, elevation, projection<textarea id="tk_noz" rows="8" style="width:100%;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)"></textarea></label><label class="note">Roof nozzles: mark, description, OD, angle°, radius, projection<textarea id="tk_rnoz" rows="8" style="width:100%;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)"></textarea></label></div><div class="ctrl"><button class="btn go" id="tk_run">Calculate and draw</button><button class="btn" id="tk_clr">Clear inputs</button><button class="btn" id="tk_rst">Norpetco Tank 2400 BBL</button></div></div>${FAB.html}${BFC}${SHC}<div id="tk_out"></div></div>`;set(DEF);q('#tk_run').onclick=run;q('#tk_rst').onclick=()=>{set(DEF);run()};FAB.init();bfInit();shInit();q('#tk_clr').onclick=clr;clr()}
-function clr(){FL.forEach(([k])=>q('#tk_'+k).value='');q('#tk_noz').value='';q('#tk_rnoz').value='';q('#tk_out').innerHTML='<div class="card"><p class="note">Enter the tank data above and press <b>Calculate and draw</b>, or press <b>Norpetco Tank 2400 BBL</b> to load the existing inputs.</p></div>';q('#tk_d').dispatchEvent(new Event('change'))}
-function set(D){FL.forEach(([k])=>q('#tk_'+k).value=D[k]);q('#tk_noz').value=D.noz;q('#tk_rnoz').value=D.rnoz}
-function run(){const out=q('#tk_out');let I;try{I=readI();if(!(I.d>0)||!I.courses.length||I.courses.some(x=>!(x>0)))throw Error('Check diameter and course heights');if(I.hll>sum(I.courses))throw Error('Design liquid level is above the shell height');const{steps,R}=design(I);
+<div class="card"><h2>Input</h2><div class="fld">${FL.map(([k,l])=>`<label>${l}<input id="tk_${k}" ${num.has(k)?'type="number" step="any"':''} style="width:${['name','customer','project','courses','tdr'].includes(k)?'100%':'110px'}"></label>`).join('')}</div><div class="row"><label class="note">Shell nozzles: mark, description, OD, angle°, elevation, projection<textarea id="tk_noz" rows="8" style="width:100%;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)"></textarea></label><label class="note">Roof nozzles: mark, description, OD, angle°, radius, projection<textarea id="tk_rnoz" rows="8" style="width:100%;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)"></textarea></label></div><div class="ctrl"><button class="btn go" id="tk_run">Calculate and draw</button><button class="btn" id="tk_clr">Clear inputs</button><button class="btn" id="tk_rst">Norpetco Tank 2400 BBL</button></div></div><div id="tk_out"></div></div>`;set(DEF);q('#tk_run').onclick=run;q('#tk_rst').onclick=()=>{set(DEF);run()};q('#tk_clr').onclick=clr;vInit();clr()}
+function clr(){vT.clear();FL.forEach(([k])=>q('#tk_'+k).value='');q('#tk_noz').value='';q('#tk_rnoz').value='';q('#tk_out').innerHTML='<div class="card"><p class="note">Enter the tank data above and press <b>Calculate and draw</b>, or press <b>Norpetco Tank 2400 BBL</b> to load the existing inputs.</p></div>';q('#tk_d').dispatchEvent(new Event('change'));vT.clear();vPaint()}
+function set(D){FL.forEach(([k])=>q('#tk_'+k).value=D[k]);q('#tk_noz').value=D.noz;q('#tk_rnoz').value=D.rnoz;VK.concat(VTA).forEach(k=>vT.add(k));vPaint()}
+function run(){const out=q('#tk_out');if(!vGate())return;let I;try{I=readI();if(!(I.d>0)||!I.courses.length||I.courses.some(x=>!(x>0)))throw Error('Check diameter and course heights');if(I.hll>sum(I.courses))throw Error('Design liquid level is above the shell height');const{steps,R}=design(I);
 let SH;try{SH=sheets(I,R)}catch(e){console.error(e);SH=[]}
 let CUT;try{CUT=cutSheet(I,R)}catch(e){console.error(e)}
 let NEST;try{if(CUT)NEST=nest(I,R,CUT)}catch(e){console.error(e)}
 
-out.innerHTML=`${CUT?cutHTML(CUT,I,NEST,R):''}${NEST?nestHTML(NEST):''}${NEST?teklaHTML(I,R,NEST):''}${SH.map((s,i)=>`<div class="card"><h2>Drawing ${i+1} · ${s[0]}</h2><p class="note">Sheet ${s[2].nm}, scale 1:${s[2].S}</p><div class="ctrl"><button class="btn go" data-d="${i}">Download DXF</button><button class="btn" data-s="${i}">Download SVG</button></div><div class="stage">${s[2].svg}</div></div>`).join('')}`;
-if(NEST)nestAnim(out,NEST);if(NEST)teklaBind(out,I,R,NEST);try{FAB.update(I,R)}catch(e){console.error(e)}
+out.innerHTML=`${NEST?nestHTML(NEST):''}${NEST?teklaHTML(I,R,NEST):''}${SH.map((s,i)=>`<div class="card"><h2>Drawing ${i+1} · ${s[0]}</h2><p class="note">Sheet ${s[2].nm}, scale 1:${s[2].S}</p><div class="ctrl"><button class="btn go" data-d="${i}">Download DXF</button><button class="btn" data-s="${i}">Download SVG</button></div><div class="stage">${s[2].svg}</div></div>`).join('')}`;
+if(NEST)nestAnim(out,NEST);if(NEST)teklaBind(out,I,R,NEST);
 if(CUT&&q('#tk_cut'))q('#tk_cut').onclick=()=>{const c=[['Part','Mark','Thk mm','Width mm','Length mm','Qty/tank','Unit kg','Total kg'],...CUT.rows.map(r=>r.map((v,j)=>j>5?(+v).toFixed(1):v)),[],['Raw plates per tank','Part','Thk','Strip width','Raw plates'],...CUT.rawN.map(g=>['',g.p,g.t,g.w,g.raw]),['','Roof',CUT.roof.t,'',CUT.roof.raw]];dl('tank-cutting-sheet.csv','\ufeff'+c.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};if(CUT&&NEST)[['#tk_cutnest',()=>cutNestDxf(I,R,NEST),'tank-cutting-nesting-zero-waste.dxf'],['#tk_cutdxf',()=>cutDxf(I,R,NEST,0),'tank-cutting-sheet-plates-with-cutouts.dxf']].forEach(([sel,fx,fn])=>{const b=q(sel);if(b&&!b.disabled)b.onclick=()=>dl(fn,fx(),'application/dxf')});out.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>dl(SH[b.dataset.d][1]+'.dxf',SH[b.dataset.d][2].dxf,'application/dxf'));out.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>dl(SH[b.dataset.s][1]+'.svg',SH[b.dataset.s][2].svgFile,'image/svg+xml'))}catch(e){out.innerHTML=`<div class="card"><p class="lerr">${e.message}</p></div>`}}
 window.TANK={teklaMacro,teklaData,teklaRows,teklaHTML,nestHTML,nestAnim,nest,cutSheet,nzSheet:nozSheet,nzList,kit,bb,dxf3d,design,sheets,readI:()=>0,DEF,nz,lst,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
 })();
 
 </script>
-<script>
-/* ---- petroPower: full tank fabrication process animation (plate to shell) ---- */
-window.FAB=(function(){
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=t=>t*t*(3-2*t),sg=(f,a,b)=>cl((f-a)/(b-a)),P=Math.PI,Q=s=>document.querySelector(s);
-const HTML=`<div class="card" id="fpcard"><style>#fpcard .vp{position:relative}#fpcard .lv{position:absolute;left:8px;bottom:8px;background:rgba(14,25,32,.88);color:#e6eef2;padding:4px 10px;border-radius:5px;font-size:13px;max-width:92%}#fpcard .lv.ok{color:#4cc38a}#fpcard .lv.bad{color:#f0b84a}#fpinfo ul{margin:6px 0 0;padding-left:18px}#fpinfo li{margin:2px 0}#fpinfo h3{margin:12px 0 4px}</style><h2>Fabrication process · plate to shell · 3D animation</h2><p class="note" style="margin:0 0 8px">The whole sequence in order: receive plates, nest and cut, bevel, roll and check the radius, build the bottom (annular butt joints, lapped sketch plates), set out and mark the orientation, then erect and weld the shell courses. It is drawn from your diameter, course heights, plate size and nozzle angles; press Calculate and draw to refresh it. Drag to turn, scroll to zoom, click a step.</p>
-<div class="row"><div><div class="vp"><canvas id="fp_c" class="stage" style="width:100%;display:block;touch-action:none;cursor:grab" role="img" aria-label="3D animation of the full storage tank fabrication process"></canvas><div class="lv" id="fp_lv"></div></div>
-<div class="ctrl"><button class="btn go" id="fp_p">❚❚ Pause</button><button class="btn" id="fp_r">↺ Replay</button><button class="btn" id="fp_pv">Previous</button><button class="btn" id="fp_nx">Next</button><input type="range" id="fp_s" min="0" max="1000" value="0" aria-label="Animation position"><label class="note">Speed <select id="fp_sp"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label></div></div>
-<div><ol class="steps" id="fp_l"></ol></div></div>
-<div id="fpinfo"><h3 id="fp_ti"></h3><div class="row"><div><p id="fp_tx" style="margin:0"></p><ul id="fp_ck"></ul></div><canvas id="fp_in" width="320" height="150" hidden style="flex:0 0 320px;max-width:100%"></canvas></div><p class="note" id="fp_rf"></p></div>
-<p class="note">Thickness, laps and gaps are exaggerated so they can be seen. Bevel angle, gap values, sequence and clause limits are typical screening values: follow your approved drawings, WPS and the API 650 edition in force.</p></div>`;
-let A=null,pend=null,THREE_ST=0,bound=false;
-function load(cb){if(window.THREE)return cb();if(THREE_ST==1)return;THREE_ST=1;const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>{THREE_ST=2;cb()};s.onerror=()=>{THREE_ST=0;const l=Q('#fp_lv');if(l)l.textContent='The 3D library could not load. Check the connection and press Calculate again.'};document.head.appendChild(s)}
-function params(I,R){const n=I.courses.length,hs=I.courses.map(x=>x/1e3),np=R.pl.map(p=>p.np),off=R.pl.map((p,i)=>R.off[i]/p.c*360),p0=R.pl[0];
-return{R:I.d/2e3,hs,np,off,t:p0.t,lp:p0.lp/1e3,pw:(I.pw||1500)/1e3,sl:(I.pl||6000)/1e3,sw:(I.pw||1500)/1e3,tb:I.bt,nz:(I.snoz||[]).map(o=>[o[0],o[3]])}}
-function update(I,R){pend=params(I,R);load(()=>{if(pend){mk(pend);pend=null}})}
-function init(){if(bound)return;bound=true;
-const on=(id,fn)=>{Q(id).onclick=fn};
-on('#fp_p',()=>{if(!A)return;if(A.t>=A.T-.01)A.t=0;A.play=!A.play;Q('#fp_p').textContent=A.play?'❚❚ Pause':'▶ Play'});
-on('#fp_r',()=>{if(!A)return;A.t=0;A.play=true;Q('#fp_p').textContent='❚❚ Pause';A.draw()});
-on('#fp_pv',()=>{if(!A)return;A.t=A.ST0[Math.max(0,A.t-A.ST0[A.cur]>1.5?A.cur:A.cur-1)];A.draw()});
-on('#fp_nx',()=>{if(!A)return;A.t=A.ST0[Math.min(A.D.length-1,A.cur+1)];A.draw()});
-Q('#fp_s').oninput=e=>{if(!A)return;A.play=false;Q('#fp_p').textContent='▶ Play';A.t=e.target.value/1000*A.T;A.draw()};
-Q('#fp_sp').onchange=e=>{if(A)A.spd=+e.target.value};
-const cv=Q('#fp_c');let dr=null;
-cv.onpointerdown=e=>{if(!A)return;dr=[e.clientX,e.clientY];A.user=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
-cv.onpointermove=e=>{if(!dr||!A)return;A.az-=(e.clientX-dr[0])*.008;A.el=cl(A.el+(e.clientY-dr[1])*.008,.05,1.5);dr=[e.clientX,e.clientY]};
-cv.onpointerup=cv.onpointercancel=()=>{dr=null;cv.style.cursor='grab'};
-cv.addEventListener('wheel',e=>{if(!A)return;e.preventDefault();A.user=true;A.dist=cl(A.dist*(1+e.deltaY*.001),3,90)},{passive:false});
-addEventListener('resize',()=>A&&A.size());
-new MutationObserver(()=>A&&A.cur>=0&&A.info(A.cur)).observe(document.documentElement,{attributes:true});
-let last=0;const frame=n=>{const dt=Math.min((n-last)/1000,.1);last=n;if(A&&Q('#fp_c').offsetParent)A.frame(dt);requestAnimationFrame(frame)};requestAnimationFrame(frame)}
-function mk(Pm){
-const rd=A?A.rd:new THREE.WebGLRenderer({canvas:Q('#fp_c'),antialias:true});
-if(A)A.sc.traverse(o=>{if(o.geometry)o.geometry.dispose()});
-const R=Pm.R,hs=Pm.hs,NC=hs.length,H=hs.reduce((a,b)=>a+b,0),z0=hs.map((_,i)=>hs.slice(0,i).reduce((a,b)=>a+b,0)),h0=hs[0],lp=Pm.lp,PL=lp,SL=Pm.sl,SW=Pm.sw;
-const sc=new THREE.Scene();sc.background=new THREE.Color(0x1b2a33);const cam=new THREE.PerspectiveCamera(40,1,.1,400);
-sc.add(new THREE.HemisphereLight(0xffffff,0x405058,.95));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(8,14,6);sc.add(dl);sc.add(new THREE.GridHelper(Math.max(80,H*4),80,0x3a5260,0x273a45));
-const M=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c,side:THREE.DoubleSide},o)),B=(w,h,d,c)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));
-const STEEL=0x8da0ac,DARK=0x3b4c56,ORG=0xe4572e,grp=()=>{const g=new THREE.Group();sc.add(g);return g},GA=grp(),GST=grp(),GB=grp(),GR=grp(),GS=grp(),GC=grp();
-function lab(t,sz=.5){const c=document.createElement('canvas');c.width=320;c.height=64;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(sz*5,sz,1);s.renderOrder=9;s.userData={c,t:''};setL(s,t);return s}
-function setL(s,t){if(s.userData.t===t)return;const c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,320,64);x.fillStyle='rgba(20,35,45,.88)';x.fillRect(0,0,320,64);x.fillStyle='#fff';x.font='600 30px Barlow Semi Condensed,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,34);s.userData.t=t;s.material.map.needsUpdate=true}
-const hook=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),M(ORG)),lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,1,0)]),line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xffd166}));GC.add(hook,line);
-function crane(x,y,z){hook.visible=line.visible=true;hook.position.set(x,y+.5,z);const p=lg.attributes.position;p.setXYZ(0,x,y+.5,z);p.setXYZ(1,x,H+12,z);p.needsUpdate=true}
-/* workshop */
-const tb=B(SL+.8,.5,SW+.4,DARK);tb.position.y=.25;GA.add(tb);const SZ=-(SW/2+4+SL*.3);
-for(let i=0;i<3;i++){const b=B(SL,.12,SW,0x6f828e);b.position.set(0,.06+i*.12,SZ);GST.add(b)}
-const RP=new THREE.Group(),rc=document.createElement('canvas'),CW=1000,CHh=Math.max(120,Math.round(1000*SW/SL));rc.width=CW;rc.height=CHh;const rx=rc.getContext('2d'),rt=new THREE.CanvasTexture(rc),rpl=new THREE.Mesh(new THREE.PlaneGeometry(SL,SW),new THREE.MeshBasicMaterial({map:rt}));rpl.rotation.x=-P/2;rpl.position.y=.041;RP.add(B(SL,.08,SW,STEEL),rpl);GA.add(RP);
-const sx=CW/SL,cols=Math.max(1,Math.floor((SL+.001)/lp)),rows=Math.max(1,Math.floor((SW+.001)/h0)),pwx=lp*sx,phx=h0*sx,CUTS=[];
-for(let j=1;j<=cols;j++)if(j<cols||lp*cols<SL-.01)CUTS.push([j*pwx,0,j*pwx,CHh]);for(let k=1;k<=rows;k++)if(k<rows||h0*rows<SW-.01)CUTS.push([0,k*phx,CW,k*phx]);
-const CLN=CUTS.map(c=>Math.hypot(c[2]-c[0],c[3]-c[1])),CT=Math.max(1,CLN.reduce((a,b)=>a+b,0)),PARTS=[],NM=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){PARTS.push([c*pwx,r*phx]);NM.push('C1-'+(PARTS.length))}
-function arrow(x,y,s){rx.beginPath();rx.moveTo(x,y-s);rx.lineTo(x+s*.6,y);rx.lineTo(x+s*.25,y);rx.lineTo(x+s*.25,y+s);rx.lineTo(x-s*.25,y+s);rx.lineTo(x-s*.25,y);rx.lineTo(x-s*.6,y);rx.fill()}
-function drawRaw(stamp,nest,cut,mark){const fs=Math.max(14,Math.min(46,pwx*.1));rx.setLineDash([]);rx.fillStyle='#7f929e';rx.fillRect(0,0,CW,CHh);
-if(cut>=.999){rx.fillStyle='#677b87';if(lp*cols<SL-.01)rx.fillRect(pwx*cols,0,CW-pwx*cols,CHh);if(h0*rows<SW-.01)rx.fillRect(0,phx*rows,CW,CHh-phx*rows)}
-rx.strokeStyle='#5d7280';rx.lineWidth=4;rx.strokeRect(2,2,CW-4,CHh-4);rx.font='600 '+Math.round(fs*.55)+'px Barlow Semi Condensed,Arial';rx.textAlign='left';
-if(stamp>0){rx.fillStyle='#fff';rx.fillText('Heat no. (from the mill certificate)   '+Pm.t+' mm   '+Math.round(SL*1000)+' x '+Math.round(SW*1000),16,CHh-12)}
-if(nest>0){rx.globalAlpha=nest;rx.setLineDash([10,8]);rx.strokeStyle='#ffd166';rx.lineWidth=3;rx.textAlign='center';PARTS.forEach(([x,y],i)=>{rx.strokeRect(x+4,y+4,pwx-8,phx-8);rx.fillStyle='#ffd166';rx.fillText(NM[i]+'  '+Math.round(lp*1000)+' x '+Math.round(h0*1000),x+pwx/2,y+phx/2)});rx.globalAlpha=1;rx.setLineDash([])}
-let d=cut*CT,tp=null;rx.strokeStyle='#e4572e';rx.lineWidth=5;CUTS.forEach((c,i)=>{const k=cl(d/CLN[i]);if(k>0){rx.beginPath();rx.moveTo(c[0],c[1]);tp=[c[0]+(c[2]-c[0])*k,c[1]+(c[3]-c[1])*k];rx.lineTo(tp[0],tp[1]);rx.stroke()}d-=CLN[i]});
-if(mark>0){rx.globalAlpha=mark;rx.fillStyle='#fff';rx.textAlign='center';PARTS.forEach(([x,y],i)=>{rx.font='700 '+fs+'px Barlow Semi Condensed,Arial';rx.fillText(NM[i],x+pwx*.4,y+phx*.55);arrow(x+pwx*.82,y+phx*.4,fs*.5);rx.font='500 '+Math.round(fs*.42)+'px Barlow,Arial';rx.fillText('top',x+pwx*.82,y+phx*.4+fs*.9);rx.fillText('0\u00b0 edge',x+pwx*.1,y+phx*.9)});rx.globalAlpha=1}
-rt.needsUpdate=true;return tp}
-const torch=new THREE.Mesh(new THREE.ConeGeometry(.09,.35,8),M(ORG));torch.rotation.x=P;const glow=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffd166}));GA.add(torch,glow);
-/* plate (flat or rolled) */
-const NS=90,Y0=.35;
-function mkRoll(tex){const g=new THREE.BufferGeometry(),uv=new Float32Array((NS+1)*4),ix=[];for(let i=0;i<=NS;i++){uv.set([i/NS,1,i/NS,0],i*4);if(i<NS){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((NS+1)*6),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(ix);return new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}))}
-function setRoll(m,sa,kL,kR){const p=m.geometry.attributes.position;for(let i=0;i<=NS;i++){const s=i/NS*PL;let d,k,q;if(s<sa){d=sa-s;k=kL;q=-1}else{d=s-sa;k=kR;q=1}const x=k?Math.sin(k*d)/k:d,y=k?(1-Math.cos(k*d))/k:0;p.setXYZ(i*2,q*x,y+Y0,-h0/2);p.setXYZ(i*2+1,q*x,y+Y0,h0/2)}p.needsUpdate=true;m.geometry.computeBoundingSphere()}
-const pc=document.createElement('canvas');pc.width=500;pc.height=Math.max(60,Math.round(500*h0/lp));const px=pc.getContext('2d'),ph=pc.height;px.fillStyle='#8497a3';px.fillRect(0,0,500,ph);px.strokeStyle='#5d7280';px.lineWidth=4;px.strokeRect(2,2,496,ph-4);px.fillStyle='#fff';px.font='700 '+Math.round(ph*.34)+'px Barlow Semi Condensed,Arial';px.textAlign='center';px.fillText('C1-1',200,ph*.6);px.font='500 '+Math.round(ph*.13)+'px Barlow,Arial';px.fillText('0\u00b0 edge',55,ph*.92);px.fillText('Heat no.',330,ph*.92);px.save();px.translate(430,ph*.1);px.scale(ph/154,ph/154);px.beginPath();px.moveTo(0,0);px.lineTo(30,36);px.lineTo(12,36);px.lineTo(12,80);px.lineTo(-12,80);px.lineTo(-12,36);px.lineTo(-30,36);px.fill();px.restore();
-const ptex=new THREE.CanvasTexture(pc);
-const bench=B(PL+.8,.5,h0+.7,DARK);bench.position.y=.25;GB.add(bench);
-const bp=mkRoll(ptex);setRoll(bp,0,0,0);bp.position.set(-PL/2,.17,0);GB.add(bp);
-const bv=[0,1].map(i=>{const b=B(.07,.03,h0,0xd98b4a);b.position.set(i?PL/2:-PL/2,.53,0);b.scale.z=.001;GB.add(b);return b}),bm=B(.5,.35,.3,ORG);GB.add(bm);
-[[-.55,.15,DARK],[.55,.15,DARK],[0,.55,0x5d7280]].forEach(([x,y,c])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,h0+.4,20),M(c));r.rotation.x=P/2;r.position.set(x,y,0);GR.add(r)});
-const fr=B(1.8,.12,h0+.9,DARK);fr.position.y=-.05;GR.add(fr);const rp=mkRoll(ptex);GR.add(rp);
-const tpl=new THREE.Mesh(new THREE.RingGeometry(.955,1,24,1,-.5/R,1/R),M(0xffd166));GR.add(tpl);
-/* bottom */
-const wl=new THREE.Mesh(new THREE.CylinderGeometry(R+.6,R+.6,.4,64),M(0x6d747a)),sd=new THREE.Mesh(new THREE.CylinderGeometry(R+.45,R+.45,.05,64),M(0xb8a27a));wl.position.y=-.2;sd.position.y=-.015;GS.add(wl,sd);
-const hot=(m,w)=>m.material.color.setHex(w<1?0xff7a3a:0x4b5a63),ann=[],aw=[],AW=Math.min(.85,R*.4),RIN=R-AW;
-for(let i=0;i<8;i++){const a=new THREE.Mesh(new THREE.RingGeometry(RIN,R+.05,12,1,P/2-(i+1)*P/4,P/4),M(i%2?0x7f929e:0x8da0ac));a.rotation.x=-P/2;a.position.y=.03;GS.add(a);ann.push(a);const w=B(AW+.05,.03,.05,ORG),f=i*P/4;w.position.set(Math.sin(f)*(R-AW/2),.06,-Math.cos(f)*(R-AW/2));w.rotation.y=P/2-f;GS.add(w);aw.push(w)}
-const str=[],lw=[],sw=Math.max(.6,Pm.pw),ns=Math.max(1,Math.ceil(2*RIN/(sw-.05))),xs=Array.from({length:ns},(_,i)=>(i-(ns-1)/2)*(sw-.05));
-xs.forEach((x,i)=>{const L2=2*Math.sqrt(Math.max(.04,(RIN+.1)**2-x*x)),m=B(sw,.012,L2,i%2?0x8da0ac:0x7f929e);m.position.set(x,.04+i*.012,0);GS.add(m);str.push(m);if(i<ns-1){const w=B(.05,.03,2*Math.sqrt(Math.max(.04,(RIN+.1)**2-(x+sw/2)**2)),ORG);w.position.set(x+sw/2-.03,.1,0);GS.add(w);lw.push(w)}});
-function bottom(f){ann.forEach((a,i)=>{const t=sg(f,i*.045,i*.045+.07);a.visible=t>0;a.position.y=.03+(1-ez(t))*3});
-aw.forEach((w,i)=>{const t=sg(f,.4+i*.012,.4+i*.012+.07);w.visible=t>0;w.scale.x=Math.max(t,.001);hot(w,sg(f,.5,.56)>=1?1:t<1?0:.5)});
-str.forEach((s,i)=>{const d=.2/Math.max(ns,1),a=.5+i*d,t=sg(f,a,a+.08);s.visible=t>0;s.position.y=.04+i*.012+(1-ez(t))*3});
-lw.forEach((w,i)=>{const a=.72+i*.2/Math.max(ns-1,1),t=sg(f,a,a+.15);w.visible=t>0;w.scale.z=Math.max(t,.001);hot(w,t)})}
-/* marking */
-const mkL=(w,l)=>{const m=B(w,.012,l,0xffe08a);m.position.y=.1;GS.add(m);return m},ln1=mkL(2*(R+1.4),.05),ln2=mkL(.05,2*(R+1.4));
-const cg=new THREE.BufferGeometry().setFromPoints(Array.from({length:129},(_,k)=>{const q=k/128*2*P;return new THREE.Vector3(R*Math.sin(q),.1,-R*Math.cos(q))})),circ=new THREE.Line(cg,new THREE.LineBasicMaterial({color:0xffe08a}));GS.add(circ);
-const arm=B(R,.02,.05,ORG);arm.geometry.translate(R/2,0,0);arm.position.y=.12;GS.add(arm);
-const cmp=[['N 0\u00b0',0],['E 90\u00b0',90],['S 180\u00b0',180],['W 270\u00b0',270]].map(([t,a])=>{const s=lab(t,.6),q=a*P/180;s.position.set(Math.sin(q)*(R+1.5),.4,-Math.cos(q)*(R+1.5));GS.add(s);return s});
-const n0=Pm.np[0],o0=Pm.off[0],pls=Array.from({length:n0},(_,i)=>{const a=o0+i*360/n0,b=a+360/n0,s=lab('C1-'+(i+1)+'  '+Math.round(a)%360+'\u00b0 to '+Math.round(b)%360+'\u00b0',.4),q=(a+b)/2*P/180;s.position.set(Math.sin(q)*(R+.6),.25,-Math.cos(q)*(R+.6));GS.add(s);return s});
-const stp=Array.from({length:8},(_,i)=>{const q=i*P/4+P/8,m=B(.18,.16,.1,ORG);m.position.set(Math.sin(q)*(R+.1),.1,-Math.cos(q)*(R+.1));m.rotation.y=P/2-q;GS.add(m);return m});
-const nz=Pm.nz.slice(0,9).map(([t,a],i)=>{const q=a*P/180,g=new THREE.Group(),p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.7,8),M(ORG));p.position.y=.35;const s=lab(t+'  '+a+'\u00b0',.38);s.position.y=.95;g.add(p,s);const rr=R+2.3+(i%2)*.6;g.position.set(Math.sin(q)*rr,0,-Math.cos(q)*rr);GS.add(g);return g});
-function marking(f){const a=sg(f,0,.15);ln1.visible=ln2.visible=a>0;ln1.scale.x=ln2.scale.z=Math.max(a,.001);
-const c=sg(f,.18,.55),q=c*2*P;circ.visible=c>0;cg.setDrawRange(0,Math.round(c*129));arm.visible=c>0&&c<1;arm.rotation.y=P/2-q;
-cmp.forEach((s,i)=>s.visible=f>.55+i*.03);stp.forEach((s,i)=>s.visible=f>.7+i*.01);pls.forEach((s,i)=>s.visible=f>.8+i*.03);nz.forEach((g,i)=>g.visible=f>.88+i*.012)}
-/* shell */
-const SH=[],spark=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffd166}));GS.add(spark);const tag=lab('',.45);GS.add(tag);
-for(let c=0;c<NC;c++){const np=Pm.np[c],off=Pm.off[c],col=[0x8da0ac,0x9bb0bd,0x7d92a0][c%3],h=hs[c],cp=[];
-for(let i=0;i<np;i++){const a=off+i*360/np,b=a+360/np,m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,h-.02,20,1,true,P-b*P/180,2*P/np),M(col));m.position.y=z0[c]+h/2+.05;GS.add(m);
-const w=B(.04,h,.04,ORG),q=b*P/180;w.position.set(R*Math.sin(q),z0[c]+h/2+.05,-R*Math.cos(q));GS.add(w);cp.push({m,w,a,b})}
-const rg=new THREE.Mesh(new THREE.TorusGeometry(R+.01,.025,6,72),M(ORG));rg.rotation.x=P/2;rg.position.y=z0[c]+.05;GS.add(rg);SH.push({ps:cp,rg,np,h})}
-function erect(f){const gs=f*NC,cc=Math.min(NC-1,Math.floor(gs)),g=f>=1?1:gs-cc;let live='',cr=null;tag.visible=false;spark.visible=false;
-SH.forEach((S,c)=>{const gg=c<cc?1:c==cc?g:0,u=.8/S.np,h=S.h;S.ps.forEach((p,i)=>{const t=c<cc?1:sg(gg,i*u,i*u+u*.9),w=c<cc?1:sg(gg,i*u+u*.9,i*u+u*1.3),y=z0[c]+h/2+.05;p.m.visible=t>0;p.m.position.y=y+(1-ez(t))*5;p.w.visible=w>0;p.w.scale.y=Math.max(w,.001);p.w.position.y=y-h/2*(1-w);hot(p.w,w<1?0:sg(gg,.86,1)>=1?1:.5);
-if(t>0&&t<1&&c==cc){const m=(p.a+p.b)/2*P/180;cr=[R*Math.sin(m),p.m.position.y,-R*Math.cos(m)];tag.visible=true;setL(tag,'C'+(c+1)+'-'+(i+1)+'   '+Math.round(p.a)%360+'\u00b0 to '+Math.round(p.b)%360+'\u00b0');tag.position.set(cr[0]*1.25,p.m.position.y+1.2,cr[2]*1.25);live='Course '+(c+1)+' plate '+(i+1)+': hoist, set on the marked line, fit up'}
-if(w>0&&w<1&&c==cc){spark.visible=true;spark.position.set(R*Math.sin(p.b*P/180),z0[c]+.05+w*h,-R*Math.cos(p.b*P/180));live='Course '+(c+1)+': weld vertical seam at '+Math.round(p.b)%360+'\u00b0'}});
-const rw=sg(gg,.86,1);S.rg.visible=rw>0;hot(S.rg,rw);if(rw>0&&rw<1){spark.visible=true;const q=rw*2*P;spark.position.set((R+.01)*Math.sin(q),z0[c]+.05,-(R+.01)*Math.cos(q));live='Course '+(c+1)+': '+(c?'horizontal seam to course '+c:'shell to bottom fillet weld')}});
-if(cr)crane(cr[0],cr[1],cr[2]);else hook.visible=line.visible=false;
-return f>=1?'All '+NC+' courses erected and welded. Next: roof, nozzles, hydrotest.':live||'Each course starts at a new angle so vertical seams do not line up'}
-/* stages */
-const D=[7,11,8,12,11,9,Math.max(16,NC*2.6)],ST0=D.map((_,i)=>D.slice(0,i).reduce((a,b)=>a+b,0)),T=D.reduce((a,b)=>a+b,0);
-const CAM=[[[0,.8,SZ/2],SL*1.4+6,.5,.45],[[0,.5,0],SL*1.2+3,.2,.95],[[0,.6,0],PL*1.1+3,.5,.5],[[PL*.1,1.2,0],PL*1.2+3,.85,.35],[[0,0,0],R*3.5+1,.4,.7],[[0,0,0],R*3.7+1.5,.35,.75],[[0,H*.45,0],H*1.2+R*3+6,.6,.35]];
-const vis=i=>{GA.visible=i<2;GST.visible=i==0;GB.visible=i==2;GR.visible=i==3;GS.visible=i>3;GC.visible=i==0||i==6;torch.visible=glow.visible=false;hook.visible=line.visible=i==0};
-const TT=1/R,k1=TT*.955,LV=Q('#fp_lv');let lvc='lv';
-const STF=[
-f=>{const a=sg(f,0,.15),b=sg(f,.15,.55),c=sg(f,.55,.7);let y=.5+ez(a)*2.6,z=SZ+ez(b)*-SZ;if(c>0)y=3.1-ez(c)*(3.1-.54);RP.position.set(0,y,z);drawRaw(sg(f,.75,.9),0,0,0);crane(0,y,z);return f<.7?'Vacuum lifter moves the plate to the cutting table':f<.75?'Plate on the table':'Heat number stamped and checked against the mill certificate'},
-f=>{RP.position.set(0,.54,0);const nest=sg(f,0,.2),cut=sg(f,.22,.85),mark=sg(f,.88,1),tp=drawRaw(1,nest,cut,mark),on=cut>0&&cut<1&&tp;torch.visible=glow.visible=!!on;if(on){const x=(tp[0]/CW-.5)*SL,z=(tp[1]/CHh-.5)*SW;torch.position.set(x,.8,z);glow.position.set(x,.6,z)}return f<.2?'Nesting: '+PARTS.length+' shell plate'+(PARTS.length>1?'s':'')+' '+Math.round(lp*1000)+' x '+Math.round(h0*1000)+' from one '+Math.round(SL*1000)+' x '+Math.round(SW*1000)+' plate':f<.86?'Cutting '+Math.round(cut*100)+'%':'Mark plate number, top edge and 0\u00b0 edge before moving the plates'},
-f=>{const e1=sg(f,0,.45),e2=sg(f,.55,1);bv[0].scale.z=Math.max(e1,.001);bv[1].scale.z=Math.max(e2,.001);bv[0].position.z=-h0/2+h0/2*e1;bv[1].position.z=-h0/2+h0/2*e2;const m=f<.5?[-PL/2-.15,.7,-h0/2+h0*e1]:f<.55?[-PL/2-.15+PL*sg(f,.5,.55),.7,h0/2]:[PL/2+.15,.7,h0/2-h0*e2];bm.position.set(...m);return f<.5?'Bevelling the 0\u00b0 edge (vertical seam)':f<.55?'Moving to the other vertical edge':f<1?'Bevelling the second vertical edge':'Both vertical edges bevelled, horizontal edges stay square-cut'},
-f=>{let sa,kL,kR;if(f<.72){sa=ez(sg(f,0,.42))*PL;kL=k1;kR=0}else{sa=PL*(1-ez(sg(f,.72,.88)));kL=k1;kR=TT}if(f>=.88){sa=0;kL=kR=TT}setRoll(rp,sa,kL,kR);tpl.visible=false;const gp=(a,b,t)=>a+(b-a)*cl(t),dmax=Math.max(1.2,PL-1);let live=null;
-if(f>=.5&&f<.72){const t=(f-.5)/.22,d=gp(.5,dmax,t*1.05),g=t<.35?1.2:t<.7?1.9:4.9,Rl=1/k1;tpl.visible=true;tpl.scale.set(Rl,Rl,1);tpl.position.set(0,Y0+Rl,0);tpl.rotation.z=-P/2-d/Rl;live=[g,'Template gap '+g+' mm'+(g>3?': too open, roll again':'')]}
-if(f>=.9){const t=(f-.9)/.1,d=gp(.5,dmax,t*1.05),g=t<.35?1.1:t<.7?.8:1.3;tpl.visible=true;tpl.scale.set(R,R,1);tpl.position.set(0,Y0+R,0);tpl.rotation.z=-P/2+d/R;live=[g,'Template gap '+g+' mm: within the limit']}
-if(live){lvc='lv '+(live[0]>3?'bad':'ok');return live[1]}
-return f<.42?'First pass through the three-roll machine':f<.5?'Rolled plate waiting for the check':f<.88?'Second pass with the top roll lowered':'Rolled plate'},
-f=>{bottom(f);return f<.4?'Annular plates placed, radial joints fitted with backing strip':f<.5?'Butt welding the annular radial joints':f<.72?'Placing the '+Math.round(sw*1000)+' mm sketch plates with a lap':'Welding the lap seams'},
-f=>{bottom(1);marking(f);return f<.15?'Centre point and the two centre lines (N to S, E to W per the plot plan)':f<.55?'Trammel arm scribes the shell circle from the centre':f<.8?'Orientation: north is 0\u00b0, angles run clockwise':f<.88?'Stop blocks and first course plate marks':'Nozzle positions marked in degrees from the drawing'},
-f=>{bottom(1);marking(1);arm.visible=false;return erect(f)}];
-const Rm=Math.round(R*1000),I=[['Receive and inspect the plates','Plates arrive on the laydown area with heat numbers. Match every plate to its mill certificate, check thickness and surface, then lift one at a time to the cutting table.',['Heat number and grade match the certificate','Measured thickness is not under the ordered '+Pm.t+' mm less the allowed tolerance','No laminations, scabs or deep pitting on the surface'],'Materials follow API 650 Section 4. Keep every plate traceable to its heat number through all later steps.'],
-['Nesting and cutting','Nest the shell plates first, then the bottom and small parts, to waste as little plate as possible. Cut by plasma or oxy-fuel, then mark each piece before it leaves the table.',['Course 1 plate: '+Math.round(lp*1000)+' x '+Math.round(h0*1000)+' mm ('+Pm.np[0]+' plates round the shell)','Diagonals of each plate are equal within the project tolerance','Mark plate number, top edge, 0\u00b0 edge and heat number on every piece'],'Marks decide where each plate goes in the tank, so transfer the heat number before the cut separates it from the stamp.'],
-['Beveling the edges','Vertical seams get a groove for full-penetration welding. Horizontal seams are normally square-cut at this thickness. Use the bevel angle and root gap on the approved weld procedure.',['Bevel angle and root face match the WPS','Edges are clean and free of cutting slag','Bevel on the same side of every plate so the weld faces outward or inward consistently'],'Vertical and horizontal shell joints are butt joints with complete penetration and fusion (API 650 5.1.5). Dimensions shown are typical only.'],
-['Rolling and radius check','Pre-bend both ends so no flat spots are left, roll to the shell radius, then check against a template cut to that radius. Roll again if the gap is too large.',['Template made to the shell radius ('+Rm+' mm here)','Gap checked at both ends and the middle','Rolled plates stored on curved racks, not stacked flat'],'The gap limits come from your project specification. API 650 7.5 limits peaking and banding on the erected shell, measured with a 900 mm sweep board.'],
-['Bottom plate assembly','Lay the annular plates first and butt weld the radial joints on a backing strip. Then lay the sketch plates in strips and lap weld them. Annular plates project beyond the shell by the projection you entered.',['Annular radial joints: full penetration butt weld on a backing strip','Sketch plate lap at least 5 times the plate thickness and not under 25 mm','Three-plate laps at least 300 mm apart and from the shell line'],'API 650 5.1.5 for bottom joints and 5.5 for annular plates. Weld from the centre outward to control distortion.'],
-['Set out and mark the orientation','Everything is measured from the centre. Mark the centre lines to the north on the drawing, scribe the shell circle, weld stop blocks on it, then mark each plate position and nozzle angle in degrees.',['North (0\u00b0) taken from the plot plan, angles clockwise','Shell circle radius ('+Rm+' mm) checked at 8 points','Course 1 starts at '+Math.round(o0)+'\u00b0 so no opening or pad sits on a vertical seam'],'Nozzle angles come from your shell nozzle list. Use your own orientation drawing for the final marking.'],
-['Erect and weld the shell courses','Hoist plates one at a time onto the marked line and fit them up with clips and wedges. Weld all vertical seams of a course, then the horizontal seam to the course below. Each course starts at its own angle.',['Vertical seams of adjacent courses offset by at least 5 times plate thickness','Joint misalignment inside the API 650 limits (about 10 % of thickness for vertical joints, 20 % for horizontal, check the edition)','Roundness and plumbness checked after every course'],'API 650 5.1.5.2 and 7.2.3 for offsets and fit-up. Always confirm limits against your edition and the approved procedure.']];
-const INS=[,,c=>{const x=c.getContext('2d'),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink');x.fillStyle=ink;x.strokeStyle=ink;x.lineWidth=2;x.font='13px Barlow,Arial';const cx=160,y=30,rf=18,dp=54,run=dp*Math.tan(P/6);[1,-1].forEach(s=>{x.beginPath();x.moveTo(cx+s*(12+run+120),y);x.lineTo(cx+s*(12+run),y);x.lineTo(cx+s*12,y+dp);x.lineTo(cx+s*12,y+dp+rf);x.lineTo(cx+s*132,y+dp+rf);x.closePath();x.globalAlpha=.25;x.fill();x.globalAlpha=1;x.stroke()});x.textAlign='center';x.fillText('30\u00b0 each side',cx,22);x.fillText('gap 2',cx,y+dp+rf+18);x.fillText('root face 1.5 (typical)',cx,y+dp+rf+36)},,
-c=>{const x=c.getContext('2d'),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink');x.fillStyle=ink;x.strokeStyle=ink;x.lineWidth=2;x.font='13px Barlow,Arial';x.textAlign='center';const r=(a,b,w,h,f)=>{x.globalAlpha=f?.3:.15;x.fillRect(a,b,w,h);x.globalAlpha=1;x.strokeRect(a,b,w,h)};r(10,40,65,20);r(85,40,65,20);r(60,60,50,8,1);x.fillText('Annular joint: butt',80,25);x.fillText('on backing strip',80,95);r(185,40,80,20);r(235,60,80,20);x.beginPath();x.moveTo(235,60);x.lineTo(235,50);x.lineTo(245,60);x.fill();x.fillText('Sketch plates: lap',250,25);x.fillText('5t, at least 25 mm',250,105)}];
-const ol=Q('#fp_l');ol.innerHTML=I.map((s,i)=>`<li tabindex="0"><b>${i+1}. ${s[0]}</b></li>`).join('');const lis=[...ol.children];
-const S={rd,sc,D,ST0,T,t:0,play:!matchMedia('(prefers-reduced-motion:reduce)').matches,spd:+Q('#fp_sp').value,cur:-1,user:false,az:.5,el:.45,dist:CAM[0][1],tg:new THREE.Vector3(...CAM[0][0])};
-S.info=i=>{Q('#fp_ti').textContent=(i+1)+'. '+I[i][0];Q('#fp_tx').textContent=I[i][1];Q('#fp_ck').innerHTML=I[i][2].map(s=>'<li>'+s+'</li>').join('');Q('#fp_rf').textContent=I[i][3];const c=Q('#fp_in');c.hidden=!INS[i];if(INS[i]){c.getContext('2d').clearRect(0,0,320,150);INS[i](c)}lis.forEach((l,j)=>{l.classList.toggle('on',j==i);l.classList.toggle('done',j<i)})};
-S.draw=()=>{const t=S.t;let i=0;while(i<D.length-1&&t>=ST0[i+1])i++;const f=cl((t-ST0[i])/D[i]);if(i!=S.cur){S.cur=i;S.user=false;S.info(i)}vis(i);lvc='lv';const s=STF[i](f);LV.className=lvc;LV.textContent=s;Q('#fp_s').value=Math.round(t/T*1000)};
-S.size=()=>{const w=Q('#fp_c').parentNode.clientWidth||600,h=Math.max(300,Math.round(w*.58));rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(w,h,false);Q('#fp_c').style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()};
-S.frame=dt=>{const cw=Q('#fp_c').parentNode.clientWidth;if(cw&&cw!==S.lw){S.lw=cw;S.size()}if(S.play){S.t+=dt*S.spd;if(S.t>=T){S.t=T-.001;S.play=false;Q('#fp_p').textContent='▶ Play'}S.draw()}
-const g=CAM[Math.max(S.cur,0)];if(!S.user){S.tg.lerp(new THREE.Vector3(...g[0]),.05);S.dist+=(g[1]-S.dist)*.05;S.az+=(g[2]-S.az)*.05;S.el+=(g[3]-S.el)*.05}
-cam.position.set(S.tg.x+S.dist*Math.sin(S.az)*Math.cos(S.el),S.tg.y+S.dist*Math.sin(S.el),S.tg.z+S.dist*Math.cos(S.az)*Math.cos(S.el));cam.lookAt(S.tg);rd.render(sc,cam)};
-lis.forEach((l,i)=>{const f=()=>{S.t=ST0[i];S.draw()};l.onclick=f;l.onkeydown=e=>e.key=='Enter'&&f()});
-A=S;Q('#fp_p').textContent=S.play?'❚❚ Pause':'▶ Play';S.size();S.draw()}
-return{html:HTML,init,update}})();
 
-</script>
 <script>
 /* ---- petroPower: login + equipment selection router ---- */
 (function(){
