@@ -147,6 +147,11 @@ ol.steps li{padding:10px}
 .vm[data-v=bad]{color:var(--vr);font-weight:600}.vm[data-v=warn]{color:var(--va)}
 .vsum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 0;font-size:13px}.vs{display:inline-flex;align-items:center;font-weight:600}.vlist{margin:0;padding-left:20px;font-size:13.5px}.vlist li{margin:3px 0;color:var(--vr)}.vlist b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.vf input,.vf textarea{transition:none}}
+#app-steel table.stin td{white-space:normal;vertical-align:middle}#app-steel table.stin td:first-child{min-width:170px}
+#app-steel .stin input,#app-steel .stin select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:5px 8px;width:230px;max-width:100%;min-width:130px}
+#app-steel .stin [aria-invalid=true]{border:2px solid var(--vr)}#app-steel tr.stg th{color:var(--ink);font-size:14.5px}
+.stm{font-size:12.5px;color:var(--mut)}.stm.bad{color:var(--vr);font-weight:600}
+.stleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:13px}.stleg label{display:inline-flex;align-items:center;gap:5px}.stleg i{width:14px;height:4px;display:inline-block}
 </style></head><body>
 <script>window.__h0=location.hash.slice(1)</script>
 <div id="app-static">
@@ -168,11 +173,13 @@ ol.steps li{padding:10px}
 <button class="eq" data-go="beams"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 70H54L60 64L66 70H108"/><path d="M12 78H108" stroke-width="1.6"/><path d="M54 70L60 64L66 70" stroke="var(--weld)" stroke-width="4"/><path d="M62 54L88 22"/><path d="M88 22L100 14L106 22L94 30Z" stroke-width="2.4"/><path d="M62 54L66 58" stroke="var(--weld)" stroke-width="4.5"/><path d="M48 56L40 48M58 46L56 36M70 50L78 44" stroke="var(--weld)" stroke-width="2.2"/></svg></div><div class="tx"><h2>Fabrication &amp; Welding</h2><p>Steel beams, flanges and classes, fit-up procedures, welding, PWHT and NDE reference and animations.</p><span class="pill ok">Available</span></div></button>
 <button class="eq" data-go="vessel"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 26H90A12 17 0 0 1 90 60H30A12 17 0 0 1 30 26Z"/><path d="M52 26V60M68 26V60" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M36 60L32 74H52L48 60M72 60L68 74H88L84 60M18 74H102"/><path d="M56 26V13M64 26V13" /><path d="M51 13H69" stroke="var(--weld)" stroke-width="4"/><path d="M36 26V18M42 26V18" stroke-width="2.2"/><path d="M33 18H45" stroke="var(--weld)" stroke-width="3.4"/></svg></div><div class="tx"><h2>Pressure vessels</h2><p>ASME VIII-1 / API 510 vessel design: shell, heads, MAWP, hydrotest, supports and detailed CAD drawing export.</p><span class="pill ok">Available</span></div></button>
 <button class="eq" data-go="tank"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36V72H94V36"/><path d="M22 36L60 18L98 36"/><path d="M26 48H94M26 60H94" stroke-width="1.6"/><path d="M60 18V10" stroke="var(--weld)" stroke-width="4"/><path d="M94 72L84 50L98 38" stroke-width="2"/><path d="M14 72H106"/><path d="M26 60H18V72" stroke="var(--weld)" stroke-width="3.4"/></svg></div><div class="tx"><h2>Storage tanks</h2><p>API 650 atmospheric tank design: shell, bottom, roof, wind, anchorage, plate layout and detailed CAD drawing export.</p><span class="pill ok">Available</span></div></button>
+<button class="eq" data-go="steel"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 76V38L52 22L86 38V76"/><path d="M86 38L104 28V66L86 76"/><path d="M52 22L70 12L104 28"/><path d="M27 34L45 24M61 17L95 33" stroke-width="1.6"/><path d="M86 38L104 66M104 28L86 76" stroke="var(--weld)" stroke-width="2.4"/><path d="M12 76H92"/></svg></div><div class="tx"><h2>Steel structure</h2><p>Hangar builder: columns, beams, rafters, purlins and bracing, with member take-off and a Tekla 2024 macro.</p><span class="pill ok">Available</span></div></button>
 <button class="eq" data-go="rotating"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="52" cy="50" r="22"/><circle cx="52" cy="50" r="7" stroke="var(--weld)"/><path d="M52 43C60 38 66 44 64 50M52 57C44 62 38 56 40 50" stroke-width="2"/><path d="M62 30V15M76 36V15"/><path d="M57 15H81" stroke="var(--weld)" stroke-width="4"/><path d="M31 41H17M31 59H17"/><path d="M14 35V65" stroke="var(--weld)" stroke-width="4"/><path d="M74 44H82V56H74"/><rect x="82" y="38" width="30" height="24" rx="3"/><path d="M90 38V62M98 38V62M106 38V62" stroke-width="1.6"/><path d="M88 62V72M106 62V72M10 72H114"/><path d="M46 72V68M58 72V68" stroke-width="2.2"/></svg></div><div class="tx"><h2>Rotating equipment</h2><p>Pumps, compressors and drivers.</p><span class="pill">Coming soon</span></div></button>
 <button class="eq" data-go="hydraulic"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="64" width="66" height="16" rx="8"/><circle cx="20" cy="72" r="3" stroke-width="2"/><circle cx="66" cy="72" r="3" stroke-width="2"/><path d="M14 64V48H38L44 32H62V64"/><path d="M48 36H58V46H46Z" stroke-width="2"/><path d="M62 52L86 22L108 50" stroke-width="4.5"/><path d="M68 56L80 42M92 30L98 40" stroke-width="2.4" stroke="var(--weld)"/><path d="M108 50L116 58L108 68L98 60Z" stroke="var(--weld)"/></svg></div><div class="tx"><h2>Hydraulic system</h2><p>Heavy equipment hydraulics and circuits.</p><span class="pill">Coming soon</span></div></button>
 </div></div></div>
 
 <div class="view" id="app-tank" hidden><div class="ppbar"><div class="brand">petro<b>Power</b></div><div class="hbtns"><button class="btn tohub">← Equipment</button><button class="btn thm">Theme</button><button class="btn out">Sign out</button></div></div><div id="tk_body"></div></div>
+<div class="view" id="app-steel" hidden><div class="ppbar"><div class="brand">petro<b>Power</b></div><div class="hbtns"><button class="btn tohub">← Equipment</button><button class="btn thm">Theme</button><button class="btn out">Sign out</button></div></div><div id="st_body"></div></div>
 <div class="view" id="app-vessel" hidden><div class="ppbar"><div class="brand">petro<b>Power</b></div><div class="hbtns"><button class="btn tohub">← Equipment</button><button class="btn thm">Theme</button><button class="btn out">Sign out</button></div></div><main><div class="eyebrow">Pressure vessels</div><section id="design" hidden></section></main></div>
 <div class="view" id="soon-rot" hidden><div class="ppbar"><div class="brand">petro<b>Power</b></div><div class="hbtns"><button class="btn thm">Theme</button><button class="btn out">Sign out</button></div></div>
 <div class="soonw"><div class="ic"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="52" cy="50" r="22"/><circle cx="52" cy="50" r="7" stroke="var(--weld)"/><path d="M52 43C60 38 66 44 64 50M52 57C44 62 38 56 40 50" stroke-width="2"/><path d="M62 30V15M76 36V15"/><path d="M57 15H81" stroke="var(--weld)" stroke-width="4"/><path d="M31 41H17M31 59H17"/><path d="M14 35V65" stroke="var(--weld)" stroke-width="4"/><path d="M74 44H82V56H74"/><rect x="82" y="38" width="30" height="24" rx="3"/><path d="M90 38V62M98 38V62M106 38V62" stroke-width="1.6"/><path d="M88 62V72M106 62V72M10 72H114"/><path d="M46 72V68M58 72V68" stroke-width="2.2"/></svg></div><span class="pill">Coming soon</span><h1 style="margin-top:12px">Rotating equipment</h1><p>Pump, compressor and driver tools are on the way. This module is not available yet.</p><button class="btn go tohub">← Back to equipment</button></div></div>
@@ -1990,6 +1997,7 @@ A('5.4.2','Bottom plate projection beyond shell','>= 50 mm',`${I.bp} mm`,I.bp>=5
 A('5.5.1','Annular bottom plate needed by stress','not needed if S <= 160 and St <= 172 MPa',`S ${F(rows[0].S)} / St ${F(rows[0].St)} MPa`,rows[0].S<=160&&rows[0].St<=172?true:null);
 A('5.10.2.2','Roof plate nominal thickness',`>= ${5+I.caR} mm`,`${rt} mm`,rt>=5+I.caR);
 A('5.10.2.1','Cone roof slope (supported)','1:16 to 9:12 (0.0625 to 0.75)',F(I.slope,3),I.slope>=.0625&&I.slope<=.75);
+{const cn=sn.find(o=>isCl(o[1]));if(cn){const g=cdGeom(I,R,{d:cn[1],od:cn[2],pr:cn[5],t:ta[0],tp:I.padt>0?I.padt:ta[0]});g.ck.forEach(c=>A('5.7.7','Clean-out '+cn[0]+': '+c[0],c[3],c[1],c[2]))}}
 A('5.1.5.9','Top angle minimum size',`>= L${rta[0]}x${rta[0]}x${rta[1]}`,I.ta,tam?(+tam[1]>=rta[0]&&+tam[3]>=rta[1]):null);
 A('5.9.7','Intermediate wind girders','none required (Htr <= H1)',`Htr ${F(htr,2)} m, H1 ${F(h1,1)} m, need ${nint}`,nint==0);
 A('5.11.2','Overturning, criterion 1',`0.6Mw+MPi <= MDL/1.5`,`${F(c1)} vs ${F(c1l)} kN.m`,c1<=c1l?true:null);
@@ -2224,20 +2232,49 @@ osh=(p,ox,oy)=>p.map(q=>[q[0]+ox,q[1]+oy]);
 function opKit(S){const k=kit(S),{th,L,C,T}=k;k.bal=(n,x,y,tx,ty)=>{L([x,y],[tx,ty],'THIN');C([tx,ty],th*1.3,'THIN');T(n,tx,ty-th*.4,th*.9,'TEXT',0,1)};
 k.mto=(x,y,rows)=>k.tbl(x,y,[th*6,th*34,th*22,th*5,th*12,th*8],[['ITEM','DESCRIPTION','DIM mm','QTY','MATL','KG'],...rows]);return k}
 function opFin(I,R){const N=nzList(I,R),f=(l,re)=>N.find(x=>x.loc==l&&re.test(x.d));return{cd:f('SHELL',/clean/i),sm:f('SHELL',/man(way|hole)/i),rm:f('ROOF',/man(way|hole)/i)}}
-function cdSheet(I,R,x){return S=>{const k=opKit(S),{th,L,R:Rc,C,T,P,dh,dv}=k,t=x.t,tb=R.tb,tn=Math.max(t,8),tc=14,tf=14,pr=Math.max(x.pr,100),tp=x.tp,Dp=x.Dp||x.od+300,
-sz=/(\d+)\s*x\s*(\d+)/i.exec(x.d),b=sz?+sz[1]:x.od,h=sz?+sz[2]:x.od,r=Math.min(b/2,150),wr=(Dp-b)/2,Hp=h+wr,f=Math.max(5,Math.min(t,8));
-T(`CLEAN-OUT DOOR ${b} x ${h} - ${x.m}  (OUTSIDE VIEW, ${x.an} DEG)`,-Dp/2,Hp+th*6,th*1.3);
-P(osh(ortop(Dp,Hp,r+wr),0,0),'PAD');P(osh(ortop(b,h,r),0,0),'NOZ');P(osh(ortop(b+76,h+38,r+38),0,0),'OUT');L([-Dp/2-200,0],[Dp/2+200,0],'THIN');L([0,-th*2],[0,Hp+th*2],'CEN');
-const hs=[];for(let y=50;y<=h-r;y+=100){hs.push([-b/2-19,y],[b/2+19,y])}const ra=r+19,na=Math.max(3,Math.round(Math.PI/2*ra/100));for(let i=0;i<=na;i++){const a=Math.PI/2*i/na;hs.push([-(b/2-r)-ra*Math.cos(a),h-r+ra*Math.sin(a)],[(b/2-r)+ra*Math.cos(a),h-r+ra*Math.sin(a)])}
-hs.forEach(p=>C(p,9,'NOZ'));dh(-Dp/2,Dp/2,-th*5,`PAD W ${Dp}`,0);dh(-b/2,b/2,-th*11,`OPENING ${b}`,0);dv(0,h,Dp/2+th*5,`H ${h}`,Dp/2);dv(0,Hp,-Dp/2-th*5,`PAD H ${Hp}`,-Dp/2);
-k.bal(1,0,h*.5,Dp/2+th*14,h*.5+th*6);k.bal(2,Dp/2-wr/2,Hp-wr/2,Dp/2+th*14,Hp);k.bal(3,b/2+19,h*.3,Dp/2+th*14,h*.2);
-const ox=Dp/2+th*40,bp=I.bp;T('SECTION A-A  (VERTICAL, THROUGH CENTRE)',ox-t-400,Hp+th*6,th*1.2);
-Rc(ox-t-400,-tb,ox+pr+tf+tc+bp,0);Rc(ox-t,h,ox,h+420);Rc(ox,h,ox+pr,h+tn);Rc(ox,h+tn,ox+tp,Hp);Rc(ox+pr,-tb-38,ox+pr+tf,h+tn+38);Rc(ox+pr+tf,-tb-38,ox+pr+tf+tc,h+tn+38);
-[[ox+tp,h+tn,1,1],[ox+pr,h,-1,-1],[ox,0,1,1]].forEach(([a,c,s,u])=>P([[a,c],[a+s*f,c],[a,c+u*f]],'WELD',1));L([ox-t-420,h/2],[ox+pr+tf+tc+60,h/2],'CEN');
-dh(ox,ox+pr,h+tn+th*8,`PROJ ${pr}`,h+tn);dv(0,h,ox-t-th*4,`H ${h}`,ox-t);dv(-tb,0,ox+pr+tf+tc+bp+th*4,`BOT PL ${tb}`,ox+pr+tf+tc+bp);
-k.bal(4,ox+pr/2,h+tn/2,ox+pr/2,h-th*12);k.bal(5,ox+pr+tf/2,h/2,ox+pr+tf+tc+th*8,h/2+th*10);k.bal(6,ox+pr+tf+tc/2,-th*3,ox+pr+tf+tc+th*8,-tb-th*10);
-const w=(a,c)=>(+(a*c*OPK)).toFixed(1),nh=hs.length,rows=[[1,`SHELL PLATE OPENING (C1) t ${t}`,`${b} x ${h}`,1,'ST.37','-'],[2,`REINFORCING PLATE t ${tp}`,`${Dp} x ${Hp}`,1,'ST.37',w(Dp*Hp-b*h,tp)],[3,`COVER PLATE t ${tc}`,`${b+76} x ${h+38}`,1,'ST.37',w((b+76)*(h+38),tc)],[4,`NECK PLATE t ${tn}`,`${b+2*tn} x ${pr}`,1,'ST.37',w((b+2*tn)*pr,tn)],[5,`FLANGE PLATE t ${tf}`,`${b+2*38} x ${h+tn+38+tb}`,1,'ST.37',w((b+76)*(h+tn+tb+38)-b*h,tf)],[6,'BOLT M20 + NUT + WASHER',`dia 20 x ${tf+tc+30}`,nh,'A193-B7','-'],['','GASKET 1.6 mm','','1','NON-ASB','-']];
-k.mto(-Dp/2,-th*20,rows);T(`REINFORCING PLATE, NECK AND BOTTOM EXTENSION FILLET ${f} mm. BOTTOM PLATE EXTENDED UNDER DOOR (t ${tb}). VERIFY PER API 650 5.7.7.`,-Dp/2,-th*20-th*2*(rows.length+3),th*.8);return k}}
+/* clean-out door per drawing CD03 (600x600): geometry + checks */
+function cdGeom(I,R,x){const sz=/(\d+)\s*x\s*(\d+)/i.exec(x.d),b=sz?+sz[1]:x.od,h=sz?+sz[2]:x.od,t=x.t,tp=x.tp||t,tn=10,tc=14,tf=14,tb=R.tb,tbd=Math.max(14,tb),
+W=b+30,Ro=W/2,Ho=h+20,hs=Ho-Ro,bs=120,Rf=Ro+92,Wf=2*Rf,hf=hs+bs,Rb=Rf-38,yb=44,pr=Math.max(x.pr,100),nw=pr+17,hn=hs+100,
+nb=Math.round(2*Rb/74)+1,ns=Math.round((hf-yb)/76),na=Math.round(Math.PI*Rb/74),nh=nb+2*ns+na-1,pb=2*Rb/(nb-1),ps=(hf-yb)/ns,pa=Math.PI*Rb/na,hd=30,bd=hd-3,
+kk=Wf/814,Lc=Math.round(4600*kk),fl=Math.round(814*kk),dp=Math.round(1080*kk);let lo=Lc/2+1,hi=1e7;for(let i=0;i<200;i++){const m=(lo+hi)/2;(Math.sqrt(m*m-fl*fl/4)-Math.sqrt(m*m-Lc*Lc/4)>dp)?lo=m:hi=m}
+const Rc=(lo+hi)/2,sg=Rc-Math.sqrt(Rc*Rc-Lc*Lc/4),pmn=Math.min(pb,ps,pa),pmx=Math.max(pb,ps,pa),
+ck=[['Opening (neck outside) >= nominal '+b+' x '+h,W+' x '+Ho,W>=b&&Ho>=h,'>= '+b+' x '+h],
+['Bolt pitch between 2.5d and 4.5d (d = '+bd+')',F(pmn,1)+' to '+F(pmx,1),pmn>=2.5*bd&&pmx<=4.5*bd,F(2.5*bd,1)+' to '+F(4.5*bd,1)+' mm'],
+['Hole edge distance >= 1.25 x hole dia','38 / '+hd,38>=1.25*hd,'>= '+F(1.25*hd,1)+' mm'],
+['Number of bolt holes as drawing (36 for 600 x 600)',nh+' holes',b==600&&h==600?nh==36:null,'36'],
+['Reinforcing plate t >= shell t (5.7.7)',tp+' / '+t+' mm',tp>=t,'>= '+t+' mm'],
+['Bottom insert plate t >= tank bottom t',tbd+' / '+tb+' mm',tbd>=tb,'>= '+tb+' mm'],
+['Bottom insert radius fits inside tank radius','R'+F(Rc)+' / R'+F(I.d/2),Rc<=I.d/2,'<= R'+F(I.d/2)],
+['Door + 100 mm clearance inside course 1',F(Ho+tbd+100)+' / '+I.courses[0],I.courses[0]>=Ho+tbd+100,'<= '+I.courses[0]+' mm']];
+return{b,h,t,tp,tn,tc,tf,tb,tbd,W,Ro,Ho,hs,bs,Rf,Wf,hf,Rb,yb,pr,nw,hn,nb,ns,na,nh,hd,bd,Lc,fl,dp,Rc,sg,ck}}
+function cdSheet(I,R,x){return S=>{const g=cdGeom(I,R,x),k=opKit(S),{th,L,R:Rr,C,T,P,dh,dv}=k,{W,Ro,Ho,hs,bs,Rf,Wf,hf,Rb,yb,nh,hd,tn,tc,tf,nw,hn,Lc,fl,dp,Rc,sg,tbd}=g,
+U=(w,s,r,ox,oy,l)=>P(osh(ortop(w,s+r,r),ox,oy),l,1),
+hp=(()=>{const a=[];for(let i=0;i<g.nb;i++)a.push([-Rb+i*2*Rb/(g.nb-1),yb]);for(let j=1;j<=g.ns;j++){const y=yb+j*(hf-yb)/g.ns;a.push([-Rb,y],[Rb,y])}for(let q=1;q<g.na;q++){const an=Math.PI*(1-q/g.na);a.push([Rb*Math.cos(an),hf+Rb*Math.sin(an)])}return a})(),
+plate=(ox,nm,mk,ttl,opn,lug)=>{U(Wf,hf,Rf,ox,0,'OUT');if(opn)U(W,hs,Ro,ox,bs,'OUT');hp.forEach(p=>C([ox+p[0],p[1]],hd/2,'NOZ'));if(lug)C([ox,hf+Rf-111],19,'NOZ');L([ox,-th*2],[ox,hf+Rf+th*2],'CEN');
+dh(ox-Wf/2,ox+Wf/2,-th*6,String(Wf),0);dv(0,hf,ox+Wf/2+th*5,String(hf),ox+Wf/2);dv(0,hf+Rf,ox-Wf/2-th*5,String(hf+Rf),ox-Wf/2);if(opn){dh(ox-W/2,ox+W/2,-th*12,String(W),bs);dv(0,bs,ox-Wf/2-th*12,String(bs),ox-Wf/2)}
+T(`MK. ${mk} (1 REQ'D)`,ox-Wf/2,-th*18,th*1.1);T(ttl,ox-Wf/2,-th*21,th*1.1);T(`${nh} HOLES DIA ${hd} (TYP.)`+(lug?'  +  1 HOLE DIA 38 FOR LUG':''),ox-Wf/2,hf+Rf+th*4,th*.8)},
+x1=0,x2=1150,x3=2300,x4=3450,x5=4100;
+T(`CLEAN-OUT DOOR ${g.b} x ${g.h} - ${x.m}  (DRAWING CD03 REV-02, FABRICATION TOLERANCE +/-4)`,0,hf+Rf+th*14,th*1.5);
+plate(x1,0,'CD01Ad','FLANGE PLATE',1,0);plate(x2,0,'CD01Ca','COVER PLATE',0,1);plate(x3,0,'CD01B','GASKET (1.6 mm)',1,0);
+T(`R${Rf} BOLT CIRCLE R${Rb}, EDGE 38`,x1-Wf/2,hf+Rf+th*8,th*.8);
+/* lifting lug */
+P([[x4,0],[x4+130,0],[x4+90,50],[x4+40,50]],'OUT',1);C([x4+65,25],19,'NOZ');dh(x4,x4+130,-th*6,'130',0);dv(0,50,x4+130+th*5,'50',x4+130);dh(x4+40,x4+90,50+th*5,'50',50);T("MK. CD01Cb (1 REQ'D)",x4,-th*18,th*1.1);T('LIFTING LUG (SCALE 1:5)  HOLE DIA 38',x4,-th*21,th*1.1);
+/* neck plate (formed U) */
+P(osh(ortop(W,hn+Ro,Ro),x5+Ro,0),'OUT');P(osh(ortop(W-2*tn,hn+Ro-tn,Ro-tn),x5+Ro,0),'OUT');dh(x5,x5+W,-th*6,String(W),0);dv(0,hn+Ro,x5+W+th*5,String(hn+Ro),x5+W);dv(0,hn,x5-th*5,String(hn),x5);
+T("MK. CD01Ae (1 REQ'D)",x5,-th*18,th*1.1);T(`NECK PLATE t ${tn}, WIDTH ${nw}, R${Ro-tn}/R${Ro}`,x5,-th*21,th*1.1);T(`${hn} = ${hs} + 100 ADDED FOR SHOP EXTRA LENGTH`,x5,-th*24,th*.8);
+/* bottom plate */
+const y0=-th*60,cy=y0+Math.sqrt(Rc*Rc-Lc*Lc/4),pts=[];for(let i=0;i<=30;i++){const xx=-Lc/2+(Lc/2-fl/2)*i/30;pts.push([xx,cy-Math.sqrt(Rc*Rc-xx*xx)])}for(let i=0;i<=30;i++){const xx=fl/2+(Lc/2-fl/2)*i/30;pts.push([xx,cy-Math.sqrt(Rc*Rc-xx*xx)])}
+const ox=Lc/2+200;P(osh([[-Lc/2,y0],...pts,[Lc/2,y0]],ox,0),'OUT',1);L([ox-Lc/2,y0],[ox+Lc/2,y0],'OUT');
+dh(ox-Lc/2,ox+Lc/2,y0+th*6,String(Lc),y0);dh(ox-fl/2-(Lc/2-fl/2)/2*0,ox-fl/2,y0-sg-th*5,String(Math.round((Lc-fl)/2)),y0-sg);dh(ox-fl/2,ox+fl/2,y0-sg-th*5,String(fl),y0-sg);dh(ox+fl/2,ox+Lc/2,y0-sg-th*5,String(Math.round((Lc-fl)/2)),y0-sg);dv(y0-dp,y0,ox+Lc/2+th*5,String(dp),ox+Lc/2);
+T("MK. CD01Ac (1 REQ'D)  BOTTOM PLATE",ox-Lc/2,y0-sg-th*14,th*1.1);T(`ARC R${F(Rc)} FROM CHORD ${Lc} / FLAT ${fl} / DEPTH ${dp}.  DOUBLE BEVELED ON THE ${fl} FLAT, SEE SECTION A-A`,ox-Lc/2,y0-sg-th*17,th*.8);
+/* section A-A (scale 1:5) */
+const sx=ox+Lc/2+900,sy=y0-300;P([[sx,sy],[sx+400,sy],[sx+400,sy+tbd],[sx,sy+tbd]],'OUT',1);P([[sx+400,sy],[sx+800,sy],[sx+800,sy+10],[sx+420,sy+10]],'OUT',1);L([sx+400,sy+tbd],[sx+400+400*Math.cos(Math.PI/6)*.8,sy+tbd+400*Math.sin(Math.PI/6)*.8],'THIN');T('30 DEG',sx+560,sy+tbd+130,th*.9);dv(sy,sy+tbd,sx-th*5,String(tbd),sx);dv(sy,sy+10,sx+800+th*5,'10',sx+800);T('SECTION A-A (SCALE 1:5)  MK. CD01Ac',sx,sy-th*8,th*1.1);
+/* BOM + checks */
+const ar=(w,s,r)=>w*s+Math.PI*r*r/2,kg=(a,t)=>F(a*t*OPK,1),aF=ar(Wf,hf,Rf),aO=ar(W,hs,Ro);let sa=0;{const q=[[-Lc/2,y0],...pts,[Lc/2,y0]];for(let i=0;i<q.length;i++){const a=q[i],c=q[(i+1)%q.length];sa+=a[0]*c[1]-c[0]*a[1]}sa=Math.abs(sa)/2}
+const rows=[[1,'FLANGE PLATE CD01Ad t '+tf,`${Wf} x ${hf+Rf}`,1,'ST.37',kg(aF-aO,tf)],[2,'COVER PLATE CD01Ca t '+tc,`${Wf} x ${hf+Rf}`,1,'ST.37',kg(aF,tc)],[3,'GASKET CD01B 1.6 mm',`${Wf} x ${hf+Rf}`,1,'NON-ASB','-'],[4,'NECK PLATE CD01Ae t '+tn,`${nw} x ${F(2*hn+Math.PI*(Ro-tn/2))}`,1,'ST.37',kg(nw*(2*hn+Math.PI*(Ro-tn/2)),tn)],[5,'LIFTING LUG CD01Cb t '+tc,'130 x 50',1,'ST.37',kg(130*50-(40*50),tc)],[6,'BOTTOM PLATE CD01Ac t '+tbd,`${Lc} x ${dp+sg-dp+0|0}`,1,'ST.37',kg(sa,tbd)],[7,`BOLT M${g.bd} + NUT + WASHER`,`dia ${g.bd} x ${tf+tc+30}`,nh,'A193-B7','-']],y1=sy-th*60;
+k.mto(0,y0-sg-th*28,rows);const yc=y0-sg-th*28-th*2*(rows.length+4);T('DESIGN CHECK - CLEAN-OUT DOOR (SCREENING; API 650 5.7.7 AND DRAWING CD03)',0,yc,th*1.2);
+k.tbl(0,yc-th*3,[th*62,th*30,th*30,th*10],[['CHECK','VALUE','LIMIT','RESULT'],...g.ck.map(c=>[c[0].toUpperCase(),c[1],c[3],c[2]===null?'CHECK':c[2]?'PASS':'FAIL'])]);
+T(`NECK TO SHELL, NECK TO FLANGE AND COVER BOLTING: FILLET ${Math.max(5,Math.min(tn,8))} mm. BOTTOM PLATE INSERT TOP FLUSH WITH TANK BOTTOM. VERIFY TABLE 5-9 / FIG. 5-12 BY DESIGNER.`,0,yc-th*3-th*2*(g.ck.length+3),th*.8);return k}}
 function smhSheet(I,R,x,roof){return S=>{const k=opKit(S),{th,L,R:Rc,C,T,P,dh,dv}=k,t=x.t,tn=Math.max(t,6),od=x.od,Di=od-2*tn,Dp=x.Dp||Math.ceil(od*1.8/10)*10,tp=x.tp,pr=Math.max(x.pr,100),tf=12,tc=14,ODf=Di+222,BC=Di+158,nh=4*Math.round(Di/609.6*(roof?5:7)),f=Math.max(5,Math.min(tn,8)),sl=roof?I.slope:0,hd=Dp/2+200,
 w=(a,c)=>(+(a*c*OPK)).toFixed(1),ar=d=>Math.PI/4*d*d;
 T(`${roof?'ROOF':'SHELL'} MANHOLE ${x.d} - ${x.m}  (${roof?'PLAN':'OUTSIDE VIEW'})`,-ODf/2,Dp/2+th*6,th*1.3);
@@ -2338,8 +2375,39 @@ dv(dy+Rm,dy+2*Rm,dx+4*Gm+th*8,`RISE ${F(Rs,1)}`,dx+4*Gm);dh(dx+Gm,dx+2*Gm,dy-230
 k.bal(1,dx+2*Gm,dy-170*m,dx+2*Gm,dy-230*m-th*22);k.bal(2,dx+Gm/2,dy+2*Rm,dx-th*10,dy+3*Rm+th*10);k.bal(3,dx+3.5*Gm,dy+4*Rm+500*m,dx+4*Gm+th*12,dy+4*Rm+700*m);
 const np=Math.ceil(Ls/1500)+1,lw=3.77,rows=[[1,'STRINGER C120 (INNER + OUTER)',`L ${F(Ls)}`,2,'ST.37',F(2*Ls/1000*13.4,0)],[2,'TREAD PLATE 5 (CHEQUERED)',`${W} x ${F(G)}`,n,'ST.37',F(n*W*G*5*OPK,0)],[3,'TREAD SUPPORT L50x50x5',`L ${W}`,2*n,'ST.37',F(2*n*W/1000*lw,0)],[4,'HANDRAIL POST L50x50x5','H 1000',np,'ST.37',F(np*lw,0)],[5,'HANDRAIL RAIL PIPE DN25 (2 ROWS)',`L ${F(Ls)}`,2,'ST.37',F(2*Ls/1000*2.6,0)]],yT=cy-rc-W/2-th*14;
 k.mto(0,yT,rows);[`STAIR ANGLE ${F(ang,1)} DEG (MAX 50) | GOING ${F(G)} (MIN 200) | RISE ${F(Rs,1)} | 2R+G = ${F(2*Rs+G)} | WIDTH ${W} (MIN 600): ${ok?'OK':'CHECK'}`,'NO INTERMEDIATE LANDINGS MODELLED - ADD PER OWNER STANDARD (e.g. EVERY 4-5 m). STAIR ATTACHED TO SHELL WITH BRACKETS, CENTRE LINE AS IN GENERAL ARRANGEMENT.','HELICAL STAIR RETURNS TO THE START ANGLE AFTER ONE TURN; VERIFY API 650 5.8.10 AND LOCAL CODE.'].forEach((x,i)=>T(x,0,yT-th*2*(rows.length+2)-i*th*1.8,th*.9));return k}}
+/* roof cutting sheet: cone development, gore blanks, rafters, centre ring, top angle, roof openings */
+function rafSel(I,R){const Rin=I.d/2,nr=Math.max(8,2*Math.ceil(Math.PI*I.d/1700/2)),Dc=I.d>12000?900:690,rc=Dc/2,Lh=Rin-rc,rm=(Rin+rc)/2,s=2*Math.PI*rm/1000/nr,w=1.2+.077*R.rt+.15,M=w*s*Math.pow(Lh/1000,2)/8,Zr=M*7.09,sel=UPN.find(u=>u[0]>=100&&u[1]>=Zr)||UPN[UPN.length-1];return{nr,Dc,Lh,Lr:Math.hypot(Lh,R.rise*Lh/Rin),h:sel[0],Z:sel[1],kgm:sel[2],Zr}}
+function roofCutSheet(I,R){return S=>{const k=opKit(S),{th,L,R:Rc,C,T,P,dh,dv}=k,Rin=I.d/2,Ro=Rin+R.ta[R.ta.length-1],sl=I.slope,q=Math.sqrt(1+sl*sl),SL=Ro*q,cp=Math.min(300,Ro/8),cS=cp*q,PW=I.pw||1500,PL=I.pl||6000,rt=R.rt,
+n=Math.max(8,Math.ceil(Math.PI*I.d/PW)),nc=Math.max(Math.ceil(Math.hypot(Rin,R.rise)/PL),1),TH=360/q,ph=TH/n,rho=j=>cS+(SL-cS)*j/nc,rf=rafSel(I,R),D2R=Math.PI/180,pol=(r,a)=>[r*Math.cos(a*D2R),r*Math.sin(a*D2R)];
+/* 1 development of the cone */
+T(`ROOF CUTTING SHEET - DEVELOPED CONE ROOF, PL ${rt}, SLOPE ${F(sl,3)}`,-SL,SL+th*12,th*1.5);
+P(oarc(0,0,SL,0,TH,160),'OUT');P(oarc(0,0,cS,0,TH,60),'OUT');L(pol(cS,0),pol(SL,0),'OUT');L(pol(cS,TH),pol(SL,TH),'OUT');
+for(let i=1;i<n;i++)L(pol(cS,ph*i),pol(SL,ph*i),'WELD');for(let j=1;j<nc;j++)P(oarc(0,0,rho(j),0,TH,120),'WELD');
+L([-SL-300,0],[SL+300,0],'CEN');L([0,-SL-300],[0,SL+300],'CEN');
+for(let i=0;i<n;i++){const m=pol((rho(0)+rho(1))/2,ph*(i+.5));T('P'+(i+1),m[0],m[1],th*.9,'TEXT',0,1)}
+const nz=I.rnoz.map(o=>{const a=((o[3]%360)+360)%360,pi=360/n,g=Math.floor(a/pi),dA=Math.min(a-g*pi,(g+1)*pi-a),rh=o[4]*q,c=Math.min(nc-1,Math.max(0,Math.floor((rh-cS)/((SL-cS)/nc)))),cl=Math.min(dA*D2R*o[4],rh-rho(c)<rho(c+1)-rh?rh-rho(c):rho(c+1)-rh)-o[2]/2;return{o,g,c,cl,ad:a/q,rh}});
+nz.forEach(z=>{const p=pol(z.rh,z.ad);C(p,z.o[2]/2,'NOZ');T(z.o[0],p[0]+z.o[2]/2+th*.5,p[1],th*.8,'NOZ')});
+dh(-SL,SL,-SL-th*8,`DEVELOPED DIA ${F(2*SL)}`,-SL);T(`DEVELOPED RADIUS ${F(SL)} mm, DEVELOPED ANGLE ${F(TH,2)} DEG (CLOSING WEDGE ${F(360-TH,2)} DEG, CUT OUT), CENTRE CAP R ${F(cS)}`,-SL,-SL-th*14,th*.9);
+T(`${n} GORES x ${nc} COURSE(S). SEAMS = LAP 25, CONTINUOUS FILLET TOP SIDE. OPENINGS CUT AFTER ROLLING AT THE ANGLE AND RADIUS SHOWN (PLAN ANGLE ${'/'} PLAN RADIUS).`,-SL,-SL-th*17,th*.8);
+/* 2 gore blanks */
+let ox=SL+1200,mx=0;const rows=[],st=[];let net=0,raw=0;
+for(let j=0;j<nc;j++){const a=rho(j),b=rho(j+1),hh=ph/2,Lb=b-a*Math.cos(hh*D2R),Wb=2*b*Math.sin(hh*D2R),g=[...oarc(0,0,b,-hh,hh,30),...oarc(0,0,a,hh,-hh,12)],oy=SL-Wb;
+P(osh(g,ox-a*Math.cos(hh*D2R),oy+Wb/2),'OUT',1);Rc(ox,oy,ox+Lb,oy+Wb,'HID');dh(ox,ox+Lb,oy-th*5,`BLANK ${F(Lb)}`,oy);dv(oy,oy+Wb,ox-th*5,F(Wb),ox);
+T(`RP${j+1}  COURSE ${j+1} GORE  x ${n}`,ox,oy+Wb+th*5,th*1.1);T(`RADIAL ${F(b-a)}  OUTER ARC ${F(b*ph*D2R)}  INNER ARC ${F(a*ph*D2R)}  ANGLE ${F(ph,2)} DEG`,ox,oy+Wb+th*2,th*.8);
+const bw=Lb+25,bh=Wb+25,per=Math.max(Math.floor(PW/bh)*Math.floor(PL/bw),Math.floor(PW/bw)*Math.floor(PL/bh)),sh=per>0?Math.ceil(n/per):0,ar=Math.PI*(b*b-a*a)*ph/360/1e6,fit=per>0;
+net+=n*ar*rt*STEEL/1000;raw+=sh*PW*PL*rt*OPK;st.push(`C${j+1}: ${n} GORES, ${per||'NO'} PER STOCK PLATE ${PW} x ${PL} (BBOX) -> ${sh} PLATES ${fit?'':'  CHECK: BLANK DOES NOT FIT STOCK'}`);
+rows.push([`RP${j+1}`,`ROOF GORE C${j+1} t ${rt}`,`${F(bw)} x ${F(bh)} (+25 LAP)`,n,'ST.37',F(n*ar*rt*STEEL/1000,0)]);ox+=Lb+700;mx=Math.max(mx,Wb)}
+const capA=Math.PI*cS*cS*TH/360/1e6;rows.push(['RP0',`CENTRE CAP t ${rt} (CONE, WEDGE CUT)`,`R ${F(cS)}`,1,'ST.37',F(capA*rt*STEEL/1000,1)]);net+=capA*rt*STEEL/1000;
+const ns=Math.ceil(Math.PI*2*Ro/12000),aD=Math.atan(sl)/D2R;
+rows.push(['RF',`RAFTER C${rf.h} (UPN)`,`L ${F(rf.Lr)}  END CUT ${F(90-aD,1)} DEG`,rf.nr,'ST.37',F(rf.nr*rf.Lr/1000*rf.kgm,0)],['CR','CENTRE RING PIPE t 8',`DIA ${rf.Dc} x 400`,1,'ST.37',F(Math.PI*rf.Dc*8*400*OPK,1)],['TA',`TOP ANGLE ${I.ta}`,`RING DIA ${F(2*Ro)} IN ${ns} SEGMENT(S) MAX 12 m`,ns,'ST.37','-']);
+const y0=-SL-th*26;k.mto(-SL,y0,rows);let y=y0-th*2*(rows.length+3);
+T('STOCK PLATE USE (BOUNDING-BOX NESTING, CONSERVATIVE - HEAD-TO-TAIL NESTING SAVES MORE)',-SL,y,th*1.1);st.forEach((s,i)=>T(s,-SL,y-th*2*(i+1),th*.85));y-=th*2*(st.length+2);
+T(`NET ROOF PLATE ${F(net,0)} kg  STOCK ${F(raw,0)} kg  YIELD ${raw>0?F(100*net/raw,1):'-'} %`,-SL,y,th*.9);y-=th*3;
+T(`RAFTERS: ${rf.nr} x C${rf.h}, Z ${rf.Z} cm3 >= Z req ${F(rf.Zr,1)} cm3. HEEL TO CENTRE RING, TOE TO TOP ANGLE, ANGLE TO ROOF PLANE ${F(aD,2)} DEG. TOP ANGLE: ROLL TO R${F(Ro)} AND JOINT WITH FULL-PENETRATION BUTT.`,-SL,y,th*.8);y-=th*2.4;
+T('ROOF OPENINGS (PLAN ANGLE / RADIUS, GORE, COURSE, CLEARANCE TO SEAMS):',-SL,y,th*1);nz.forEach((z,i)=>T(`${z.o[0]} ${z.o[1]} OD ${z.o[2]} @ ${z.o[3]} DEG, R ${F(z.o[4])}: GORE P${z.g+1}, COURSE ${z.c+1}, SEAM CLEARANCE ${F(z.cl)} mm ${z.cl>=100?'OK':'CHECK: SHIFT SEAMS OR NOZZLE (MIN 100)'}`,-SL,y-th*2*(i+1),th*.85));
+T('ALL ROOF PLATE BLANKS +/-4 mm. EDGES CUT STRAIGHT (NO BEVEL, LAP JOINTS). MARK EACH GORE BY NUMBER AND COURSE BEFORE CUTTING THE ARCS. VERIFY API 650 5.10.',-SL,y-th*2*(nz.length+2),th*.8);return k}}
 function openSheets(I,R){const m=opFin(I,R),o=[],add=(l,fn,t,g)=>{try{if(g)o.push([l,fn,fin(t,l+' - '+g.m,I)])}catch(e){console.error(e)}};
-add('CLEAN-OUT DOOR','tank-7-cleanout-door',m.cd&&cdSheet(I,R,m.cd),m.cd);add('SHELL MANHOLE','tank-8-shell-manhole',m.sm&&smhSheet(I,R,m.sm,0),m.sm);add('ROOF MANHOLE','tank-9-roof-manhole',m.rm&&smhSheet(I,R,m.rm,1),m.rm);const ad2=(l,fn,bf,ttl,fx)=>{try{o.push([l,fn,fin(bf,ttl,I,fx)])}catch(e){console.error(e)}};ad2('ANCHOR BOLTS','tank-10-anchor-bolts',ancSheet(I,R),'ANCHOR BOLT ORIENTATION');ad2('NAME PLATE','tank-11-name-plate',nameSheet(I,R),'NAME PLATE',2);ad2('STIFFENING','tank-12-stiffening',stfSheet(I,R),'SHELL AND BOTTOM STIFFENING');ad2('ROOF STRUCTURE','tank-13-roof-structure',roofStrSheet(I,R),'ROOF STRUCTURE');ad2('HANDRAIL','tank-14-handrail',handSheet(I,R),'ROOF HANDRAIL');ad2('STAIRWAY','tank-15-stairway',stairSheet(I,R),'HELICAL STAIRWAY');return o}function sheets(I,R){const ga=S=>{const a=kit(S),b=kit(S),c=kit(S);elev(a,I,R,S);plan(b,I,R);sched(c,I);const g=26*S,B1=bb(a.E),B2=bb(b.E),B3=bb(c.E);return{E:[...a.E,...b.E.map(e=>mv(e,B1[2]+g-B2[0],B1[3]-B2[3])),...c.E.map(e=>mv(e,B1[2]+g-B3[0],B1[3]-(B2[3]-B2[1])-g-B3[3]))]}},
+add('CLEAN-OUT DOOR','tank-7-cleanout-door',m.cd&&cdSheet(I,R,m.cd),m.cd);add('SHELL MANHOLE','tank-8-shell-manhole',m.sm&&smhSheet(I,R,m.sm,0),m.sm);add('ROOF MANHOLE','tank-9-roof-manhole',m.rm&&smhSheet(I,R,m.rm,1),m.rm);const ad2=(l,fn,bf,ttl,fx)=>{try{o.push([l,fn,fin(bf,ttl,I,fx)])}catch(e){console.error(e)}};ad2('ANCHOR BOLTS','tank-10-anchor-bolts',ancSheet(I,R),'ANCHOR BOLT ORIENTATION');ad2('NAME PLATE','tank-11-name-plate',nameSheet(I,R),'NAME PLATE',2);ad2('STIFFENING','tank-12-stiffening',stfSheet(I,R),'SHELL AND BOTTOM STIFFENING');ad2('ROOF STRUCTURE','tank-13-roof-structure',roofStrSheet(I,R),'ROOF STRUCTURE');ad2('ROOF CUTTING SHEET','tank-16-roof-cutting-sheet',roofCutSheet(I,R),'ROOF PLATE CUTTING SHEET');ad2('HANDRAIL','tank-14-handrail',handSheet(I,R),'ROOF HANDRAIL');ad2('STAIRWAY','tank-15-stairway',stairSheet(I,R),'HELICAL STAIRWAY');return o}function sheets(I,R){const ga=S=>{const a=kit(S),b=kit(S),c=kit(S);elev(a,I,R,S);plan(b,I,R);sched(c,I);const g=26*S,B1=bb(a.E),B2=bb(b.E),B3=bb(c.E);return{E:[...a.E,...b.E.map(e=>mv(e,B1[2]+g-B2[0],B1[3]-B2[3])),...c.E.map(e=>mv(e,B1[2]+g-B3[0],B1[3]-(B2[3]-B2[1])-g-B3[3]))]}},
 ro=S=>{const a=kit(S),b=kit(S);rollout(a,I,R);bom(b,I,R);const g=26*S,B1=bb(a.E),B2=bb(b.E);return{E:[...a.E,...b.E.map(e=>mv(e,B1[0]-B2[0],B1[1]-g-B2[3]))]}},
 de=S=>dets(kit(S),I,R),br=S=>{const a=kit(S),b=kit(S);botPlan(a,I,R);roofPlan(b,I,R);const g=30*S,B1=bb(a.E),B2=bb(b.E);return{E:[...a.E,...b.E.map(e=>mv(e,B1[2]+g-B2[0],B1[1]-B2[1]))]}};
 return[['GENERAL ARRANGEMENT','tank-1-general-arrangement',fin(ga,'STORAGE TANK - GENERAL ARRANGEMENT',I)],['SHELL ROLL-OUT, SCHEDULE & BOM','tank-2-shell-rollout-bom',fin(ro,'SHELL PLATE LAYOUT, SCHEDULE AND BOM',I)],['BOTTOM AND ROOF PLATE LAYOUT','tank-3-bottom-roof',fin(br,'BOTTOM AND ROOF PLATE LAYOUT',I)],['SHELL ROLL-OUT AND PART VIEWS (CHAMFERS AND WELDS)','tank-2b-shell-rollout-views',fin(rvSheet(I,R),'SHELL ROLL-OUT, PART VIEWS, CHAMFERS AND WELD DETAILS',I)],['CONSTRUCTION DETAILS','tank-4-details',fin(de,'WELD AND JOINT DETAILS',I,4)],['WELD MAP AND WELD IDENTIFICATION','tank-5-weld-map',fin(weldWM(I,R,wreg(I,R)),'WELD MAP AND WELD IDENTIFICATION',I)],['NOZZLES AND REINFORCING PADS','tank-6-nozzles-pads',fin(nozSheet(I,R),'NOZZLES AND REINFORCING PADS',I)],...openSheets(I,R)]}
@@ -2587,6 +2655,8 @@ const TEKLA_CS=`public static class PetroPowerTank
         if (MODEL_ROOF_STRUCT) Step("roof structure", delegate { RoofStructure(); });
         if (MODEL_HANDRAIL) Step("roof handrail", delegate { Handrail(); });
         if (MODEL_STAIR) Step("stairway", delegate { Stairway(); });
+        if (MODEL_STAIR) Step("stair landings and brackets", delegate { StairExtras(); });
+        if (MODEL_WG) Step("wind girders", delegate { WindGirders(); });
     }
 
     // ---- curved plate on edge: a PolyBeam along the plate arc (arcs of 90 degrees or less), profile height = plate height ----
@@ -3048,22 +3118,41 @@ const TEKLA_CS=`public static class PetroPowerTank
         }
     }
 
-    // rafters under the roof and the centre ring (roof structure drawing)
+    // roof structure: rafters (every rafter lies inside one roof facet, so each is a straight line on the roof), a strut ring between the rafters,
+    // the centre ring with its cap plate and a vent stub (centre hub of the roof structure drawing)
     static void RoofStructure()
     {
         double c = Math.Cos(Math.Atan(RISE / (DIN / 2.0)));
         double rc = RING_D / 2.0;
         double off = (ROOF_T / 2.0 + RAF_H / 2.0) / c;
-        for (int i = 0; i < RAF_N; i++)
+        double fw = 360.0 / ROOF_FACETS;
+        int k = (int)Math.Max(1.0, Math.Round((double)RAF_N / ROOF_FACETS));
+        int n = k * ROOF_FACETS;
+        double[] ang = new double[n];
+        for (int f = 0; f < ROOF_FACETS; f++)
+            for (int j = 0; j < k; j++)
+            {
+                int i = f * k + j;
+                ang[i] = fw * (f + (j + 0.5) / k);
+                double r1 = rc + 60.0, r2 = DIN / 2.0;
+                Beam b = new Beam(Pol(r1, ang[i], RoofZ(r1, ang[i]) - off), Pol(r2, ang[i], RoofZ(r2, ang[i]) - off));
+                Setup(b, "RAF" + (i + 1).ToString("00"), "8", RAFTER_PROFILE.Replace("{H}", F(RAF_H))); Ins(b);
+            }
+        double rs = (rc + DIN / 2.0) / 2.0;
+        for (int i = 0; i < n; i++)
         {
-            double a = 360.0 * (i + 0.5) / RAF_N;
-            double r1 = rc + 60.0, r2 = DIN / 2.0;
-            Beam b = new Beam(Pol(r1, a, RoofZ(r1, a) - off), Pol(r2, a, RoofZ(r2, a) - off));
-            Setup(b, "RAF" + (i + 1).ToString("00"), "8", RAFTER_PROFILE.Replace("{H}", F(RAF_H))); Ins(b);
+            double a0 = ang[i], a1 = ang[(i + 1) % n];
+            Beam st = new Beam(Pol(rs, a0, RoofZ(rs, a0) - off), Pol(rs, a1, RoofZ(rs, a1) - off));
+            Setup(st, "RST" + (i + 1).ToString("00"), "8", "L50*50*5"); Ins(st);
         }
-        double zt = RoofZ(rc, 180.0 / ROOF_FACETS) - ROOF_T / 2.0;
+        double zt = RoofZ(rc, fw / 2.0) - ROOF_T / 2.0;
         Beam ring = new Beam(Xyz(0, 0, zt - 400.0), Xyz(0, 0, zt));
         Setup(ring, "RING", "8", "PD" + F(RING_D) + "*8"); Ins(ring);
+        double zc = RoofZ(0.0, 0.0) + ROOF_T / 2.0 + 6.0, rcap = rc + 100.0;
+        ContourPlate cap = new ContourPlate();
+        for (int i = 0; i < 24; i++) cap.AddContourPoint(new ContourPoint(Pol(rcap, 15.0 * i, zc), null));
+        Setup(cap, "HUB-CAP", "2", "PL10"); Ins(cap);
+        InsBeam(Xyz(0, 0, zc), Xyz(0, 0, zc + 300.0), "HUB-VENT", "2", Pipe(168.3, 7.1));
     }
 
     // roof handrail: posts every HR_PIT, top rail 1100, mid rail 550, toe plate 150, opening at the stair top (handrail drawing)
@@ -3131,6 +3220,83 @@ const TEKLA_CS=`public static class PetroPowerTank
             Setup(rl, row == 0 ? "SR-TOP" : "SR-MID", "11", RAIL_PROFILE); Ins(rl);
         }
     }
+    // wind girders: flat ring plates round the shell, spaced by equal transposed height (API 650 5.9.7); half of each ring is class 3, the other half class 4
+    static void WindGirders()
+    {
+        if (WG_COUNT < 1) return;
+        Dictionary<int, Sh> cs = new Dictionary<int, Sh>();
+        foreach (Sh s in SHELL) if (!cs.ContainsKey(s.C)) cs[s.C] = s;
+        List<int> ids = new List<int>(cs.Keys); ids.Sort(); ids.Reverse();
+        double tmin = cs[ids[0]].T, tot = 0;
+        foreach (int c in ids) tot += cs[c].H * Math.Pow(tmin / cs[c].T, 2.5);
+        for (int k = 1; k <= WG_COUNT; k++)
+        {
+            double target = tot * k / (WG_COUNT + 1), acc = 0, z = 0, ro = DIN / 2.0;
+            foreach (int c in ids)
+            {
+                Sh s = cs[c]; double w = s.H * Math.Pow(tmin / s.T, 2.5);
+                if (acc + w >= target) { z = s.Z + s.H - (target - acc) / w * s.H; ro = DIN / 2.0 + s.T; break; }
+                acc += w;
+            }
+            if (z <= 0) continue;
+            int nf = 48;
+            for (int i = 0; i < nf; i++)
+            {
+                double a0 = 360.0 * i / nf, a1 = 360.0 * (i + 1) / nf;
+                ContourPlate p = new ContourPlate();
+                p.AddContourPoint(new ContourPoint(Pol(ro, a0, z), null));
+                p.AddContourPoint(new ContourPoint(Pol(ro + WG_W, a0, z), null));
+                p.AddContourPoint(new ContourPoint(Pol(ro + WG_W, a1, z), null));
+                p.AddContourPoint(new ContourPoint(Pol(ro, a1, z), null));
+                Setup(p, "WG" + k + "-" + (i + 1).ToString("00"), i < nf / 2 ? "3" : "4", "PL" + F(WG_T)); Ins(p);
+            }
+        }
+    }
+
+    // flat landing on the stair: plate, two end angles, two end posts and two rails on the outer edge
+    static void Landing(string name, double ri, double ro, double a0, double a1, double z)
+    {
+        ContourPlate p = new ContourPlate();
+        p.AddContourPoint(new ContourPoint(Pol(ri, a0, z - 3.0), null));
+        p.AddContourPoint(new ContourPoint(Pol(ro, a0, z - 3.0), null));
+        p.AddContourPoint(new ContourPoint(Pol(ro, a1, z - 3.0), null));
+        p.AddContourPoint(new ContourPoint(Pol(ri, a1, z - 3.0), null));
+        Setup(p, name, "10", "PL6"); Ins(p);
+        double[] ae = new double[] { a0, a1 };
+        for (int e = 0; e < 2; e++)
+        {
+            Beam b = new Beam(Pol(ri + 10.0, ae[e], z - 36.0), Pol(ro - 10.0, ae[e], z - 36.0));
+            Setup(b, name + "-A" + (e + 1), "10", "L50*50*5"); Ins(b);
+            Beam post = new Beam(Pol(ro - 25.0, ae[e], z), Pol(ro - 25.0, ae[e], z + 1000.0));
+            Setup(post, name + "-P" + (e + 1), "11", "L50*50*5"); Ins(post);
+        }
+        PolyBeam r1 = ArcBeam(ro - 25.0, a0, a1, z + 1000.0); Setup(r1, name + "-R1", "11", RAIL_PROFILE); Ins(r1);
+        PolyBeam r2 = ArcBeam(ro - 25.0, a0, a1, z + 500.0); Setup(r2, name + "-R2", "11", RAIL_PROFILE); Ins(r2);
+    }
+
+    // top landing (level with the roof edge), middle landing, and shell cleats with diagonal braces that carry the stairway
+    static void StairExtras()
+    {
+        double ri = ST_RC - ST_W / 2.0, ro = ST_RC + ST_W / 2.0, da = LAND_L / ST_RC / DEG;
+        double aT = ST_S0 + 360.0;
+        Landing("LND-TOP", ri, ro, aT, aT + da, ST_N * ST_RS);
+        int im = ST_N / 2; double am = ST_S0 + 360.0 * (im + 0.5) / ST_N;
+        Landing("LND-MID", ri, ro + LAND_OUT, am - da / 2.0, am + da / 2.0, (im + 1) * ST_RS);
+        double g = 2.0 * Math.PI * ST_RC / ST_N;
+        int m = (int)Math.Max(1.0, Math.Round(BR_PIT / g));
+        for (int i = m; i < ST_N; i += m)
+        {
+            double a = ST_S0 + 360.0 * (i + 0.5) / ST_N, zt = (i + 1) * ST_RS;
+            ContourPlate c = new ContourPlate();
+            c.AddContourPoint(new ContourPoint(Q(a, ri + 6.0, -100.0, zt - 950.0), null));
+            c.AddContourPoint(new ContourPoint(Q(a, ri + 6.0, 100.0, zt - 950.0), null));
+            c.AddContourPoint(new ContourPoint(Q(a, ri + 6.0, 100.0, zt - 600.0), null));
+            c.AddContourPoint(new ContourPoint(Q(a, ri + 6.0, -100.0, zt - 600.0), null));
+            Setup(c, "CL" + (i + 1).ToString("000"), "7", "PL12"); Ins(c);
+            Beam br = new Beam(Pol(ri + 12.0, a, zt - 900.0), Pol(ro - 10.0, a, zt - 60.0));
+            Setup(br, "BR" + (i + 1).ToString("000"), "12", "L50*50*5"); Ins(br);
+        }
+    }
     static void StairPost(int i, double rp)
     {
         double am = ST_S0 + 360.0 * (i + 0.5) / ST_N, zt = (i + 1) * ST_RS;
@@ -3153,7 +3319,9 @@ const NL=String.fromCharCode(10),hdr=[NL+'    // ---- settings ----',
 '    const string STRINGER_PROFILE = "UPN120";   // stair stringer channel',
 '    const string RAIL_PROFILE = "PD33.7*3.2";   // stair handrail pipe DN25',
 '    // switch parts of the model on or off',
-'    static readonly bool MODEL_TOP_ANGLE = '+fl(o.ta)+', MODEL_ROOF_STRUCT = '+fl(o.roof)+', MODEL_HANDRAIL = '+fl(o.rail)+', MODEL_STAIR = '+fl(o.stair)+';',
+'    static readonly bool MODEL_TOP_ANGLE = '+fl(o.ta)+', MODEL_ROOF_STRUCT = '+fl(o.roof)+', MODEL_HANDRAIL = '+fl(o.rail)+', MODEL_STAIR = '+fl(o.stair)+', MODEL_WG = '+fl(o.wg)+';',
+'    // wind girders (0 = none), girder width and thickness, landing length along the stair, middle landing extra width, bracket pitch',
+'    const int WG_COUNT = '+(o.wgn!=null?Math.max(0,Math.round(+o.wgn)||0):(R.nint||0))+'; const double WG_W = 300, WG_T = 10, LAND_L = 1000, LAND_OUT = 400, BR_PIT = 1800;',
 '',
 '    // ---- tank data ----',
 '    const double DIN = '+f(d.Rin*2)+', HTOT = '+f(d.H)+', RISE = '+f(d.rise)+', ROOF_T = '+f(d.rt)+', ROOF_R = '+f(d.rOut)+';',
@@ -3194,8 +3362,8 @@ return `// petroPower - Tekla Structures 3D model builder for Tekla 2020 to 2024
 //  Tekla.Structures.dll and Tekla.Structures.Model.dll from the Tekla bin folder, delete the Script class below
 //  and call PetroPowerTank.Build() from Main with a Tekla model open.
 //
-// NOT MODELLED: wind or stiffening rings, name plate, bottom lap (sketch plates are modelled as butt strips), weld preparations,
-// nozzle flanges, stair brackets and landings.
+// ALSO MODELLED: wind girders (count from the calculation or the field in the export card), two stair landings (middle and top) with rails, stair cleats and diagonal braces.
+// NOT MODELLED: name plate, bottom lap (sketch plates are modelled as butt strips), weld preparations, nozzle flanges, landing supports, open-grating treads.
 // Parts are built one by one: if one fails, the others still build, the status bar shows the first error, and the full list of errors is written to petroPower_macro_log.txt on your Desktop.
 using System;
 using System.Collections.Generic;
@@ -3236,11 +3404,11 @@ if(o.stair!==false){r.push(['TR001..'+String(d.stair.n).padStart(3,'0'),'Stair t
 return r}
 function teklaHTML(I,R,N){const d=teklaData(I,R,N),dg=Math.ceil((I.d+4000)/1000)*1000,np=d.noz.filter(x=>x.pad).length;
 return `<div class="card" id="tk_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the tank as a Tekla 3D model from the same data as the drawings: <b>${d.shell.length}</b> shell plate${d.shell.length==1?'':'s'} with the marks and start angles of the nesting, <b>${d.bot.length}</b> bottom plate${d.bot.length==1?'':'s'} from the cutting sheet strips, <b>${d.noz.length}</b> nozzles (necks and openings in the plate that carries them, openings in the roof) with <b>${np}</b> rolled reinforcing pad${np==1?'':'s'}, a bolted flange on every round nozzle (with cover plate and bolts on the manways), the flush clean-out door (neck, flange, cover plate, bolts and a 14 mm bottom plate under the door), 24 roof facets, ${d.anch.n} anchor bolts, the top angle ${d.topA.nm}, <b>${d.raf.n}</b> roof rafters UPN${d.raf.h} with the centre ring, the roof handrail and the helical stairway (<b>${d.stair.n}</b> risers). Tekla models cannot be written as a file outside Tekla, so the download is a macro that you run inside Tekla 2020 to 2024.</p>
-<div class="fld"><label>Steel grade in Tekla<input id="tk_tkg" value="A36" style="width:110px"></label><label>Nozzle neck wall (mm)<input id="tk_tkn" type="number" step="any" value="8"></label><label>Tanks in model<input id="tk_tkc" type="number" min="1" max="20" step="1" value="1"></label><label>Centre spacing (mm)<input id="tk_tks" type="number" step="any" value="${dg}"></label></div>
+<div class="fld"><label>Steel grade in Tekla<input id="tk_tkg" value="A36" style="width:110px"></label><label>Nozzle neck wall (mm)<input id="tk_tkn" type="number" step="any" value="8"></label><label>Tanks in model<input id="tk_tkc" type="number" min="1" max="20" step="1" value="1"></label><label>Centre spacing (mm)<input id="tk_tks" type="number" step="any" value="${dg}"></label><label>Wind girders (blank = per calc: ${R.nint||0})<input id="tk_tkw" type="number" min="0" max="10" step="1" value="" style="width:70px"></label></div>
 <div class="fld"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_ta" checked> Top angle</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_roof" checked> Roof rafters and centre ring</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_rail" checked> Roof handrail</label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tk_ox_stair" checked> Helical stairway</label></div>
 <div class="ctrl"><button class="btn go" id="tk_tkm">Download Tekla macro (.cs)</button><button class="btn" id="tk_tkp">Download part list (CSV)</button><button class="btn" id="tk_tkd">Download 3D DXF (Tekla reference model)</button></div>
 <p class="note"><b>Run in Tekla 2024:</b> save the .cs file in a Tekla macro folder (for example the macros folder of your model), open a copy of your model, then Applications &amp; components &gt; Macros, pick the file and Run. The status bar ends with the number of objects created. <b>Do not</b> add <code>#pragma reference</code> lines or copy the Tekla DLLs next to the macro: Tekla 2024 already loads them, and a second reference gives the CS1703 / "Could not load file or assembly" compile errors. <b>Check after the run:</b> steel grade and the channel names (UPN, L and PD profiles) must exist in your Tekla catalogs: change the names at the top of the macro if not. The macro measures the first shell plate in Tekla and tries profile name and rotation combinations until the plate stands on edge. Top angle legs are modelled as plates so they always sit the right way up. Not modelled: wind or stiffening rings, name plate, bottom lap, weld preparations, bolts and holes of the nozzle flanges (only the manway flanges get bolts), stair brackets and landings. This macro was generated here and has not been run inside Tekla, so test it on a copy before using the model.</p></div>`}
-function teklaBind(out,I,R,N){if(!q('#tk_tkm'))return;const gv=()=>({grade:q('#tk_tkg').value.trim()||'A36',neck:+q('#tk_tkn').value||8,tanks:Math.max(1,Math.min(20,Math.round(+q('#tk_tkc').value)||1)),sp:+q('#tk_tks').value||I.d+4000,ta:q('#tk_ox_ta').checked,roof:q('#tk_ox_roof').checked,rail:q('#tk_ox_rail').checked,stair:q('#tk_ox_stair').checked}),nm=(String(I.name||'tank').replace(/[^\w\-]+/g,'_')||'tank');
+function teklaBind(out,I,R,N){if(!q('#tk_tkm'))return;const gv=()=>({grade:q('#tk_tkg').value.trim()||'A36',neck:+q('#tk_tkn').value||8,tanks:Math.max(1,Math.min(20,Math.round(+q('#tk_tkc').value)||1)),sp:+q('#tk_tks').value||I.d+4000,ta:q('#tk_ox_ta').checked,roof:q('#tk_ox_roof').checked,rail:q('#tk_ox_rail').checked,stair:q('#tk_ox_stair').checked,wg:true,wgn:q('#tk_tkw').value.trim()===''?null:+q('#tk_tkw').value}),nm=(String(I.name||'tank').replace(/[^\w\-]+/g,'_')||'tank');
 q('#tk_tkm').onclick=()=>dl(nm+'-tekla2024-model.cs','﻿'+teklaMacro(I,R,N,gv()),'text/plain');
 q('#tk_tkp').onclick=()=>dl(nm+'-tekla-part-list.csv','﻿'+teklaRows(I,R,N,gv()).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
 q('#tk_tkd').onclick=()=>dl(nm+'-3d-reference.dxf',dxf3d(I,R),'application/dxf')}
@@ -3374,19 +3542,384 @@ window.TANK={teklaMacro,teklaData,teklaRows,teklaHTML,nestHTML,nestAnim,nest,cut
 </script>
 
 <script>
+/* ---- petroPower: steel structure (hangar) module ---- */
+(function(){
+const root=document.getElementById('app-steel'),q=s=>root.querySelector(s),KEY='petroPowerSteel';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};
+/* inputs table: [key, label, unit, default, type, note] ; a one item row is a group heading */
+const IN=[
+['Project'],
+['name','Structure name','','Hangar-01','text',''],
+['grade','Steel grade in Tekla','','S275JR','text','must exist in your material catalog'],
+['Geometry'],
+['roof','Roof type','','gable','sel:gable=Gable (two slopes)|mono=Mono slope',''],
+['span','Span, column centre to centre (X)','mm',18000,'num',''],
+['bays','Bay spacings along the length (Y)','mm','6000,6000,6000,6000,6000','text','comma list; 5x6000 also works'],
+['eave','Eave height (rafter centreline at x = 0)','mm',6000,'num','from top of base plate'],
+['slope','Roof slope','deg',10,'num',''],
+['posts','End wall posts between corner columns','no.',2,'int','per end wall, equally spaced; 0 = none'],
+['Columns, rafters and beams'],
+['pCol','Main column profile','','HEA300','prof',''],
+['pPost','End wall post profile','','HEA160','prof',''],
+['pRaf','Rafter profile','','IPE330','prof',''],
+['pEave','Eave beam profile','','HEA140','prof','both eaves, every bay'],
+['pRidge','Ridge beam profile','','IPE160','prof','blank = none (gable only)'],
+['lv','Side wall beam levels','mm','','text','comma list of heights; blank = none'],
+['pWall','Side wall beam profile','','HEA120','prof',''],
+['endtie','End wall tie beam at eave level','','yes','yn','gable and mono end frames'],
+['Purlins and side rails'],
+['pPur','Purlin profile','','UPN160','prof',''],
+['psp','Maximum purlin spacing along the slope','mm',1500,'num',''],
+['peave','First purlin from column centre, along slope','mm',200,'num',''],
+['pridge','Last purlin from ridge, along slope','mm',200,'num','mono: from the high end'],
+['povh','Purlin overhang past end frames','mm',0,'num',''],
+['gsp','Maximum side rail (girt) spacing','mm',0,'num','0 = no side rails'],
+['pGirt','Side rail profile','','UPN140','prof',''],
+['Bracing'],
+['bb','Braced bays','','','text','bay numbers, e.g. 1,5; blank = first and last'],
+['wbr','Side wall bracing','','x','sel:x=X cross|d=Single diagonal|n=None','tiers follow the wall beam levels'],
+['rbr','Roof bracing','','x','sel:x=X cross|d=Single diagonal|n=None',''],
+['rpan','Roof bracing panels per slope','no.',3,'int',''],
+['ebr','End wall bracing (outer panels)','','yes','yn',''],
+['pBr','Bracing profile','','L70x7','prof','angle, rod (D20), CHS or SHS'],
+['pStrut','Roof bracing strut profile','','CHS88.9x4','prof','at inner panel points; blank = none'],
+['Bases'],
+['bpl','Base plates','','yes','yn',''],
+['bpB','Base plate length (X)','mm',450,'num',''],
+['bpW','Base plate width (Y)','mm',350,'num',''],
+['bpT','Base plate thickness','mm',20,'num',''],
+['bd','Anchor rod diameter','mm',24,'num','4 per base plate; 0 = none']];
+const F_=IN.filter(r=>r.length>1),DEF=Object.fromEntries(F_.map(r=>[r[0],r[3]]));
+/* section masses, kg/m (nominal) */
+const tab=(p,s)=>Object.fromEntries(s.split(' ').map(a=>{const[n,m]=a.split(':');return[p+n,+m]}));
+const KGM=Object.assign({},
+tab('IPE','80:6 100:8.1 120:10.4 140:12.9 160:15.8 180:18.8 200:22.4 220:26.2 240:30.7 270:36.1 300:42.2 330:49.1 360:57.1 400:66.3 450:77.6 500:90.7 550:106 600:122'),
+tab('HEA','100:16.7 120:19.9 140:24.7 160:30.4 180:35.5 200:42.3 220:50.5 240:60.3 260:68.2 280:76.4 300:88.3 320:97.6 340:105 360:112 400:125 450:140 500:155'),
+tab('HEB','100:20.4 120:26.7 140:33.7 160:42.6 180:51.2 200:61.3 220:71.5 240:83.2 260:93 280:103 300:117 320:127 340:134 360:142 400:155 450:171 500:187'),
+tab('UPN','80:8.64 100:10.6 120:13.4 140:16 160:18.8 180:22 200:25.3 220:29.4 240:33.2 260:37.9 280:41.8 300:46.2'),
+tab('L','50X5:3.77 60X6:5.42 70X7:7.38 75X8:8.99 80X8:9.63 90X9:12.2 100X10:15'));
+const norm=s=>String(s||'').toUpperCase().replace(/\s+/g,'').replace(/\*/g,'X');
+/* returns {h: depth mm, kgm, cand: Tekla profile names to try, in order} or null */
+function prof(s){const n=norm(s);let m;
+ if(m=n.match(/^(IPE|HEA|HEB|UPN)(\d+)$/)){if(!KGM[n])return null;const v=+m[2],t=m[1];let h=v;
+  if(t=='HEA')h=v<=300?(v==100?96:v==120?114:v==140?133:v==160?152:v==180?171:v-10):v-10;
+  return{h,kgm:KGM[n],cand:t=='HEA'?[n,'HE'+v+'A']:t=='HEB'?[n,'HE'+v+'B']:[n]}}
+ if(m=n.match(/^L(\d+)(?:X\1)?X(\d+(?:\.\d+)?)$/)){const a=+m[1],t=+m[2];if(!(t>0&&t<a/2))return null;return{h:a,kgm:KGM['L'+a+'X'+t]||(2*a-t)*t*.00785,cand:['L'+a+'*'+a+'*'+t,'L'+a+'*'+t]}}
+ if(m=n.match(/^(?:D|ROD)(\d+(?:\.\d+)?)$/)){const d=+m[1];return d>0?{h:d,kgm:Math.PI*d*d/4*.00785,cand:['D'+d,'ROD'+d]}:null}
+ if(m=n.match(/^(?:CHS|PD|PIPE)(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)$/)){const d=+m[1],t=+m[2];if(!(t>0&&t<d/2))return null;return{h:d,kgm:Math.PI*(d-t)*t*.00785,cand:['CHS'+d+'*'+t,'PD'+d+'*'+t,'PIPE'+d+'*'+t,'O'+d+'*'+t]}}
+ if(m=n.match(/^SHS(\d+)(?:X\1)?X(\d+(?:\.\d+)?)$/)){const a=+m[1],t=+m[2];if(!(t>0&&t<a/2))return null;return{h:a,kgm:4*(a-t)*t*.00785,cand:['SHS'+a+'*'+a+'*'+t,'SHS'+a+'*'+t,'CFRHS'+a+'X'+a+'X'+t]}}
+ return null}
+const list=s=>String(s).split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+const bayList=s=>list(s).flatMap(x=>{const m=x.match(/^(\d+)\s*[x*×]\s*([\d.]+)$/i);return m?Array(Math.min(+m[1],100)).fill(+m[2]):[+x]});
+const TY={COL:['C','Column','#2f6db5',3],POST:['EP','End wall post','#5b8fd1',2.4],RAF:['R','Rafter','#e4572e',3],EAVE:['EB','Eave beam','#1f8a5b',2],RIDGE:['RB','Ridge beam','#0f9d9a',2],WALL:['WB','Wall beam','#3aa76d',1.8],TIE:['ET','End wall tie','#7a9a2e',1.8],PUR:['P','Purlin','#a06bc4',1.2],GIRT:['SR','Side rail','#c47bb0',1.2],STRUT:['ST','Roof strut','#8a7f2a',1.8],WBR:['WBR','Wall bracing','#d99a00',1.2],RBR:['RBR','Roof bracing','#c77800',1.2],EBR:['EBR','End wall bracing','#b3641a',1.2],ANCH:['AB','Anchor rod','#777f86',1.5],BASE:['BP','Base plate','#59656d',1.5]};
+const CLS={COL:'2',POST:'2',RAF:'3',EAVE:'4',RIDGE:'4',WALL:'4',TIE:'4',PUR:'6',GIRT:'6',STRUT:'9',WBR:'7',RBR:'7',EBR:'7',ANCH:'1',BASE:'1'};
+/* ---- validation: returns {V: values, err: {key: message}, warn: [..]} ---- */
+function check(raw){const err={},warn=[],V={};
+ F_.forEach(([k,l,u,d,t])=>{const s=String(raw[k]==null?'':raw[k]).trim();if(t=='num'||t=='int'){const v=Number(s);if(s===''||!isFinite(v))err[k]='Enter a number';else if(v<0)err[k]='Cannot be negative';else if(t=='int'&&v%1)err[k]='Whole number';V[k]=v}else V[k]=s});
+ const rng=(k,a,b)=>{if(!err[k]&&(V[k]<a||V[k]>b))err[k]='Allowed '+a+' to '+b};
+ rng('span',3000,80000);rng('eave',2000,30000);rng('slope',0,45);rng('posts',0,20);rng('psp',300,6000);rng('peave',0,2000);rng('pridge',0,2000);rng('povh',0,2000);rng('rpan',1,12);
+ if(!err.gsp&&V.gsp&&(V.gsp<300||V.gsp>6000))err.gsp='0, or 300 to 6000';
+ V.B=bayList(V.bays);if(!V.B.length||V.B.length>60||V.B.some(x=>!(x>=1000&&x<=20000)))err.bays='1 to 60 bays of 1000 to 20000 mm';
+ V.L=list(V.lv).map(Number).sort((a,b)=>a-b);if(V.L.some(x=>!(x>0))||(!err.eave&&V.L.some(x=>x>V.eave-300))||new Set(V.L).size<V.L.length)err.lv='Different heights, above 0 and at least 300 below the eave';
+ const bl=list(V.bb).map(Number);if(!err.bays){V.BB=bl.length?[...new Set(bl)]:[...new Set([1,V.B.length])];if(bl.some(x=>!(x%1==0&&x>=1&&x<=V.B.length)))err.bb='Bay numbers 1 to '+V.B.length}
+ V.S={};F_.filter(r=>r[4]=='prof').forEach(([k])=>{const need=!(k=='pRidge'||k=='pStrut'||(k=='pWall'&&!V.L.length)||(k=='pGirt'&&!V.gsp)||(k=='pPost'&&!V.posts)||(k=='pBr'&&V.wbr=='n'&&V.rbr=='n'&&V.ebr=='no'));
+  if(!V[k]){if(need)err[k]='Required';return}const p=prof(V[k]);if(!p)err[k]='Unknown size. Use IPE, HEA, HEB, UPN, L70x7, D20, CHS88.9x4 or SHS100x5';else V.S[k]=p});
+ if(V.bpl=='yes')['bpB','bpW','bpT'].forEach(k=>{if(!err[k]&&!(V[k]>0))err[k]='Must be above 0'});
+ if(!Object.keys(err).length){const hc=V.S.pCol.h;
+  if(V.bpl=='yes'&&V.bpB<hc+60)warn.push('Base plate length '+V.bpB+' mm leaves little room around the '+hc+' mm column.');
+  if(V.B.some(x=>x>8000))warn.push('Bays above 8 m: check that the purlin section can span them.');
+  if(V.slope<5)warn.push('Roof slope below 5 deg: check drainage with the roof sheeting supplier.');
+  if(V.wbr=='n'||V.rbr=='n')warn.push('Wall or roof bracing is off: the structure needs another stability system along its length.')}
+ return{V,err,warn}}
+/* ---- geometry: every member of the hangar, used by the preview, the take-off and the Tekla macro ---- */
+function model(V){const M=[],plates=[],S=V.S,W=V.span,H=V.eave,th=V.slope*Math.PI/180,tn=Math.tan(th),cs=Math.cos(th),sn=Math.sin(th),gab=V.roof=='gable';
+ const Y=[0];V.B.forEach(b=>Y.push(Y[Y.length-1]+b));const LT=Y[Y.length-1],nf=Y.length;
+ const zR=x=>H+(gab?Math.min(x,W-x):x)*tn,hr=S.pRaf.h,hc=S.pCol.h;
+ /* add(type, profile key, start, end, section depth direction, fittings [[x of vertical YZ plane]]) */
+ const add=(ty,k,a,b,up,fit)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<1)return;M.push({ty,pf:norm(V[k]),s:S[k],a,b,up,fit:fit||[]})};
+ const UZ=[0,0,1],UX=[1,0,0],UY=[0,1,0],xs=[0,W],colTop=x=>zR(x==0?hc/2:W-hc/2)+hr/2/cs;
+ const px=[];for(let i=1;i<=V.posts;i++)px.push(W*i/(V.posts+1));
+ Y.forEach((y,j)=>{
+  xs.forEach(x=>add('COL','pCol',[x,y,0],[x,y,colTop(x)],UX));
+  if(gab){const un=[-sn,0,cs],um=[sn,0,cs];add('RAF','pRaf',[0,y,H],[W/2,y,zR(W/2)],un,[hc/2,W/2]);add('RAF','pRaf',[W,y,H],[W/2,y,zR(W/2)],um,[W-hc/2,W/2])}
+  else add('RAF','pRaf',[0,y,H],[W,y,zR(W)],[-sn,0,cs],[hc/2,W-hc/2]);
+  if(j==0||j==nf-1){px.forEach(x=>add('POST','pPost',[x,y,0],[x,y,zR(x)-hr/2/cs],UY));
+   if(V.endtie=='yes'){const g=[0,...px,W];for(let i=0;i+1<g.length;i++)add('TIE','pEave',[g[i],y,H-(hr/2/cs+S.pEave.h/2)],[g[i+1],y,H-(hr/2/cs+S.pEave.h/2)],UZ)}}});
+ for(let j=0;j+1<nf;j++){const y0=Y[j],y1=Y[j+1];
+  xs.forEach(x=>{add('EAVE','pEave',[x,y0,zR(x)],[x,y1,zR(x)],UZ);V.L.forEach(z=>add('WALL','pWall',[x,y0,z],[x,y1,z],UZ))});
+  if(gab&&V.pRidge)add('RIDGE','pRidge',[W/2,y0,zR(W/2)],[W/2,y1,zR(W/2)],UZ)}
+ /* purlins: sit on the rafter top flange, one piece per bay */
+ const run=(gab?W/2:W)/cs,slopes=gab?[1,-1]:[1],pt=(dir,s,y,off)=>{const x=s*cs;return dir>0?[x-sn*off,y,H+s*sn+cs*off]:[W-x+sn*off,y,H+s*sn+cs*off]};
+ let np=0,psAct=0;{const a=V.peave,b=run-V.pridge,n=Math.max(1,Math.ceil((b-a)/V.psp-1e-9));psAct=(b-a)/n;
+  slopes.forEach(dir=>{for(let i=0;i<=n;i++){const s=a+i*psAct,off=(hr+S.pPur.h)/2;np++;for(let j=0;j+1<nf;j++)add('PUR','pPur',pt(dir,s,Y[j]-(j==0?V.povh:0),off),pt(dir,s,Y[j+1]+(j+2==nf?V.povh:0),off),[-dir*sn,0,cs])}})}
+ if(V.gsp){const z0=Math.min(V.gsp,H),n=Math.max(1,Math.ceil((H-z0)/V.gsp-1e-9)),off=(hc+S.pGirt.h)/2;
+  for(let i=0;i<=n;i++){const z=z0+i*(H-z0)/n;if(H==z0&&i)break;xs.forEach(x=>{const xx=x==0?-off:W+off;for(let j=0;j+1<nf;j++)add('GIRT','pGirt',[xx,Y[j],z],[xx,Y[j+1],z],UX)})}}
+ /* bracing */
+ const brace=(ty,mode,p00,p01,p10,p11,up,flip)=>{if(mode=='x'){add(ty,'pBr',p00,p11,up);add(ty,'pBr',p10,p01,up)}else if(mode=='d')add(ty,'pBr',flip?p10:p00,flip?p01:p11,up)};
+ const struts=new Set();
+ V.BB.forEach(bn=>{const j=bn-1,y0=Y[j],y1=Y[j+1];
+  if(V.wbr!='n')xs.forEach(x=>{const t=[0,...V.L,zR(x)];for(let i=0;i+1<t.length;i++)brace('WBR',V.wbr,[x,y0,t[i]],[x,y0,t[i+1]],[x,y1,t[i]],[x,y1,t[i+1]],UX,i%2)});
+  if(V.rbr!='n')slopes.forEach(dir=>{for(let i=0;i<V.rpan;i++){const a=run*i/V.rpan,b=run*(i+1)/V.rpan;brace('RBR',V.rbr,pt(dir,a,y0,0),pt(dir,b,y0,0),pt(dir,a,y1,0),pt(dir,b,y1,0),[-dir*sn,0,cs],i%2)}
+   if(V.pStrut)for(let i=1;i<V.rpan;i++){const key=j+'/'+dir+'/'+i;if(!struts.has(key)){struts.add(key);const s=run*i/V.rpan;add('STRUT','pStrut',pt(dir,s,y0,0),pt(dir,s,y1,0),[-dir*sn,0,cs])}}})});
+ if(V.ebr=='yes'){const g=[0,...px,W],pans=g.length>2?[[g[0],g[1]],[g[g.length-2],g[g.length-1]]]:[[0,W]];
+  [0,LT].forEach(y=>pans.forEach(([a,b])=>{const top=x=>V.endtie=='yes'?H-(hr/2/cs+S.pEave.h/2):zR(x)-(x==0||x==W?0:hr/2/cs);brace('EBR','x',[a,y,0],[a,y,top(a)],[b,y,0],[b,y,top(b)],UY)}))}
+ /* bases */
+ const bases=[];Y.forEach((y,j)=>{xs.forEach(x=>bases.push([x,y]));if(j==0||j==nf-1)px.forEach(x=>bases.push([x,y]))});
+ if(V.bpl=='yes')bases.forEach(([x,y])=>{plates.push({x,y,B:V.bpB,W:V.bpW,t:V.bpT});
+  if(V.bd){const ds={h:V.bd,kgm:Math.PI*V.bd*V.bd/4*.00785,cand:['D'+V.bd,'ROD'+V.bd]},dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4);
+   [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,k])=>M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x+i*dx,y+k*dy,-V.bpT-400],b:[x+i*dx,y+k*dy,80],up:UX,fit:[]}))}});
+ /* piece marks: same type + profile + cut length = same mark */
+ const rows=new Map(),cnt={};
+ M.forEach(m=>{let len=Math.hypot(m.b[0]-m.a[0],m.b[1]-m.a[1],m.b[2]-m.a[2]);if(m.fit.length){const k=len/Math.abs(m.b[0]-m.a[0]);len=Math.abs(m.fit[1]-m.fit[0])*k}m.len=len;
+  const key=m.ty+'|'+m.pf+'|'+Math.round(len);let r=rows.get(key);if(!r){cnt[m.ty]=(cnt[m.ty]||0)+1;r={mark:TY[m.ty][0]+cnt[m.ty],ty:m.ty,pf:m.pf,len,qty:0,unit:len/1000*m.s.kgm};rows.set(key,r)}r.qty++;m.mark=r.mark});
+ if(plates.length){const p=plates[0];rows.set('BASE',{mark:'BP1',ty:'BASE',pf:'PL'+p.t+'x'+p.W,len:p.B,qty:plates.length,unit:p.B*p.W*p.t*7.85e-6})}
+ const R=[...rows.values()],kg=R.reduce((a,r)=>a+r.qty*r.unit,0);
+ return{M,plates,rows:R,kg,Y,LT,W,H,ridge:zR(gab?W/2:W),np,psAct,frames:nf}}
+function csvRows(d){return[['Mark','Member','Profile','Length mm','Qty','Unit kg','Total kg'],...d.rows.map(r=>[r.mark,TY[r.ty][1],r.pf,Math.round(r.len),r.qty,r.unit.toFixed(1),(r.unit*r.qty).toFixed(1)]),['','TOTAL (nominal, no connections)','','','','',d.kg.toFixed(1)]]}
+/* ---- Tekla 2024 macro ---- */
+const CS=String.raw`public static class PetroPowerSteel
+{
+    class Mb { public string N, Cls; public int P; public double[] V; public double[] Fit;
+        public Mb(string n, string cls, int p, double[] v, double[] fit) { N = n; Cls = cls; P = p; V = v; Fit = fit; } }
+    static int ok, bad, turned; static string log = "", firstErr = "";
+    static string[] found = new string[PROFILES.Length];
+
+    static void Fail(string what, string why)
+    {
+        bad++; log += "FAILED " + what + ": " + why + Environment.NewLine;
+        if (firstErr.Length < 200) firstErr += what + ": " + why + "  ";
+    }
+    static void Setup(Part p, string name, string cls, string profile)
+    {
+        p.Name = name; p.Class = cls; p.Profile.ProfileString = profile; p.Material.MaterialString = GRADE;
+        p.Position.Plane = Position.PlaneEnum.MIDDLE; p.Position.Depth = Position.DepthEnum.MIDDLE;
+        p.Position.Rotation = Position.RotationEnum.TOP;
+    }
+
+    // turns the section until its depth axis (the part local Y axis) points along (ux, uy, uz)
+    static double Score(Beam b, Vector up)
+    {
+        b.Select();
+        Vector y = new Vector(b.GetCoordinateSystem().AxisY); y.Normalize();
+        return y.Dot(up);
+    }
+    static void Orient(Beam b, double ux, double uy, double uz, string name)
+    {
+        Vector up = new Vector(ux, uy, uz); up.Normalize();
+        if (Score(b, up) > 0.999) return;
+        Position.RotationEnum[] rots = new Position.RotationEnum[] { Position.RotationEnum.TOP, Position.RotationEnum.FRONT, Position.RotationEnum.BELOW, Position.RotationEnum.BACK };
+        double tilt = Math.Atan2(Math.Min(Math.Abs(ux), Math.Abs(uz)), Math.Max(Math.Abs(ux), Math.Abs(uz))) * 180.0 / Math.PI;
+        double[] offs = new double[] { 0.0, tilt, -tilt };
+        double best = -2.0; Position.RotationEnum br = Position.RotationEnum.TOP; double bo = 0.0;
+        foreach (Position.RotationEnum r in rots)
+            foreach (double o in offs)
+            {
+                b.Position.Rotation = r; b.Position.RotationOffset = o;
+                if (!b.Modify()) continue;
+                double s = Score(b, up);
+                if (s > best + 1e-6) { best = s; br = r; bo = o; }
+            }
+        b.Position.Rotation = br; b.Position.RotationOffset = bo; b.Modify();
+        turned++;
+        if (best < 0.995) log += "CHECK rotation of " + name + Environment.NewLine;
+    }
+
+    // trims a rafter end on a vertical plane x = const (column face or ridge)
+    static void Trim(Beam b, double x, double y, double z, string name)
+    {
+        Fitting f = new Fitting();
+        f.Father = b;
+        f.Plane = new Plane();
+        f.Plane.Origin = new Point(x, y, z);
+        // the fitting keeps the side of the plane that holds the longer piece of the beam
+        f.Plane.AxisX = new Vector(0.0, 500.0, 0.0);
+        f.Plane.AxisY = new Vector(0.0, 0.0, 500.0);
+        if (!f.Insert()) Fail("trim " + name, "fitting refused");
+    }
+
+    static void Member(Mb m)
+    {
+        string[] names = PROFILES[m.P];
+        int first = 0, last = names.Length - 1;
+        if (found[m.P] != null) { names = new string[] { found[m.P] }; last = 0; }
+        for (int i = first; i <= last; i++)
+        {
+            Beam b = new Beam(new Point(m.V[0], m.V[1], m.V[2]), new Point(m.V[3], m.V[4], m.V[5]));
+            Setup(b, m.N, m.Cls, names[i]);
+            if (!b.Insert()) continue;
+            found[m.P] = names[i]; ok++;
+            Orient(b, m.V[6], m.V[7], m.V[8], m.N);
+            for (int k = 0; k < m.Fit.Length; k++)
+            {
+                double t = (m.Fit[k] - m.V[0]) / (m.V[3] - m.V[0]);
+                Trim(b, m.Fit[k], m.V[1], m.V[2] + t * (m.V[5] - m.V[2]), m.N);
+            }
+            return;
+        }
+        Fail(m.N, "Tekla refused profile " + string.Join(" / ", names));
+    }
+
+    static void BasePlate(double x, double y, int n)
+    {
+        ContourPlate cp = new ContourPlate();
+        double a = BP_B / 2.0, c = BP_W / 2.0, z = -BP_T / 2.0;
+        cp.AddContourPoint(new ContourPoint(new Point(x - a, y - c, z), null));
+        cp.AddContourPoint(new ContourPoint(new Point(x + a, y - c, z), null));
+        cp.AddContourPoint(new ContourPoint(new Point(x + a, y + c, z), null));
+        cp.AddContourPoint(new ContourPoint(new Point(x - a, y + c, z), null));
+        Setup(cp, TAG + "-BP1", "1", "PL" + BP_T.ToString("0.###", CultureInfo.InvariantCulture));
+        cp.Position.Rotation = Position.RotationEnum.FRONT;
+        if (cp.Insert()) ok++; else Fail("base plate " + n, "refused");
+    }
+
+    public static void Build()
+    {
+        Model model = new Model();
+        if (!model.GetConnectionStatus()) throw new Exception("Tekla Structures is not connected: open a model first.");
+        WorkPlaneHandler wp = model.GetWorkPlaneHandler();
+        TransformationPlane saved = wp.GetCurrentTransformationPlane();
+        try
+        {
+            wp.SetCurrentTransformationPlane(new TransformationPlane());   // build in global coordinates
+            foreach (Mb m in MEMBERS)
+                try { Member(m); } catch (Exception e) { Fail(m.N, e.Message); }
+            for (int i = 0; i + 1 < BASES.Length; i += 2)
+                try { BasePlate(BASES[i], BASES[i + 1], i / 2 + 1); } catch (Exception e) { Fail("base plate", e.Message); }
+        }
+        catch (Exception e) { Fail("macro", e.Message); }
+        finally { wp.SetCurrentTransformationPlane(saved); }
+        model.CommitChanges();
+        Operation.DisplayPrompt("petroPower: " + ok + " objects created, " + bad + " failed. " + firstErr);
+        try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "petroPower_steel_macro_log.txt"),
+            ok + " objects created, " + bad + " failed, " + turned + " sections rotated" + Environment.NewLine + log); } catch (Exception) { }
+    }
+}`;
+function macro(V,d){const f=v=>String(Math.round(v*1000)/1000),u=v=>String(Math.round(v*1e6)/1e6),S=JSON.stringify,cm=s=>String(s).replace(/[\r\n\u0085\u2028\u2029]+/g,' '),tag=(String(V.name).replace(/[^\w\-]+/g,'_')||'STEEL');
+ const P=[],ids=new Map(),pid=m=>{if(!ids.has(m.pf)){ids.set(m.pf,P.length);P.push(m.s.cand)}return ids.get(m.pf)};
+ const mb=d.M.map(m=>`new Mb(${S(tag+'-'+m.mark)}, "${CLS[m.ty]}", ${pid(m)}, new double[] { ${[...m.a,...m.b].map(f).concat(m.up.map(u)).join(', ')} }, new double[] { ${m.fit.map(f).join(', ')} })`);
+ /* members are split into groups so that no single C# initializer gets too large */
+ const G=[];for(let i=0;i<mb.length;i+=200)G.push(`    static void Add${G.length}(List<Mb> a)\n    {\n${mb.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
+ const data=`
+    // ---- settings ----
+    const string GRADE = ${S(V.grade||'S275JR')};      // must exist in your Tekla material catalog
+    const string TAG = ${S(tag)};
+    const double BP_B = ${f(V.bpB||0)}, BP_W = ${f(V.bpW||0)}, BP_T = ${f(V.bpT||0)};
+    // profile names tried in order for each section: put your catalog name first if one is refused
+    static readonly string[][] PROFILES = new string[][] {
+${P.map(c=>'        new string[] { '+c.map(x=>S(x)).join(', ')+' },').join('\n')}
+    };
+    // base plate centres (x, y)
+    static readonly double[] BASES = new double[] { ${d.plates.map(p=>f(p.x)+', '+f(p.y)).join(', ')} };
+    // member: name, class, profile index, { start xyz, end xyz, section depth direction }, { trim planes at x }
+    static readonly List<Mb> MEMBERS = AllMembers();
+    static List<Mb> AllMembers()
+    {
+        List<Mb> a = new List<Mb>();
+        ${G.map((_,i)=>'Add'+i+'(a);').join(' ')}
+        return a;
+    }
+${G.join('\n')}
+`;
+ /* PROFILES must be declared before the field that uses its length */
+ const body=CS.replace('public static class PetroPowerSteel\n{',()=>'public static class PetroPowerSteel\n{'+data);
+ return `// petroPower - Tekla Structures 3D model builder for a steel hangar, Tekla 2024 (generated ${new Date().toISOString().slice(0,10)})
+// ${cm(V.name)} | ${V.roof} roof | span ${f(d.W)} | length ${f(d.LT)} | eave ${f(d.H)} | slope ${f(V.slope)} deg | ${d.M.length} members, ${d.plates.length} base plates
+// Units: mm. Origin = first end frame, left column centre, top of base plate. X = across the span, Y = along the length, Z = up.
+//
+// HOW TO RUN (test on a copy of a model first):
+//  1. Save this .cs file in your model's macros\\modeling folder (or the folder set in the Macros directory advanced option).
+//  2. In Tekla: Applications & components > Macros, pick the file, Run.
+//  3. The status bar shows the number of objects created. The log is petroPower_steel_macro_log.txt on your Desktop.
+//  Do not add assembly reference lines and do not copy Tekla DLLs next to the macro.
+//
+// NOT MODELLED: connections (end plates, haunches, cleats, gussets, bolts, welds), footings, sheeting, doors.
+// This is a geometry model only. Member sizes are your inputs and have not been structurally designed or checked.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Tekla.Structures;
+using Tekla.Structures.Geometry3d;
+using Tekla.Structures.Model;
+using Tekla.Structures.Model.Operations;
+
+namespace Tekla.Technology.Akit.UserScript
+{
+    public class Script
+    {
+        public static void Run(Tekla.Technology.Akit.IScript akit) { PetroPowerSteel.Build(); }
+    }
+}
+
+${body}
+`}
+/* ---- preview ---- */
+const view={az:-35,el:24,off:new Set()};
+function svg(d){const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),se=Math.sin(e),ce=Math.cos(e);
+ const pr=([x,y,z])=>{x-=d.W/2;y-=d.LT/2;const X=x*ca-y*sa,D=x*sa+y*ca;return[X,-(z*ce+D*se),D*ce-z*se]};
+ const seg=d.M.map(m=>({ty:m.ty,p:pr(m.a),q:pr(m.b),m}));
+ d.plates.forEach(p=>{const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,k])=>pr([p.x+i*p.B/2,p.y+k*p.W/2,0]));c.forEach((v,i)=>seg.push({ty:'BASE',p:v,q:c[(i+1)%4]}))});
+ const all=seg.flatMap(s=>[s.p,s.q]),x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));
+ const k=Math.min(960/Math.max(x1-x0,1),500/Math.max(y1-y0,1)),ox=500-(x0+x1)/2*k,oy=270-(y0+y1)/2*k,n=v=>v.toFixed(1);
+ return `<svg viewBox="0 0 1000 540" role="img" aria-label="3D wire view of the steel structure" style="width:100%;display:block;touch-action:none;cursor:grab">`+seg.filter(s=>!view.off.has(s.ty)).sort((s,t)=>(t.p[2]+t.q[2])-(s.p[2]+s.q[2])).map(s=>`<line x1="${n(s.p[0]*k+ox)}" y1="${n(s.p[1]*k+oy)}" x2="${n(s.q[0]*k+ox)}" y2="${n(s.q[1]*k+oy)}" stroke="${TY[s.ty][2]}" stroke-width="${TY[s.ty][3]}" stroke-linecap="round">${s.m?`<title>${s.m.mark} ${TY[s.ty][1]} ${s.m.pf}, ${Math.round(s.m.len)} mm</title>`:''}</line>`).join('')+'</svg>'}
+/* ---- UI ---- */
+const read=()=>Object.fromEntries(F_.map(r=>[r[0],q('#st_'+r[0]).value]));
+const write=o=>F_.forEach(r=>{q('#st_'+r[0]).value=o[r[0]]!=null?o[r[0]]:r[3]});
+function field([k,l,u,d,t]){const id=`id="st_${k}" aria-label="${l}"`;
+ if(t.startsWith('sel:'))return`<select ${id}>${t.slice(4).split('|').map(o=>{const[v,n]=o.split('=');return`<option value="${v}">${n}</option>`}).join('')}</select>`;
+ if(t=='yn')return`<select ${id}><option value="yes">Yes</option><option value="no">No</option></select>`;
+ return`<input ${id} ${t=='num'||t=='int'?'type="number" step="any" min="0"':''} ${t=='prof'?'list="st_dl" spellcheck="false"':''}>`}
+let D=null,V_=null;
+function render(){const raw=read(),{V,err,warn}=check(raw);try{localStorage.setItem(KEY,JSON.stringify(raw))}catch(e){}
+ F_.forEach(([k,,,,,note])=>{const el=q('#st_'+k);el.setAttribute('aria-invalid',!!err[k]);q('#st_m_'+k).textContent=err[k]||note;q('#st_m_'+k).className='stm'+(err[k]?' bad':'')});
+ const out=q('#st_out'),ne=Object.keys(err).length;
+ if(ne){D=null;out.innerHTML=`<div class="card"><p class="stm bad" style="font-size:14px">Fix the ${ne} input${ne>1?'s':''} marked in red to see the model and export it.</p></div>`;return}
+ try{D=model(V);V_=V}catch(e){console.error(e);D=null;out.innerHTML=`<div class="card"><p class="stm bad">Could not build the model: ${esc(e.message)}</p></div>`;return}
+ const types=[...new Set([...D.M.map(m=>m.ty),...(D.plates.length?['BASE']:[])])];
+ out.innerHTML=`<div class="card"><h2>3D model preview</h2><p class="note" style="margin:0 0 8px"><b>${D.frames}</b> frames · length <b>${(D.LT/1000).toFixed(2)} m</b> · span <b>${(D.W/1000).toFixed(2)} m</b> · ${V.roof=='gable'?'ridge':'high eave'} level <b>${(D.ridge/1000).toFixed(2)} m</b> · <b>${D.np}</b> purlin lines at <b>${Math.round(D.psAct)} mm</b> · <b>${D.M.length}</b> members, <b>${D.plates.length}</b> base plates · steel about <b>${(D.kg/1000).toFixed(2)} t</b></p>
+${warn.length?`<ul class="vlist">${warn.map(w=>`<li style="color:var(--va)">${w}</li>`).join('')}</ul>`:''}
+<div class="ctrl">${[['3D',-35,24],['End view',0,0],['Side view',90,0],['Plan',0,90]].map(([n,a,e])=>`<button class="btn" data-v="${a},${e}">${n}</button>`).join('')}<label>Rotate <input type="range" id="st_az" min="-180" max="180" value="${view.az}"></label></div>
+<div class="stage" id="st_stage">${svg(D)}</div><div class="stleg">${types.map(t=>`<label><input type="checkbox" data-t="${t}" ${view.off.has(t)?'':'checked'}><i style="background:${TY[t][2]}"></i>${TY[t][1]}</label>`).join('')}</div><p class="note">Drag the drawing to rotate it. Lines are member centrelines. Hover a line to see its mark.</p></div>
+<div class="card" id="st_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the columns, rafters, beams, purlins, bracing and bases from the same member list as the preview and the part list.</p>
+<div class="ctrl"><button class="btn go" id="st_tkm">Download Tekla macro (.cs)</button><button class="btn" id="st_tkp">Download part list (CSV)</button></div>
+<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in <code>E:\\TeklaStructuresModels\\New model\\macros\\modeling</code> (change the path for another model), open a copy of the model, then Applications &amp; components &gt; Macros, pick the file and Run. <b>Check after the run:</b> the profile and material names against your catalogs, the turn of every section (especially which way the channel and angle legs face), and the rafter trims at the column faces and ridge. The log is on your Desktop. <b>Not modelled:</b> connections, footings and sheeting. Member sizes are not structurally designed here.</p></div>
+<div class="card"><h2>Member take-off</h2><div class="scroll"><table><thead><tr>${csvRows(D)[0].map((h,i)=>`<th class="${i<3?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${csvRows(D).slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="${i<3?'l':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Nominal weights from centreline lengths (rafters at their trimmed length). Anchor rods are included. Connection material and waste are not.</p></div>`;
+ const stage=q('#st_stage'),draw=()=>{stage.innerHTML=svg(D);q('#st_az').value=view.az};
+ q('#st_az').oninput=e=>{view.az=+e.target.value;stage.innerHTML=svg(D)};
+ out.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{[view.az,view.el]=b.dataset.v.split(',').map(Number);draw()});
+ out.querySelectorAll('[data-t]').forEach(b=>b.onchange=()=>{b.checked?view.off.delete(b.dataset.t):view.off.add(b.dataset.t);draw()});
+ let g=null;stage.onpointerdown=e=>{g=[e.clientX,e.clientY,view.az,view.el];stage.setPointerCapture(e.pointerId)};
+ stage.onpointermove=e=>{if(!g)return;view.az=Math.round(((g[2]+(e.clientX-g[0])*.4+540)%360)-180);view.el=Math.max(0,Math.min(90,g[3]+(e.clientY-g[1])*.3));draw()};
+ stage.onpointerup=stage.onpointercancel=()=>g=null;
+ const nm=String(V.name||'hangar').replace(/[^\w\-]+/g,'_')||'hangar';
+ q('#st_tkm').onclick=()=>dl(nm+'-tekla2024-model.cs','\ufeff'+macro(V_,D),'text/plain');
+ q('#st_tkp').onclick=()=>dl(nm+'-part-list.csv','\ufeff'+csvRows(D).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function build(){const opts=[...Object.keys(KGM).map(k=>k.replace('X','x')),'D16','D20','D24','CHS76.1x3.6','CHS88.9x4','CHS114.3x5','SHS80x4','SHS100x5','SHS120x5'];
+ q('#st_body').innerHTML=`<div class="hubw"><div class="eyebrow">Steel structures</div><h1>Steel Structure · Hangar</h1><p>Portal frame hangar: columns, rafters, beams, purlins and bracing, with a Tekla Structures 2024 macro.</p>
+<div class="card"><h2>Inputs</h2><div class="scroll"><table class="stin"><thead><tr><th class="l">Parameter</th><th class="l">Value</th><th class="l">Unit</th><th class="l">Notes</th></tr></thead><tbody>${IN.map(r=>r.length==1?`<tr class="stg"><th colspan="4" class="l">${r[0]}</th></tr>`:`<tr><td class="l">${r[1]}</td><td class="l">${field(r)}</td><td class="l">${r[2]}</td><td class="l"><span id="st_m_${r[0]}" class="stm"></span></td></tr>`).join('')}</tbody></table></div><datalist id="st_dl">${opts.map(o=>`<option value="${o}">`).join('')}</datalist>
+<div class="ctrl"><button class="btn go" id="st_run">Update model</button><button class="btn" id="st_rst">Reset to example</button></div></div><div id="st_out"></div></div>`;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}write(saved);
+ F_.forEach(([k])=>q('#st_'+k).onchange=render);q('#st_run').onclick=render;q('#st_rst').onclick=()=>{write(DEF);render()};render()}
+window.STEELH={check,model,macro,csvRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
+})();
+</script>
+
+<script>
 /* ---- petroPower: login + equipment selection router ---- */
 (function(){
 const U='mar0',P='asd123asd',K='petroPowerAuth',TABIDS=['beams','flanges','fitup','weld','pwht','nde'];
 let mem=false;
 const authed=()=>{try{return sessionStorage.getItem(K)=='1'}catch(e){return mem}};
 const setAuth=v=>{mem=v;try{v?sessionStorage.setItem(K,'1'):sessionStorage.removeItem(K)}catch(e){}};
-const V={login:$('#login'),hub:$('#hub'),rotating:$('#soon-rot'),hydraulic:$('#soon-hyd'),static:$('#app-static'),tank:$('#app-tank'),vessel:$('#app-vessel')};
+const V={login:$('#login'),hub:$('#hub'),rotating:$('#soon-rot'),hydraulic:$('#soon-hyd'),static:$('#app-static'),tank:$('#app-tank'),steel:$('#app-steel'),vessel:$('#app-vessel')};
 function view(n){Object.entries(V).forEach(([k,e])=>e.hidden=k!=n);window.scrollTo(0,0);if(n=='login')setTimeout(()=>$('#lu').focus(),0)}
 function route(){const h=location.hash.slice(1);
  if(!authed())return view('login');
  if(h=='vessel'||h=='design'){view('vessel');$('#design').hidden=false}
  else if(TABIDS.includes(h)){view('static');if($('#'+h).hidden)show(h)}
  else if(h=='tank'){view('tank');TANK.mount()}
+ else if(h=='steel'){view('steel');STEELH.mount()}
  else if(h=='rotating'||h=='hydraulic')view(h);
  else view('hub')}
 const go=h=>{if(location.hash.slice(1)==h)route();else location.hash=h};
@@ -3401,7 +3934,7 @@ $('#lf').onsubmit=e=>{e.preventDefault();
  if($('#lu').value.trim()==U&&$('#lp').value==P){setAuth(true);$('#le').textContent='';$('#lp').value='';go('hub')}
  else{$('#le').textContent='Incorrect username or password.';$('#lp').value='';$('#lp').focus()}};
 const h0=window.__h0;
-if(authed()){try{history.replaceState(null,'',location.pathname+location.search+'#'+(TABIDS.includes(h0)||h0=='rotating'||h0=='hydraulic'||h0=='tank'||h0=='vessel'?h0:'hub'))}catch(e){location.hash=TABIDS.includes(h0)||h0=='vessel'?h0:'hub'}}
+if(authed()){try{history.replaceState(null,'',location.pathname+location.search+'#'+(TABIDS.includes(h0)||h0=='rotating'||h0=='hydraulic'||h0=='tank'||h0=='steel'||h0=='vessel'?h0:'hub'))}catch(e){location.hash=TABIDS.includes(h0)||h0=='vessel'?h0:'hub'}}
 else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 route();
 })();
