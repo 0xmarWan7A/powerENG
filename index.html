@@ -3571,7 +3571,7 @@ const IN=[
 ['Purlins and side rails'],
 ['pPur','Purlin profile','','UPN160','prof',''],
 ['psp','Maximum purlin spacing along the slope','mm',1500,'num',''],
-['peave','First purlin from column centre, along slope','mm',200,'num',''],
+['peave','First purlin from column centre, along slope','mm',300,'num',''],
 ['pridge','Last purlin from ridge, along slope','mm',200,'num','mono: from the high end'],
 ['povh','Purlin overhang past end frames','mm',0,'num',''],
 ['gsp','Maximum side rail (girt) spacing','mm',0,'num','0 = no side rails'],
@@ -3589,7 +3589,45 @@ const IN=[
 ['bpB','Base plate length (X)','mm',450,'num',''],
 ['bpW','Base plate width (Y)','mm',350,'num',''],
 ['bpT','Base plate thickness','mm',20,'num',''],
-['bd','Anchor rod diameter','mm',24,'num','4 per base plate; 0 = none']];
+['bd','Anchor rod diameter','mm',24,'num','4 per base plate; 0 = none'],
+['Connection plates'],
+['cEp','End plates at eaves and ridge','','yes','yn','rafter to column, and rafter to rafter'],
+['epT','End plate thickness','mm',16,'num',''],
+['epW','End plate width','mm',0,'num','0 = rafter flange + 20'],
+['epX','End plate projection above and below','mm',80,'num',''],
+['cHa','Eave haunches','','yes','yn','needs end plates; not on end frames with a tie or bracing'],
+['haL','Haunch length (horizontal)','mm',1500,'num',''],
+['haD','Haunch depth below rafter','mm',300,'num',''],
+['haTw','Haunch web thickness','mm',8,'num',''],
+['haTf','Haunch flange thickness','mm',12,'num',''],
+['cSt','Column web stiffeners and cap plates','','yes','yn','at the eave joint; needs end plates'],
+['stT','Stiffener and cap plate thickness','mm',12,'num',''],
+['stSn','Stiffener corner snipe at the web','mm',30,'num','clears the root radius of the column; 0 = square'],
+['cPc','End wall post top plates','','yes','yn',''],
+['pcT','Post top plate thickness','mm',12,'num',''],
+['cFin','Fin plates for beams, ties and struts','','yes','yn',''],
+['fnT','Fin plate thickness','mm',10,'num',''],
+['fnL','Fin plate length','mm',150,'num',''],
+['cGu','Bracing gusset plates','','yes','yn','braces are cut back onto the gussets'],
+['guT','Gusset thickness','mm',10,'num',''],
+['guS','Gusset leg length','mm',300,'num','reduced automatically in small panels'],
+['cCl','Purlin and side rail cleats','','yes','yn',''],
+['clT','Cleat thickness','mm',8,'num',''],
+['clW','Cleat width','mm',150,'num',''],
+['Bolts'],
+['cBo','Bolts and holes','','yes','yn',''],
+['bstd','Tekla bolt standard name','','7990','text','must exist in your bolt catalog'],
+['dEp','End plate bolt diameter (eave and ridge)','mm',20,'num',''],
+['dFin','Fin plate and post top bolt diameter','mm',16,'num',''],
+['dBr','Bracing bolt diameter (angle braces)','mm',16,'num','rods and tubes are welded'],
+['dCl','Cleat bolt diameter','mm',12,'num',''],
+['hcl','Hole clearance for steel bolts','mm',2,'num',''],
+['ahc','Hole clearance for anchor rods','mm',6,'num','holes in the base plates'],
+['Welds'],
+['cWe','Welds (fillet, shop)','','yes','yn',''],
+['wEp','Weld size: members to end plates and haunches','mm',8,'num','leg length'],
+['wBp','Weld size: columns to base plates','mm',8,'num',''],
+['wGn','Weld size: all other plates','mm',6,'num','']];
 const F_=IN.filter(r=>r.length>1),DEF=Object.fromEntries(F_.map(r=>[r[0],r[3]]));
 /* section masses, kg/m (nominal) */
 const tab=(p,s)=>Object.fromEntries(s.split(' ').map(a=>{const[n,m]=a.split(':');return[p+n,+m]}));
@@ -3600,6 +3638,15 @@ tab('HEB','100:20.4 120:26.7 140:33.7 160:42.6 180:51.2 200:61.3 220:71.5 240:83
 tab('UPN','80:8.64 100:10.6 120:13.4 140:16 160:18.8 180:22 200:25.3 220:29.4 240:33.2 260:37.9 280:41.8 300:46.2'),
 tab('L','50X5:3.77 60X6:5.42 70X7:7.38 75X8:8.99 80X8:9.63 90X9:12.2 100X10:15'));
 const norm=s=>String(s||'').toUpperCase().replace(/\s+/g,'').replace(/\*/g,'X');
+const dim=(p,s)=>Object.fromEntries(s.split(' ').map(a=>{const[n,v]=a.split(':');return[p+n,v.split('/').map(Number)]}));
+/* flange width / web / flange thickness, mm */
+const DIM=Object.assign({},
+dim('IPE','80:46/3.8/5.2 100:55/4.1/5.7 120:64/4.4/6.3 140:73/4.7/6.9 160:82/5/7.4 180:91/5.3/8 200:100/5.6/8.5 220:110/5.9/9.2 240:120/6.2/9.8 270:135/6.6/10.2 300:150/7.1/10.7 330:160/7.5/11.5 360:170/8/12.7 400:180/8.6/13.5 450:190/9.4/14.6 500:200/10.2/16 550:210/11.1/17.2 600:220/12/19'),
+dim('HEA','100:100/5/8 120:120/5/8 140:140/5.5/8.5 160:160/6/9 180:180/6/9.5 200:200/6.5/10 220:220/7/11 240:240/7.5/12 260:260/7.5/12.5 280:280/8/13 300:300/8.5/14 320:300/9/15.5 340:300/9.5/16.5 360:300/10/17.5 400:300/11/19 450:300/11.5/21 500:300/12/23'),
+dim('HEB','100:100/6/10 120:120/6.5/11 140:140/7/12 160:160/8/13 180:180/8.5/14 200:200/9/15 220:220/9.5/16 240:240/10/17 260:260/10/17.5 280:280/10.5/18 300:300/11/19 320:300/11.5/20.5 340:300/12/21.5 360:300/12.5/22.5 400:300/13.5/24 450:300/14/26 500:300/14.5/28'),
+dim('UPN','80:45/6/8 100:50/6/8.5 120:55/7/9 140:60/7/10 160:65/7.5/10.5 180:70/8/11 200:75/8.5/11.5 220:80/9/12.5 240:85/9.5/13 260:90/10/14 280:95/10/15 300:100/10/16'));
+/* width, web thickness, flange thickness of a section record; rods and tubes: width = depth, web = depth (fin plates sit outside them) */
+const sec=(name,p)=>{const d=DIM[norm(name)];return d?{h:p.h,b:d[0],tw:d[1],tf:d[2]}:{h:p.h,b:p.h,tw:p.h,tf:p.h}};
 /* returns {h: depth mm, kgm, cand: Tekla profile names to try, in order} or null */
 function prof(s){const n=norm(s);let m;
  if(m=n.match(/^(IPE|HEA|HEB|UPN)(\d+)$/)){if(!KGM[n])return null;const v=+m[2],t=m[1];let h=v;
@@ -3612,7 +3659,9 @@ function prof(s){const n=norm(s);let m;
  return null}
 const list=s=>String(s).split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 const bayList=s=>list(s).flatMap(x=>{const m=x.match(/^(\d+)\s*[x*×]\s*([\d.]+)$/i);return m?Array(Math.min(+m[1],100)).fill(+m[2]):[+x]});
-const TY={COL:['C','Column','#2f6db5',3],POST:['EP','End wall post','#5b8fd1',2.4],RAF:['R','Rafter','#e4572e',3],EAVE:['EB','Eave beam','#1f8a5b',2],RIDGE:['RB','Ridge beam','#0f9d9a',2],WALL:['WB','Wall beam','#3aa76d',1.8],TIE:['ET','End wall tie','#7a9a2e',1.8],PUR:['P','Purlin','#a06bc4',1.2],GIRT:['SR','Side rail','#c47bb0',1.2],STRUT:['ST','Roof strut','#8a7f2a',1.8],WBR:['WBR','Wall bracing','#d99a00',1.2],RBR:['RBR','Roof bracing','#c77800',1.2],EBR:['EBR','End wall bracing','#b3641a',1.2],ANCH:['AB','Anchor rod','#777f86',1.5],BASE:['BP','Base plate','#59656d',1.5]};
+const TY={COL:['C','Column','#2f6db5',3],POST:['EP','End wall post','#5b8fd1',2.4],RAF:['R','Rafter','#e4572e',3],EAVE:['EB','Eave beam','#1f8a5b',2],RIDGE:['RB','Ridge beam','#0f9d9a',2],WALL:['WB','Wall beam','#3aa76d',1.8],TIE:['ET','End wall tie','#7a9a2e',1.8],PUR:['P','Purlin','#a06bc4',1.2],GIRT:['SR','Side rail','#c47bb0',1.2],STRUT:['ST','Roof strut','#8a7f2a',1.8],WBR:['WBR','Wall bracing','#d99a00',1.2],RBR:['RBR','Roof bracing','#c77800',1.2],EBR:['EBR','End wall bracing','#b3641a',1.2],ANCH:['AB','Anchor rod','#777f86',1.5],BOLT:['B','Bolts','#111a20',1],WELD:['W','Weld seams','#e00000',1],BASE:['BP','Base plate','#59656d',1],
+EPL:['EP-E','Eave end plate','#d6336c',1],RPL:['EP-R','Ridge end plate','#ae3ec9',1],HAW:['HW','Haunch web','#f08c00',1],HAF:['HF','Haunch flange','#e8590c',1],STF:['SF','Column stiffener','#1098ad',1],CAP:['CP','Column cap plate','#0b7285',1],PCAP:['PT','Post top plate','#4263eb',1],FIN:['FP','Fin plate','#37b24d',1],GUS:['GP','Gusset plate','#f5b800',1],CLT:['CL','Purlin cleat','#845ef7',1],GCL:['GC','Side rail cleat','#e64980',1]};
+TY.POST[0]='PC';
 const CLS={COL:'2',POST:'2',RAF:'3',EAVE:'4',RIDGE:'4',WALL:'4',TIE:'4',PUR:'6',GIRT:'6',STRUT:'9',WBR:'7',RBR:'7',EBR:'7',ANCH:'1',BASE:'1'};
 /* ---- validation: returns {V: values, err: {key: message}, warn: [..]} ---- */
 function check(raw){const err={},warn=[],V={};
@@ -3626,62 +3675,351 @@ function check(raw){const err={},warn=[],V={};
  V.S={};F_.filter(r=>r[4]=='prof').forEach(([k])=>{const need=!(k=='pRidge'||k=='pStrut'||(k=='pWall'&&!V.L.length)||(k=='pGirt'&&!V.gsp)||(k=='pPost'&&!V.posts)||(k=='pBr'&&V.wbr=='n'&&V.rbr=='n'&&V.ebr=='no'));
   if(!V[k]){if(need)err[k]='Required';return}const p=prof(V[k]);if(!p)err[k]='Unknown size. Use IPE, HEA, HEB, UPN, L70x7, D20, CHS88.9x4 or SHS100x5';else V.S[k]=p});
  if(V.bpl=='yes')['bpB','bpW','bpT'].forEach(k=>{if(!err[k]&&!(V[k]>0))err[k]='Must be above 0'});
+ if(V.cEp=='yes'){['epT','epX'].forEach(k=>rng(k,k=='epT'?6:0,k=='epT'?60:300));if(V.cHa=='yes'){rng('haL',200,6000);rng('haD',50,1000);rng('haTw',4,40);rng('haTf',4,60)}if(V.cSt=='yes')rng('stT',4,60);rng('stSn',0,60)}
+ if(V.cPc=='yes')rng('pcT',4,60);if(V.cFin=='yes'){rng('fnT',4,40);rng('fnL',60,500)}if(V.cGu=='yes'){rng('guT',4,40);rng('guS',100,1000)}if(V.cCl=='yes'){rng('clT',4,30);rng('clW',50,400)}
+ if(V.cBo=='yes'){['dEp','dFin','dBr','dCl'].forEach(k=>rng(k,8,36));rng('hcl',0,6);rng('ahc',0,20);if(!V.bstd)err.bstd='Required'}
+ if(V.cWe=='yes')['wEp','wBp','wGn'].forEach(k=>rng(k,3,20));
+ if(V.cBo=='yes'&&V.cCl=='yes'&&!err.clW&&V.clW<130)err.clW='At least 130 mm when the cleats are bolted';
+ if(V.cBo=='yes'&&V.cFin=='yes'&&!err.fnL&&!err.dFin&&V.fnL<10+6*V.dFin)err.fnL='At least '+(10+6*V.dFin)+' mm for these bolts';
+ if(!Object.keys(err).length&&V.cEp=='yes'){const need=V.S.pRaf?sec(V.pRaf,V.S.pRaf).b:0;if(V.epW&&V.epW<need)err.epW='0, or at least the rafter flange width '+need+' mm';else if(V.cHa=='yes'&&V.haL>V.span/(V.roof=='gable'?4:3))err.haL='Too long for this span';else if(V.cHa=='yes'&&V.haD>V.eave/4)err.haD='Too deep for this eave height'}
  if(!Object.keys(err).length){const hc=V.S.pCol.h;
+  if(V.cEp=='yes'&&V.cHa=='yes'&&V.roof=='mono'&&V.haL*Math.tan(V.slope*Math.PI/180)>=V.haD)warn.push('Haunch at the high eave is left out: at this slope the haunch depth must be more than length x tan(slope).');
+  if(V.cEp=='yes'){const t=V.slope*Math.PI/180,need=(hc/2+V.epT+10+Math.sin(t)*(V.S.pRaf.h+V.S.pPur.h)/2)/Math.cos(t)+sec(V.pPur,V.S.pPur).b/2;if(V.peave<need)warn.push('The first purlin hits the eave end plate. Set its distance from the column centre to at least '+Math.ceil(need/10)*10+' mm.')}
+  if(V.cEp=='yes'&&V.cSt=='yes'&&V.L.some(z=>z>V.eave-(V.cHa=='yes'?V.haD:0)-500))warn.push('The top side wall beam level is close to the eave joint: check its fin plates and gussets against the column stiffeners.');
   if(V.bpl=='yes'&&V.bpB<hc+60)warn.push('Base plate length '+V.bpB+' mm leaves little room around the '+hc+' mm column.');
   if(V.B.some(x=>x>8000))warn.push('Bays above 8 m: check that the purlin section can span them.');
   if(V.slope<5)warn.push('Roof slope below 5 deg: check drainage with the roof sheeting supplier.');
   if(V.wbr=='n'||V.rbr=='n')warn.push('Wall or roof bracing is off: the structure needs another stability system along its length.')}
  return{V,err,warn}}
 /* ---- geometry: every member of the hangar, used by the preview, the take-off and the Tekla macro ---- */
-function model(V){const M=[],plates=[],S=V.S,W=V.span,H=V.eave,th=V.slope*Math.PI/180,tn=Math.tan(th),cs=Math.cos(th),sn=Math.sin(th),gab=V.roof=='gable';
+function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W=V.span,H=V.eave,th=V.slope*Math.PI/180,tn=Math.tan(th),cs=Math.cos(th),sn=Math.sin(th),gab=V.roof=='gable';
  const Y=[0];V.B.forEach(b=>Y.push(Y[Y.length-1]+b));const LT=Y[Y.length-1],nf=Y.length;
- const zR=x=>H+(gab?Math.min(x,W-x):x)*tn,hr=S.pRaf.h,hc=S.pCol.h;
- /* add(type, profile key, start, end, section depth direction, fittings [[x of vertical YZ plane]]) */
- const add=(ty,k,a,b,up,fit)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<1)return;M.push({ty,pf:norm(V[k]),s:S[k],a,b,up,fit:fit||[]})};
- const UZ=[0,0,1],UX=[1,0,0],UY=[0,1,0],xs=[0,W],colTop=x=>zR(x==0?hc/2:W-hc/2)+hr/2/cs;
+ const zR=x=>H+(gab?Math.min(x,W-x):x)*tn,hr=S.pRaf.h,hc=S.pCol.h,vh=hr/2/cs,GAP=10;
+ const SC=k=>sec(V[k],S[k]),col=SC('pCol'),raf=SC('pRaf'),post=S.pPost?SC('pPost'):col;
+ const on=k=>V[k]=='yes',ep=on('cEp'),tep=ep?V.epT:0,epW=ep?(V.epW||raf.b+20):0;
+ const add3=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k,p[2]+q[2]*k];
+ /* add(type, profile key, start, end, section depth direction, trims [[axis 0=x 1=y, coordinate]]) */
+ const add=(ty,k,a,b,up,fit,web)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<1)return null;M.push({ty,pf:norm(V[k]),s:S[k],a,b,up,fit:fit||[],web:web||null});return M.length-1};
+ /* plate: outline points on its mid plane, thickness centred on that plane */
+ /* part references: member index i = i, plate index j = -(j+1) */
+ const plate=(ty,t,pts)=>-plates.push({ty,t,pts});
+ const BO=V.cBo=='yes',WE=V.cWe=='yes';
+ const unit=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+ /* weld: main part, welded part, leg size, total run length (mm), lines to show in the preview */
+ const weld=(a,b,size,len,seam)=>{if(WE&&a!=null&&b!=null&&len>0)welds.push({a,b,size,len,seam:seam||[]})};
+ /* bolt group: parts, centre in the middle of the grip, two in-plane axes, positions [x,y] on them, diameter, grip */
+ const bolt=(a,b,o,ax,ay,pts,d,grip,hole)=>{if(BO&&a!=null&&b!=null&&pts.length)bolts.push({a,b,o,ax:unit(ax),ay:unit(ay),pts,d,grip,hole:!!hole,tol:hole?V.ahc:V.hcl})};
+ const girth=s=>2*s.h+4*s.b-2*s.tw;   /* weld run round an open section */
+ /* vertical or level rectangles */
+ const rectX=(ty,t,x,y0,y1,z0,z1)=>plate(ty,t,[[x,y0,z0],[x,y1,z0],[x,y1,z1],[x,y0,z1]]);
+ const rectZ=(ty,t,z,x0,x1,y0,y1)=>plate(ty,t,[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]]);
+ /* fin plate at a beam end: E = support centre on the beam line, d = into the span, up = plate height direction, n = out of the fin plane */
+ const fin=(E,d,up,n,face,s,m,sup,tube)=>{const off=tube?0:s.tw/2+V.fnT/2,h=Math.max(60,Math.round(s.h*.65)),P=(u,v,o=off)=>add3(add3(add3(E,d,u),up,v),n,o),
+  p=plate('FIN',V.fnT,[P(face,-h/2),P(face+V.fnL,-h/2),P(face+V.fnL,h/2),P(face,h/2)]);
+  weld(sup,p,V.wGn,2*h,[[P(face,-h/2),P(face,h/2)]]);
+  if(tube){weld(m,p,V.wGn,4*(V.fnL-GAP),[[P(face+GAP,0,s.h/2),P(face+V.fnL,0,s.h/2)]]);return}
+  const dia=V.dFin,e=Math.round(1.7*dia),room=h-2*e,centre=add3(E,n,V.fnT/2);   /* grip runs from -tw/2 to tw/2 + t */
+  let pts;if(room>=2.5*dia){const k=1+Math.floor(room/(3.5*dia)),nr=Math.max(2,k);pts=[...Array(nr)].map((_,i)=>[face+GAP+e,-room/2+i*room/(nr-1)])}else pts=[[face+GAP+e,0],[face+GAP+e+3*dia,0]];
+  /* grip = beam web + fin plate: from -tw/2 to tw/2 + t across the plate normal */
+  bolt(p,m,centre,d,up,pts,dia,V.fnT+s.tw)};
+ /* longitudinal or end wall beam from support centre to support centre; ends are cut back and given fin plates */
+ const beam=(ty,k,a,b,up,axis,face0,face1,sup0,sup1)=>{if(!on('cFin'))return add(ty,k,a,b,up);
+  const s=SC(k),L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L,(b[2]-a[2])/L],n=axis==1?[up[2],0,-up[0]]:[0,1,0],tube=/^(CHS|PD|PIPE|SHS|D|ROD)\d/.test(norm(V[k]));
+  const m=add(ty,k,a,b,up,[[axis,a[axis]+face0+GAP],[axis,b[axis]-face1-GAP]]);fin(a,d,up,n,face0,s,m,sup0,tube);fin(b,[-d[0],-d[1],-d[2]],up,n,face1,s,m,sup1,tube);return m};
+ const UZ=[0,0,1],UX=[1,0,0],UY=[0,1,0],xs=[0,W];
  const px=[];for(let i=1;i<=V.posts;i++)px.push(W*i/(V.posts+1));
+ /* eave joint at each side: dir +1 = left column, -1 = right column */
+ const eaveJ=flat=>[1,-1].map(dir=>{const x=dir>0?0:W,face=x+dir*hc/2,xp=face+dir*tep/2,zf=zR(face),ha=!flat&&ep&&on('cHa')&&(gab||dir>0||V.haL*tn<V.haD),hd=ha?V.haD:0,
+  top=ep?zR(xp)+vh+V.epX:zf+vh,bot=zR(xp)-vh-hd-V.epX; return{dir,x,face,xp,zf,ha,hd,top,bot,cut:face+dir*tep,stLow:zf-vh-hd+(ha?V.haTf/2:raf.tf/2)}});
+ const endWall=V.endtie=='yes'||V.ebr=='yes',frameJ=Y.map((y,j)=>eaveJ(endWall&&(j==0||j==nf-1)));
+ /* end wall tie level: below the rafter and below the eave end plate */
+ const tieZ=(ep?zR(hc/2+tep/2)-vh-V.epX-GAP:H-vh)-(S.pEave?S.pEave.h/2:0);
+ const guF=[];
+ /* part references kept for the later connections */
+ const colRef=[],rafRef=[],rpRef=[],postRef=[];
+ /* bolt rows of a moment end plate: levels of the top and bottom flange at the plate */
+ const epRows=(zt,zb)=>{const d=V.dEp,rows=[],inT=zt-raf.tf/cs-2.5*d,inB=zb+raf.tf/cs+2.5*d;
+  if(V.epX>=3*d){rows.push(zt+V.epX/2,zb-V.epX/2)}
+  rows.push(inT,inB);if(inT-inB>=2*(4*d)+2.5*d)rows.push(inT-4*d);return rows};
+ const epGauge=wmax=>Math.round(Math.max(raf.tw+4*V.dEp,Math.min(wmax*.55,wmax-3.4*V.dEp)));
  Y.forEach((y,j)=>{
-  xs.forEach(x=>add('COL','pCol',[x,y,0],[x,y,colTop(x)],UX));
-  if(gab){const un=[-sn,0,cs],um=[sn,0,cs];add('RAF','pRaf',[0,y,H],[W/2,y,zR(W/2)],un,[hc/2,W/2]);add('RAF','pRaf',[W,y,H],[W/2,y,zR(W/2)],um,[W-hc/2,W/2])}
-  else add('RAF','pRaf',[0,y,H],[W,y,zR(W)],[-sn,0,cs],[hc/2,W-hc/2]);
-  if(j==0||j==nf-1){px.forEach(x=>add('POST','pPost',[x,y,0],[x,y,zR(x)-hr/2/cs],UY));
-   if(V.endtie=='yes'){const g=[0,...px,W];for(let i=0;i+1<g.length;i++)add('TIE','pEave',[g[i],y,H-(hr/2/cs+S.pEave.h/2)],[g[i+1],y,H-(hr/2/cs+S.pEave.h/2)],UZ)}}});
+  const eave=frameJ[j];colRef[j]={};rafRef[j]={};rpRef[j]={};postRef[j]=[];
+  eave.forEach(e=>{const side=e.x==0?0:1,cm=add('COL','pCol',[e.x,y,0],[e.x,y,e.top],UX);colRef[j][side]=cm;e.m=cm;
+   if(ep){const p=rectX('EPL',tep,e.xp,y-epW/2,y+epW/2,e.bot,e.top);e.p=p;
+    const zt=zR(e.xp)+vh,zb=zR(e.xp)-vh-e.hd,g=epGauge(Math.min(epW,col.b)),grip=tep+col.tf;
+    bolt(p,cm,[e.face+e.dir*(tep-col.tf)/2,y,0],UY,UZ,epRows(zt,zb).flatMap(z=>[[-g/2,z],[g/2,z]]),V.dEp,grip);
+    if(on('cSt')){const cap=rectZ('CAP',V.stT,e.top+V.stT/2,e.x-hc/2,e.x+hc/2,y-col.b/2,y+col.b/2);weld(cm,cap,V.wGn,girth(col));
+     [e.zf+vh-raf.tf/2/cs,e.stLow].forEach(z=>[-1,1].forEach(k=>{const x0=e.x-hc/2+col.tf,x1=e.x+hc/2-col.tf,w=col.b/2-5-col.tw/2,yw=y+k*col.tw/2,yo=y+k*(col.b/2-5),sc=Math.min(V.stSn,w*.7),q=plate('STF',V.stT,(sc?[[x0,yw+k*sc],[x0+sc,yw],[x1-sc,yw],[x1,yw+k*sc]]:[[x0,yw],[x1,yw]]).concat([[x1,yo],[x0,yo]]).map(p=>[p[0],p[1],z]));
+      weld(cm,q,V.wGn,2*((x1-x0)+2*w),[[[x0,y+k*col.tw/2,z],[x1,y+k*col.tw/2,z]]])}))}
+    if(e.ha){const x0=e.cut,x1=x0+e.dir*V.haL,za=zR(x0)-vh,zb2=za-V.haD,zc=zR(x1)-vh;
+     e.haw=plate('HAW',V.haTw,[[x0,y,za],[x1,y,zc],[x0,y,zb2]]);
+     const ux=x1-x0,uz=zc-zb2,L=Math.hypot(ux,uz),nx=-uz/L*e.dir,nz=ux/L*e.dir,o=V.haTf/2;   /* lift the flange so that it sits inside the haunch depth */
+     e.haf=plate('HAF',V.haTf,[[x0+nx*o,y-raf.b/2,zb2+nz*o],[x1+nx*o,y-raf.b/2,zc+nz*o],[x1+nx*o,y+raf.b/2,zc+nz*o],[x0+nx*o,y+raf.b/2,zb2+nz*o]]);
+     e.haG={x0,x1,za,zb:zb2,zc,L}}}});
+  const cutL=eave[0].cut,cutR=eave[1].cut,rafs=[];
+  if(gab){const un=[-sn,0,cs],um=[sn,0,cs];rafs[0]=add('RAF','pRaf',[0,y,H],[W/2,y,zR(W/2)],un,[[0,cutL],[0,W/2-tep]]);rafs[1]=add('RAF','pRaf',[W,y,H],[W/2,y,zR(W/2)],um,[[0,cutR],[0,W/2+tep]]);
+   if(ep){const pr=[-1,1].map((k,i)=>{const x=W/2+k*tep/2,zc=zR(x),q=rectX('RPL',tep,x,y-epW/2,y+epW/2,zc-vh-V.epX,zc+vh+V.epX);weld(rafs[i],q,V.wEp,girth(raf));return q});rpRef[j]=pr;
+    const zc=zR(W/2-tep/2),g=epGauge(epW);bolt(pr[0],pr[1],[W/2,y,0],UY,UZ,epRows(zc+vh,zc-vh).flatMap(z=>[[-g/2,z],[g/2,z]]),V.dEp,2*tep)}}
+  else{rafs[0]=rafs[1]=add('RAF','pRaf',[0,y,H],[W,y,zR(W)],[-sn,0,cs],[[0,cutL],[0,cutR]])}
+  rafRef[j]=rafs;
+  /* welds at the eave end of each rafter */
+  eave.forEach((e,i)=>{if(!ep)return;weld(rafs[i],e.p,V.wEp,girth(raf));
+   if(e.ha){const g=e.haG,run=Math.abs(g.x1-g.x0)/cs;
+    weld(rafs[i],e.haw,V.wEp,2*run,[[[g.x0,y,g.za],[g.x1,y,g.zc]]]);weld(e.p,e.haw,V.wEp,2*V.haD,[[[g.x0,y,g.za],[g.x0,y,g.zb]]]);
+    weld(e.haw,e.haf,V.wEp,2*g.L,[[[g.x0,y,g.zb],[g.x1,y,g.zc]]]);weld(e.p,e.haf,V.wEp,2*raf.b);weld(rafs[i],e.haf,V.wEp,raf.b)}});
+  if(j==0||j==nf-1){px.forEach((x,pi)=>{const pc=on('cPc'),t=pc?V.pcT:0,under=zR(x)-vh,hx=post.b/2+70,hy=Math.max(post.h/2+20,raf.b/2),ridge=gab&&Math.abs(x-W/2)<hx,slope=ridge?0:gab&&x>W/2?-tn:tn,
+      zu=ridge?zR(x-hx)-vh:under;
+     const m=add('POST','pPost',[x,y,0],[x,y,under+60],UY,[[2,zu-t/cs*(ridge?cs:1),slope]]);postRef[j][pi]=m;
+     if(pc){const za=zu-slope*hx,zb=zu+slope*hx,dz=t/2/(ridge?1:cs),q=plate('PCAP',t,[[x-hx,y-hy,za-dz],[x+hx,y-hy,zb-dz],[x+hx,y+hy,zb-dz],[x-hx,y+hy,za-dz]]);
+      weld(m,q,V.wGn,girth(post));
+      if(!ridge){const raft=rafs[gab&&x>W/2?1:0],ax=[1,0,slope],nrm=unit([-slope,0,1]),o=add3([x,y,zu],nrm,(raf.tf-t)/2),dx=(post.b/2+35)/cs,dy=raf.b/4;
+       bolt(q,raft,o,ax,UY,[[-dx,-dy],[dx,-dy],[-dx,dy],[dx,dy]],V.dFin,t+raf.tf)}}});
+   if(V.endtie=='yes'){const g=[0,...px,W],z=tieZ,half=i=>i==0||i==g.length-1?hc/2:post.tw/2,sup=i=>i==0?colRef[j][0]:i==g.length-1?colRef[j][1]:postRef[j][i-1];
+    for(let i=0;i+1<g.length;i++)beam('TIE','pEave',[g[i],y,z],[g[i+1],y,z],UZ,0,half(i),half(i+1),sup(i),sup(i+1))}}});
  for(let j=0;j+1<nf;j++){const y0=Y[j],y1=Y[j+1];
-  xs.forEach(x=>{add('EAVE','pEave',[x,y0,zR(x)],[x,y1,zR(x)],UZ);V.L.forEach(z=>add('WALL','pWall',[x,y0,z],[x,y1,z],UZ))});
-  if(gab&&V.pRidge)add('RIDGE','pRidge',[W/2,y0,zR(W/2)],[W/2,y1,zR(W/2)],UZ)}
+  xs.forEach((x,i)=>{beam('EAVE','pEave',[x,y0,zR(x)],[x,y1,zR(x)],UZ,1,col.tw/2,col.tw/2,colRef[j][i],colRef[j+1][i]);V.L.forEach(z=>beam('WALL','pWall',[x,y0,z],[x,y1,z],UZ,1,col.tw/2,col.tw/2,colRef[j][i],colRef[j+1][i]))});
+  if(gab&&V.pRidge){const f=ep?epW/2:raf.tw/2;beam('RIDGE','pRidge',[W/2,y0,zR(W/2)],[W/2,y1,zR(W/2)],UZ,1,f,f,ep?rpRef[j][1]:rafRef[j][0],ep?rpRef[j+1][1]:rafRef[j+1][0])}}
  /* purlins: sit on the rafter top flange, one piece per bay */
  const run=(gab?W/2:W)/cs,slopes=gab?[1,-1]:[1],pt=(dir,s,y,off)=>{const x=s*cs;return dir>0?[x-sn*off,y,H+s*sn+cs*off]:[W-x+sn*off,y,H+s*sn+cs*off]};
- let np=0,psAct=0;{const a=V.peave,b=run-V.pridge,n=Math.max(1,Math.ceil((b-a)/V.psp-1e-9));psAct=(b-a)/n;
-  slopes.forEach(dir=>{for(let i=0;i<=n;i++){const s=a+i*psAct,off=(hr+S.pPur.h)/2;np++;for(let j=0;j+1<nf;j++)add('PUR','pPur',pt(dir,s,Y[j]-(j==0?V.povh:0),off),pt(dir,s,Y[j+1]+(j+2==nf?V.povh:0),off),[-dir*sn,0,cs])}})}
- if(V.gsp){const z0=Math.min(V.gsp,H),n=Math.max(1,Math.ceil((H-z0)/V.gsp-1e-9)),off=(hc+S.pGirt.h)/2;
-  for(let i=0;i<=n;i++){const z=z0+i*(H-z0)/n;if(H==z0&&i)break;xs.forEach(x=>{const xx=x==0?-off:W+off;for(let j=0;j+1<nf;j++)add('GIRT','pGirt',[xx,Y[j],z],[xx,Y[j+1],z],UX)})}}
- /* bracing */
- const brace=(ty,mode,p00,p01,p10,p11,up,flip)=>{if(mode=='x'){add(ty,'pBr',p00,p11,up);add(ty,'pBr',p10,p01,up)}else if(mode=='d')add(ty,'pBr',flip?p10:p00,flip?p01:p11,up)};
- const struts=new Set();
- V.BB.forEach(bn=>{const j=bn-1,y0=Y[j],y1=Y[j+1];
-  if(V.wbr!='n')xs.forEach(x=>{const t=[0,...V.L,zR(x)];for(let i=0;i+1<t.length;i++)brace('WBR',V.wbr,[x,y0,t[i]],[x,y0,t[i+1]],[x,y1,t[i]],[x,y1,t[i+1]],UX,i%2)});
-  if(V.rbr!='n')slopes.forEach(dir=>{for(let i=0;i<V.rpan;i++){const a=run*i/V.rpan,b=run*(i+1)/V.rpan;brace('RBR',V.rbr,pt(dir,a,y0,0),pt(dir,b,y0,0),pt(dir,a,y1,0),pt(dir,b,y1,0),[-dir*sn,0,cs],i%2)}
-   if(V.pStrut)for(let i=1;i<V.rpan;i++){const key=j+'/'+dir+'/'+i;if(!struts.has(key)){struts.add(key);const s=run*i/V.rpan;add('STRUT','pStrut',pt(dir,s,y0,0),pt(dir,s,y1,0),[-dir*sn,0,cs])}}})});
- if(V.ebr=='yes'){const g=[0,...px,W],pans=g.length>2?[[g[0],g[1]],[g[g.length-2],g[g.length-1]]]:[[0,W]];
-  [0,LT].forEach(y=>pans.forEach(([a,b])=>{const top=x=>V.endtie=='yes'?H-(hr/2/cs+S.pEave.h/2):zR(x)-(x==0||x==W?0:hr/2/cs);brace('EBR','x',[a,y,0],[a,y,top(a)],[b,y,0],[b,y,top(b)],UY)}))}
+ /* cleats: at an end frame the cleat is moved into the bay so that both bolts reach the purlin or rail */
+ const cleatY=j=>{const inward=j==0?1:j==nf-1?-1:0;return Y[j]+(V.povh<60?inward*V.clW/2:0)};
+ const cleatHoles=(j,pieces,yc)=>{const e=V.clW/2-35;if(j==0)return[[pieces[0],[-e,e]]];if(j==nf-1)return[[pieces[nf-2],[-e,e]]];return[[pieces[j-1],[-e]],[pieces[j],[e]]]};
+ let np=0,psAct=0;{const a=V.peave,b=run-V.pridge,n=Math.max(1,Math.ceil((b-a)/V.psp-1e-9));psAct=(b-a)/n;const pur=SC('pPur');
+  slopes.forEach((dir,si)=>{for(let i=0;i<=n;i++){const s=a+i*psAct,off=(hr+S.pPur.h)/2,upslope=[dir*cs,0,sn],nrm=[-dir*sn,0,cs],pieces=[];np++;
+   for(let j=0;j+1<nf;j++)pieces.push(add('PUR','pPur',pt(dir,s,Y[j]-(j==0?V.povh:0),off),pt(dir,s,Y[j+1]+(j+2==nf?V.povh:0),off),nrm,[],upslope));
+   if(on('cCl')){const sc=s+pur.b/2+V.clT/2,hh=Math.round(S.pPur.h*.8);Y.forEach((_,j)=>{const yc=cleatY(j),q=plate('CLT',V.clT,[pt(dir,sc,yc-V.clW/2,hr/2),pt(dir,sc,yc+V.clW/2,hr/2),pt(dir,sc,yc+V.clW/2,hr/2+hh),pt(dir,sc,yc-V.clW/2,hr/2+hh)]);
+     weld(rafRef[j][si],q,V.wGn,2*V.clW,[[pt(dir,sc,yc-V.clW/2,hr/2),pt(dir,sc,yc+V.clW/2,hr/2)]]);
+     const zc=pt(dir,s+pur.b/2+(V.clT-pur.tw)/2,yc,off);
+     cleatHoles(j,pieces,yc).forEach(([piece,ys])=>bolt(q,piece,zc,UY,nrm,ys.map(v=>[v,0]),V.dCl,V.clT+pur.tw))})}}})}
+ if(V.gsp){const z0=Math.min(V.gsp,H),n=Math.max(1,Math.ceil((H-z0)/V.gsp-1e-9)),off=(hc+S.pGirt.h)/2,gs=SC('pGirt');
+  for(let i=0;i<=n;i++){const z=z0+i*(H-z0)/n;if(H==z0&&i)break;xs.forEach((x,xi)=>{const k=x==0?-1:1,xx=x+k*off,pieces=[];for(let j=0;j+1<nf;j++)pieces.push(add('GIRT','pGirt',[xx,Y[j],z],[xx,Y[j+1],z],UX,[],[0,0,-1]));
+   if(on('cCl'))Y.forEach((_,j)=>{const yc=cleatY(j),zq=z-gs.b/2-V.clT/2,xa=x+k*hc/2,q=rectZ('GCL',V.clT,zq,xa,x+k*(hc/2+Math.round(S.pGirt.h*.8)),yc-V.clW/2,yc+V.clW/2);
+    weld(colRef[j][xi],q,V.wGn,2*V.clW,[[[xa,yc-V.clW/2,zq],[xa,yc+V.clW/2,zq]]]);
+    cleatHoles(j,pieces,yc).forEach(([piece,ys])=>bolt(q,piece,[xx,yc,z-gs.b/2+(gs.tw-V.clT)/2],UY,UX,ys.map(v=>[v,0]),V.dCl,V.clT+gs.tw))})})}}
  /* bases */
- const bases=[];Y.forEach((y,j)=>{xs.forEach(x=>bases.push([x,y]));if(j==0||j==nf-1)px.forEach(x=>bases.push([x,y]))});
- if(V.bpl=='yes')bases.forEach(([x,y])=>{plates.push({x,y,B:V.bpB,W:V.bpW,t:V.bpT});
-  if(V.bd){const ds={h:V.bd,kgm:Math.PI*V.bd*V.bd/4*.00785,cand:['D'+V.bd,'ROD'+V.bd]},dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4);
-   [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,k])=>M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x+i*dx,y+k*dy,-V.bpT-400],b:[x+i*dx,y+k*dy,80],up:UX,fit:[]}))}});
- /* piece marks: same type + profile + cut length = same mark */
- const rows=new Map(),cnt={};
- M.forEach(m=>{let len=Math.hypot(m.b[0]-m.a[0],m.b[1]-m.a[1],m.b[2]-m.a[2]);if(m.fit.length){const k=len/Math.abs(m.b[0]-m.a[0]);len=Math.abs(m.fit[1]-m.fit[0])*k}m.len=len;
-  const key=m.ty+'|'+m.pf+'|'+Math.round(len);let r=rows.get(key);if(!r){cnt[m.ty]=(cnt[m.ty]||0)+1;r={mark:TY[m.ty][0]+cnt[m.ty],ty:m.ty,pf:m.pf,len,qty:0,unit:len/1000*m.s.kgm};rows.set(key,r)}r.qty++;m.mark=r.mark});
- if(plates.length){const p=plates[0];rows.set('BASE',{mark:'BP1',ty:'BASE',pf:'PL'+p.t+'x'+p.W,len:p.B,qty:plates.length,unit:p.B*p.W*p.t*7.85e-6})}
- const R=[...rows.values()],kg=R.reduce((a,r)=>a+r.qty*r.unit,0);
- return{M,plates,rows:R,kg,Y,LT,W,H,ridge:zR(gab?W/2:W),np,psAct,frames:nf}}
-function csvRows(d){return[['Mark','Member','Profile','Length mm','Qty','Unit kg','Total kg'],...d.rows.map(r=>[r.mark,TY[r.ty][1],r.pf,Math.round(r.len),r.qty,r.unit.toFixed(1),(r.unit*r.qty).toFixed(1)]),['','TOTAL (nominal, no connections)','','','','',d.kg.toFixed(1)]]}
+ const bases=[];Y.forEach((y,j)=>{xs.forEach((x,i)=>bases.push([x,y,colRef[j][i],col]));if(j==0||j==nf-1)px.forEach((x,i)=>bases.push([x,y,postRef[j][i],post]))});
+ let nBase=0;const baseMap=new Map(),baseRef=(x,y)=>{const r=baseMap.get(Math.round(x)+'/'+Math.round(y));return r==null?null:r};
+ if(V.bpl=='yes')bases.forEach(([x,y,m,sc])=>{nBase++;const q=rectZ('BASE',V.bpT,-V.bpT/2,x-V.bpB/2,x+V.bpB/2,y-V.bpW/2,y+V.bpW/2);baseMap.set(Math.round(x)+'/'+Math.round(y),q);weld(m,q,V.wBp,girth(sc));
+  if(V.bd){const ds={h:V.bd,kgm:Math.PI*V.bd*V.bd/4*.00785,cand:['D'+V.bd,'ROD'+V.bd]},dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4),C4=[[-1,-1],[1,-1],[1,1],[-1,1]];
+   bolt(q,q,[x,y,-V.bpT/2],UX,UY,C4.map(([i,k])=>[i*dx,k*dy]),V.bd,V.bpT,true);
+   C4.forEach(([i,k])=>M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x+i*dx,y+k*dy,-V.bpT-400],b:[x+i*dx,y+k*dy,80],up:UX,fit:[],web:null}))}});
+ /* bracing and gussets. A corner: {p: node, u, v: unit directions into the panel along the two framing members, ou, ov: distance from node to the member faces} */
+ const gseen=new Map();
+ const gusset=(c,G)=>{const P=(a,b)=>add3(add3(c.p,c.u,c.ou+a),c.v,c.ov+b),e=G*.35,pts=[P(0,0),P(G,0),P(G,e),P(e,G),P(0,G)],key=pts.map(q=>q.map(Math.round).join()).sort().join(';');
+  if(!gseen.has(key)){const q=plate('GUS',V.guT,pts);gseen.set(key,q);
+   weld(c.su,q,V.wGn,2*G,[[P(0,0),P(0,G)]]);if(c.sv!=null)weld(c.sv,q,V.wGn,2*G,[[P(0,0),P(G,0)]])}
+  return gseen.get(key)};
+ const angle=/^L\d/.test(norm(V.pBr));
+ /* one diagonal between two opposite corners; side = +1/-1 puts it on one face of the gussets so that crossing braces pass each other.
+    With gussets the brace work points are the inside corners of the panel (where the member faces meet). */
+ const diag=(ty,c0,c1,up,nrm,side,G)=>{const gu=on('cGu'),wp=c=>gu?add3(add3(c.p,c.u,c.ou),c.v,c.ov):c.p;let a=wp(c0),b=wp(c1);const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L,(b[2]-a[2])/L];
+  if(!gu){add(ty,'pBr',a,b,up);return}
+  const off=side*(V.guT+S.pBr.h)/2,k=Math.min(40,G/4),q0=gusset(c0,G),q1=gusset(c1,G),A=add3(add3(a,d,k),nrm,off),B=add3(add3(b,d,-k),nrm,off),m=add(ty,'pBr',A,B,up);
+  [[c0,q0,A,d],[c1,q1,B,[-d[0],-d[1],-d[2]]]].forEach(([c,q,E,dd])=>{
+   const cu=Math.max(Math.abs(dd[0]*c.u[0]+dd[1]*c.u[1]+dd[2]*c.u[2]),.01),cv=Math.max(Math.abs(dd[0]*c.v[0]+dd[1]*c.v[1]+dd[2]*c.v[2]),.01),lap=Math.min(G/cu,G/cv,1.35*G/(cu+cv))-k;
+   if(!angle){weld(q,m,V.wGn,4*lap,[[E,add3(E,dd,lap)]]);return}
+   const dia=V.dBr,e=Math.round(1.7*dia),x1=Math.round(Math.max(e,1.4*(dia+2)/Math.min(cu,cv)-k)),p2=x1+3*dia,two=lap>=p2+1.2*dia,xs2=two?[x1,p2]:[x1];if(!two)notes.short++;
+   const across=unit([nrm[1]*dd[2]-nrm[2]*dd[1],nrm[2]*dd[0]-nrm[0]*dd[2],nrm[0]*dd[1]-nrm[1]*dd[0]]);
+   /* bolt axis along the panel normal; the cut length covers the gusset and the whole angle depth */
+   bolt(q,m,add3(E,nrm,-side*V.guT/2),dd,across,xs2.map(v=>[v,0]),dia,V.guT+S.pBr.h)})};
+ /* panel corners: c00, c11 and c10, c01 are the two diagonals */
+ const brace=(ty,mode,c,up,nrm,flip,G)=>{if(mode=='x'){diag(ty,c[0],c[3],up,nrm,1,G);diag(ty,c[2],c[1],up,nrm,-1,G)}else if(mode=='d')diag(ty,flip?c[2]:c[0],flip?c[1]:c[3],up,nrm,1,G)};
+ const gSize=(a,b)=>on('cGu')?Math.round(Math.min(V.guS,a*.3,b*.3)):0;
+ const struts=new Set();
+ V.BB.forEach(bn=>{const j=bn-1,y0=Y[j],y1=Y[j+1],ny=[0,-1,0];
+  if(V.wbr!='n')xs.forEach(x=>{const t=[0,...V.L,zR(x)],hb=z=>z==0?0:V.L.includes(z)?S.pWall.h/2:S.pEave.h/2;
+   for(let i=0;i+1<t.length;i++){const C=(y,z,u,v,zz)=>({p:[x,y,z],u:[0,u,0],v:[0,0,v],ou:col.tw/2,ov:hb(zz)});
+    /* top corners: start below the lower column stiffener of that frame */
+    const xi=x==0?0:1,beamAt=z=>{if(z==0)return null;const w=V.L.indexOf(z);return M.findIndex(m=>m.ty==(w>=0?'WALL':'EAVE')&&m.a[0]==x&&Math.abs(m.a[1]-y0)<1&&Math.abs(m.a[2]-z)<1)};
+    const Bt=(y,k,u)=>{const c=C(y,t[i],u,1,t[i]);c.su=colRef[k][xi];const bm=beamAt(t[i]);c.sv=bm==null?baseRef(x,Y[k]):bm<0?null:bm;return c};
+    const T=(y,k,u)=>{const c=C(y,t[i+1],u,-1,t[i+1]);c.su=colRef[k][xi];c.sv=beamAt(t[i+1]);if(c.sv<0)c.sv=null;if(ep&&on('cSt')&&i+2==t.length){const low=zR(x)-frameJ[k][xi].stLow+V.stT/2+5;if(low>c.ov){c.ov=low;c.sv=null}}return c};
+    brace('WBR',V.wbr,[Bt(y0,j,1),T(y0,j,1),Bt(y1,j+1,-1),T(y1,j+1,-1)],UX,UX,i%2,gSize(y1-y0,t[i+1]-t[i]))}});
+  if(V.rbr!='n')slopes.forEach(dir=>{const si=dir>0?0:1,strutM=[];if(V.pStrut)for(let i=1;i<V.rpan;i++){const key=j+'/'+dir+'/'+i;if(!struts.has(key)){struts.add(key);const s=run*i/V.rpan;strutM[i]=beam('STRUT','pStrut',pt(dir,s,y0,0),pt(dir,s,y1,0),[-dir*sn,0,cs],1,raf.tw/2,raf.tw/2,rafRef[j][si],rafRef[j+1][si])}}
+   const along=[dir*cs,0,sn],nrm=[-dir*sn,0,cs];
+   /* distance from a roof node to the face it frames into, along the slope */
+   const face=i=>i==0?(hc/2+tep)/cs:i==V.rpan?(gab?tep/cs:(hc/2+tep)/cs):V.pStrut?S.pStrut.h/2:0;
+   for(let i=0;i<V.rpan;i++){const a=run*i/V.rpan,b=run*(i+1)/V.rpan,C=(y,s,u,v,n)=>({p:pt(dir,s,y,0),u:[0,u,0],v:[along[0]*v,0,along[2]*v],ou:raf.tw/2,ov:face(n),su:rafRef[y==y0?j:j+1][dir>0?0:1],sv:null});
+    const cn=[C(y0,a,1,1,i),C(y0,b,1,-1,i+1),C(y1,a,-1,1,i),C(y1,b,-1,-1,i+1)];[i,i+1,i,i+1].forEach((n,q)=>{if(strutM[n]!=null)cn[q].sv=strutM[n]});
+    brace('RBR',V.rbr,cn,nrm,nrm,i%2,gSize(y1-y0,b-a))}
+   })});
+ if(V.ebr=='yes'){const g=[0,...px,W],pans=g.length>2?[[g[0],g[1]],[g[g.length-2],g[g.length-1]]]:[[0,W]],tie=V.endtie=='yes';
+  [0,LT].forEach(y=>pans.forEach(([a,b])=>{const top=x=>tie?tieZ:zR(x)-(x==0||x==W?0:vh),G=gSize(b-a,Math.min(top(a),top(b))),half=x=>x==0||x==W?hc/2:post.tw/2,
+    ovT=x=>tie?S.pEave.h/2:(x==0||x==W?vh:0)+G*tn,fj=y==0?0:nf-1,supU=x=>x==0?colRef[fj][0]:x==W?colRef[fj][1]:postRef[fj][g.indexOf(x)-1],
+    tieAt=(x,u)=>{const i=M.findIndex(m=>m.ty=='TIE'&&Math.abs(m.a[1]-y)<1&&Math.abs((u>0?m.a[0]:m.b[0])-x)<1);return i<0?null:i},
+    C=(x,z,u,v,ov)=>({p:[x,y,z],u:[u,0,0],v:[0,0,v],ou:half(x),ov,su:supU(x),sv:v>0?baseRef(x,y):tie?tieAt(x,u):null});
+   brace('EBR','x',[C(a,0,1,1,0),C(a,top(a),1,-1,ovT(a)),C(b,0,-1,1,0),C(b,top(b),-1,-1,ovT(b))],UY,UY,0,G)}))}
+ /* piece marks: same type + profile + cut size = same mark */
+ const rows=new Map(),cnt={},row=(key,ty,pf,len,unit)=>{let r=rows.get(key);if(!r){cnt[ty]=(cnt[ty]||0)+1;r={mark:TY[ty][0]+(TY[ty][0].includes('-')?'-':'')+cnt[ty],ty,pf,len,qty:0,unit};rows.set(key,r)}r.qty++;return r.mark};
+ M.forEach(m=>{const at=c=>{const[ax,v]=c,t=(v-m.a[ax])/(m.b[ax]-m.a[ax]);return[0,1,2].map(i=>m.a[i]+t*(m.b[i]-m.a[i]))};
+  const topOnly=m.fit.length==1&&m.fit[0][0]==2;m.pa=m.fit[0]&&!topOnly?at(m.fit[0]):m.a;m.pb=topOnly?at(m.fit[0]):m.fit[1]?at(m.fit[1]):m.b;m.len=Math.hypot(...[0,1,2].map(i=>m.pb[i]-m.pa[i]));
+  m.mark=row(m.ty+'|'+m.pf+'|'+Math.round(m.len),m.ty,m.pf,m.len,m.len/1000*m.s.kgm)});
+ const flats=flatten(plates,bolts);
+ plates.forEach((p,i)=>{const f=flats[i];p.flat=f;p.L=f.w;p.Wd=f.ht;p.area=plateSize(p.pts).A;
+  p.mark=row(p.ty+'|'+p.t+'|'+f.sig,p.ty,'PL'+p.t+'x'+Math.round(f.ht),f.w,p.area*p.t*7.85e-6)});
+ const R=[...rows.values()],kg=R.reduce((a,r)=>a+r.qty*r.unit,0),plateKg=plates.reduce((a,p)=>a+p.area*p.t*7.85e-6,0);
+ /* bolt and weld take-off */
+ const bm=new Map();let nBolt=0,nHole=0;bolts.forEach(g=>{if(g.hole){nHole+=g.pts.length;return}const grip=g.a&&g.grip,angleBr=g.a<0&&plates[-g.a-1].ty=='GUS',real=angleBr?V.guT+(+(norm(V.pBr).split('X').pop())||6):grip,len=Math.ceil((real+1.5*g.d+8)/5)*5,key=g.d+'x'+len;nBolt+=g.pts.length;bm.set(key,{d:g.d,len,qty:(bm.get(key)?bm.get(key).qty:0)+g.pts.length})});
+ const wm=new Map();welds.forEach(w=>wm.set(w.size,(wm.get(w.size)||0)+w.len));
+ const boltRows=[...bm.values()].sort((a,b)=>a.d-b.d||a.len-b.len),weldRows=[...wm].sort((a,b)=>a[0]-b[0]).map(([size,len])=>({size,m:len/1000,kg:size*size/2*len*7.85e-6}));
+ return{M,plates,bolts,welds,boltRows,weldRows,nBolt,nHole,notes,nBase,rows:R,kg,plateKg,Y,LT,W,H,ridge:zR(gab?W/2:W),np,psAct,frames:nf}}
+/* true area (Newell) and the smallest enclosing rectangle that has one side on a plate edge */
+function plateSize(P){const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+ let N=[0,0,0];P.forEach((p,i)=>{const c=cross(sub3(p,P[0]),sub3(P[(i+1)%P.length],P[0]));N=N.map((v,k)=>v+c[k])});
+ const A=Math.hypot(...N)/2,n=unit(N);let best=null;
+ P.forEach((p,i)=>{const u=unit(sub3(P[(i+1)%P.length],p)),v=cross(n,u),a=P.map(q=>dot(sub3(q,p),u)),b=P.map(q=>dot(sub3(q,p),v)),x=Math.max(...a)-Math.min(...a),y=Math.max(...b)-Math.min(...b);if(!best||x*y<best.x*best.y-1)best={x,y}});
+ return{A,n,L:Math.max(best.x,best.y),W:Math.min(best.x,best.y)}}
+function bwRows(d,V){return[['Item','Size','Quantity','Unit','Note'],...d.boltRows.map(r=>['Bolt set',`M${r.d} x ${r.len}`,r.qty,'no.',V.bstd+'; length is an estimate, Tekla sets the real one']),
+ ...(d.nHole?[['Anchor hole',`D${V.bd+V.ahc} for M${V.bd} rod`,d.nHole,'no.','base plates']]:[]),...d.weldRows.map(r=>['Fillet weld (shop)',r.size+' mm leg',r.m.toFixed(1),'m',`about ${r.kg.toFixed(1)} kg weld metal`])]}
+function csvRows(d){return[['Mark','Member','Profile','Length mm','Qty','Unit kg','Total kg'],...d.rows.map(r=>[r.mark,TY[r.ty][1],r.pf,Math.round(r.len),r.qty,r.unit.toFixed(1),(r.unit*r.qty).toFixed(1)]),['','TOTAL STEEL (nominal; bolts and welds not weighed)','','','','',d.kg.toFixed(1)]]}
+/* ---- plate fabrication: flat patterns, hole positions, piece marks, drawings, DXF, nesting, ZIP ---- */
+/* every plate laid flat, with the holes of all bolt groups that pass through it. Mirrored shapes are the same part: a flat plate can be turned over. */
+function flatten(plates,bolts){const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+ const holes=plates.map(()=>[]);
+ bolts.forEach(g=>{const n=unit(cross(g.ax,g.ay));[...new Set([g.a,g.b])].forEach(ref=>{if(ref>=0)return;const i=-ref-1;
+  g.pts.forEach(([x,y])=>holes[i].push({p:[0,1,2].map(k=>g.o[k]+g.ax[k]*x+g.ay[k]*y),d:g.d+g.tol,n}))})});
+ return plates.map((pl,i)=>{const P=pl.pts,n=plateSize(P).n,u=unit(sub3(P[1],P[0])),v=cross(n,u),to=p=>{const r=sub3(p,P[0]);return[dot(r,u),dot(r,v)]};
+  let skew=0;const out=P.map(to),hs=holes[i].map(h=>{if(Math.abs(dot(h.n,n))<.999)skew++;return[...to(h.p),h.d]});
+  const c=canon(out,hs);c.skew=skew;return c})}
+/* standard position: smallest enclosing rectangle, long side along X, a corner at the origin where there is one */
+function canon(out,hs){const cands=[];
+ [1,-1].forEach(mir=>{const O=out.map(([x,y])=>[x,y*mir]),Hs=hs.map(([x,y,d])=>[x,y*mir,d]);
+  O.forEach((p,i)=>{const q=O[(i+1)%O.length],a=Math.atan2(q[1]-p[1],q[0]-p[0]);
+   for(let k=0;k<4;k++){const t=-a+k*Math.PI/2,ct=Math.cos(t),st=Math.sin(t),rot=([x,y])=>[x*ct-y*st,x*st+y*ct],R=O.map(rot),x0=Math.min(...R.map(r=>r[0])),y0=Math.min(...R.map(r=>r[1])),
+     S=R.map(r=>[r[0]-x0,r[1]-y0]),w=Math.max(...S.map(r=>r[0])),h=Math.max(...S.map(r=>r[1]));
+    if(w<h-.5)continue;const H=Hs.map(([x,y,d])=>{const r=rot([x,y]);return[r[0]-x0,r[1]-y0,d]});cands.push({o:S,h:H,w,ht:h})}})});
+ const area=Math.min(...cands.map(c=>c.w*c.ht)),R=v=>Math.round(v)+0,key=a=>a.map(r=>r.map(v=>String(R(v)).padStart(6,'0')).join(',')).sort().join(';');
+ let best=null;cands.filter(c=>c.w*c.ht<=area*1.0005+20).forEach(c=>{c.sig=(c.o.some(p=>p[0]<.5&&p[1]<.5)?'0':'1')+key(c.o)+'|'+key(c.h);if(!best||c.sig<best.sig)best=c});
+ let o=best.o,A=0;o.forEach((p,i)=>{const q=o[(i+1)%o.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)o=o.slice().reverse();
+ const first=o.reduce((b,p,i)=>p[0]+p[1]<o[b][0]+o[b][1]?i:b,0);o=[...o.slice(first),...o.slice(0,first)];
+ return{o,holes:best.h.slice().sort((a,b)=>Math.round(a[0])-Math.round(b[0])||a[1]-b[1]),w:best.w,ht:best.ht,sig:best.sig}}
+/* checks on one flat plate: hole edge distance (1.2 d0) and hole spacing (2.2 d0) */
+function holeCheck(f){const msg=[];let edge=1e9,sp=1e9;
+ f.holes.forEach(([x,y,d],i)=>{let inside=false,m=1e9;f.o.forEach((a,k)=>{const b=f.o[(k+1)%f.o.length];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+   const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy))});
+  edge=Math.min(edge,inside?m/d:-1);f.holes.slice(i+1).forEach(h=>sp=Math.min(sp,Math.hypot(h[0]-x,h[1]-y)/((d+h[2])/2)))});
+ if(edge<0)msg.push('hole outside the plate');else if(edge<1.19)msg.push('hole edge distance below 1.2 d0');if(sp<2.19)msg.push('holes closer than 2.2 d0');if(f.skew)msg.push('bolt not square to plate');return msg}
+const num=v=>String(Math.round(v*10)/10+0);
+/* one entry per plate mark */
+function plateList(d){const m=new Map();d.plates.forEach(p=>{let e=m.get(p.mark);if(!e){const f=p.flat;e={mark:p.mark,ty:p.ty,name:TY[p.ty][1],t:p.t,w:f.w,h:f.ht,o:f.o,holes:f.holes,area:p.area,kg:p.area*p.t*7.85e-6,qty:0,check:holeCheck(f)};m.set(p.mark,e)}e.qty++});return[...m.values()]}
+const holeText=e=>{const c={};e.holes.forEach(h=>c[h[2]]=(c[h[2]]||0)+1);return Object.entries(c).map(([d,n])=>n+' x D'+d).join(', ')||'none'};
+const schedRows=L=>[['Mark','Plate','Thk mm','Length mm','Width mm','Holes','Qty','Unit kg','Total kg','Check'],...L.map(e=>[e.mark,e.name,e.t,num(e.w),num(e.h),holeText(e),e.qty,e.kg.toFixed(2),(e.kg*e.qty).toFixed(1),e.check.join('; ')||'ok'])];
+const holeRows=L=>[['Mark','Point','No.','X mm','Y mm','Diameter mm'],...L.flatMap(e=>[...e.o.map((p,i)=>[e.mark,'corner',i+1,num(p[0]),num(p[1]),'']),...e.holes.map((h,i)=>[e.mark,'hole',i+1,num(h[0]),num(h[1]),h[2]])])];
+/* A4 landscape drawing, units are paper mm. Datum 0,0 = lower left of the enclosing rectangle. */
+function drawing(e,info){const areaW=150,areaH=112,x0=34,yb=160,S=[1,2,2.5,4,5,8,10,15,20,25,40,50].find(s=>e.w/s<=areaW&&e.h/s<=areaH)||50,X=x=>x0+x/S,Y=y=>yb-y/S,n=v=>v.toFixed(2);
+ const T=(x,y,t,sz=3,a='middle',extra='')=>`<text x="${n(x)}" y="${n(y)}" font-size="${sz}" text-anchor="${a}"${extra}>${esc(t)}</text>`,Ln=(a,b,c2,d,w=.18,extra='')=>`<line x1="${n(a)}" y1="${n(b)}" x2="${n(c2)}" y2="${n(d)}" stroke="#000" stroke-width="${w}"${extra}/>`;
+ let g=`<rect x="0" y="0" width="297" height="210" fill="#fff"/><rect x="6" y="6" width="285" height="198" fill="none" stroke="#000" stroke-width=".5"/>`;
+ g+=`<polygon points="${e.o.map(p=>n(X(p[0]))+','+n(Y(p[1]))).join(' ')}" fill="#eef2f4" stroke="#000" stroke-width=".5"/>`;
+ e.holes.forEach((h,i)=>{const cx=X(h[0]),cy=Y(h[1]),r=h[2]/2/S,k=Math.max(r+1.4,2);g+=`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="#fff" stroke="#000" stroke-width=".35"/>`+Ln(cx-k,cy,cx+k,cy,.12)+Ln(cx,cy-k,cx,cy+k,.12)+T(cx+r+.8,cy-r-.6,i+1,2.4,'start',' fill="#b00"')});
+ /* running dimensions from the datum; labels are pushed apart when points are close */
+ const uniq=a=>a.sort((p,q)=>p-q).filter((v,i,l)=>!i||v-l[i-1]>.6),spread=(pos,gap)=>{const o=pos.slice();for(let i=1;i<o.length;i++)o[i]=Math.max(o[i],o[i-1]+gap);return o};
+ const xs=uniq([0,...e.o.map(p=>p[0]),...e.holes.map(h=>h[0])]),ys=uniq([0,...e.o.map(p=>p[1]),...e.holes.map(h=>h[1])]);
+ const lx=spread(xs.map(X),3.1);xs.forEach((v,i)=>{g+=Ln(X(v),yb+1,X(v),yb+4,.15)+Ln(X(v),yb+4,lx[i],yb+7,.15)+T(lx[i]+1,yb+8,num(v),2.7,'end',` transform="rotate(-90 ${n(lx[i]+1)} ${n(yb+8)})"`)});
+ const ly=spread(ys.map(v=>-Y(v)),3.1).map(v=>-v);ys.forEach((v,i)=>{g+=Ln(x0-1,Y(v),x0-4,Y(v),.15)+Ln(x0-4,Y(v),x0-8,ly[i],.15)+T(x0-9,ly[i]+1,num(v),2.7,'end')});
+ const top=Y(e.h)-7,rx=X(e.w)+8,arrow=(x,y,dx,dy)=>`<path d="M${n(x)},${n(y)}L${n(x+dx*2.4+dy*.7)},${n(y+dy*2.4+dx*.7)}L${n(x+dx*2.4-dy*.7)},${n(y+dy*2.4-dx*.7)}Z" fill="#000"/>`;
+ g+=Ln(x0,Y(e.h)-1,x0,top-2,.15)+Ln(X(e.w),Y(e.h)-1,X(e.w),top-2,.15)+Ln(x0,top,X(e.w),top)+arrow(x0,top,1,0)+arrow(X(e.w),top,-1,0)+T((x0+X(e.w))/2,top-1.2,num(e.w),3.4);
+ g+=Ln(X(e.w)+1,Y(e.h),rx+2,Y(e.h),.15)+Ln(X(e.w)+1,yb,rx+2,yb,.15)+Ln(rx,Y(e.h),rx,yb)+arrow(rx,Y(e.h),0,1)+arrow(rx,yb,0,-1)+T(rx-1.2,(Y(e.h)+yb)/2,num(e.h),3.4,'middle',` transform="rotate(-90 ${n(rx-1.2)} ${n((Y(e.h)+yb)/2)})"`);
+ /* tables */
+ let ty=15;const table=(title,head,rows)=>{const cols=[206,218,239,260],max=Math.max(0,Math.floor((138-ty)/4.2));g+=T(206,ty,title,3.6,'start',' font-weight="bold"');ty+=5;head.forEach((h,i)=>g+=T(cols[i],ty,h,2.8,'start',' font-weight="bold"'));ty+=1.2;g+=Ln(205,ty,284,ty);ty+=3.4;
+  rows.slice(0,max).forEach(r=>{r.forEach((v,i)=>g+=T(cols[i],ty,v,2.8,'start'));ty+=4.2});if(rows.length>max){g+=T(206,ty,`+ ${rows.length-max} more in the hole CSV`,2.8,'start');ty+=4.2}ty+=4};
+ if(e.holes.length)table('HOLES',['No.','X','Y','Dia'],e.holes.map((h,i)=>[i+1,num(h[0]),num(h[1]),h[2]]));else{g+=T(206,ty,'NO HOLES',3.6,'start',' font-weight="bold"');ty+=9}
+ table('CORNERS',['No.','X','Y',''],e.o.map((p,i)=>[i+1,num(p[0]),num(p[1]),'']));
+ /* title block */
+ g+=Ln(200,6,200,204,.35)+Ln(200,142,291,142,.35);
+ [['Mark',e.mark],['Part',e.name],['Quantity',e.qty+' off'],['Thickness',e.t+' mm'],['Material',info.grade],['Weight',e.kg.toFixed(2)+' kg each, '+(e.kg*e.qty).toFixed(1)+' kg total'],['Holes',holeText(e)],['Structure',info.name],['Scale / units','1:'+S+' on A4 / mm'],['Date',info.date]].forEach(([k,v],i)=>{const y=148+i*5.6;g+=T(204,y,k,2.8,'start',' fill="#444"')+T(229,y,String(v).slice(0,36),i<1?4:2.9,'start',i<1?' font-weight="bold"':'')});
+ g+=T(10,194,'Datum 0,0: lower left corner of the enclosing rectangle. Mirror image plates are the same part (turn the plate over).',2.8,'start')+T(10,199,'Sizes as modelled, no cutting allowance. Weld preparation not shown. Design and approve before cutting.'+(e.check.length?'  CHECK: '+e.check.join('; '):''),2.8,'start');
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297mm" height="210mm" font-family="Arial, sans-serif" fill="#000">${g}</svg>`}
+const drawingSet=(L,info)=>`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(info.name)} plate drawings</title><style>@page{size:A4 landscape;margin:0}body{margin:0;background:#888}svg{display:block;width:297mm;height:209.5mm;margin:0 auto 6px;page-break-after:always;break-after:page}@media print{body{background:#fff}svg{margin:0}}</style></head><body>${L.map(e=>drawing(e,info)).join('\n')}</body></html>`;
+/* DXF R12, 1 unit = 1 mm. Layers: CUT outline, HOLES circles, MARK text (do not cut), SHEET raw plate border (do not cut) */
+function dxfDoc(ents){const g=a=>a.join('\n')+'\n',layers=[['CUT',7],['HOLES',1],['MARK',3],['SHEET',8]];
+ return g([0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',0,'ENDSEC',0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,1,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,0,0,'ENDTAB',0,'TABLE',2,'LAYER',70,layers.length])
+  +layers.map(([n,c])=>g([0,'LAYER',2,n,70,0,62,c,6,'CONTINUOUS'])).join('')+g([0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES'])+ents.join('')+g([0,'ENDSEC',0,'EOF'])}
+const dN=v=>(Math.round(v*1000)/1000+0).toFixed(3),
+ dPoly=(P,layer)=>[0,'POLYLINE',8,layer,66,1,70,1,10,0,20,0,30,0].join('\n')+'\n'+P.map(p=>[0,'VERTEX',8,layer,10,dN(p[0]),20,dN(p[1]),30,0].join('\n')+'\n').join('')+[0,'SEQEND',8,layer].join('\n')+'\n',
+ dCirc=(x,y,r)=>[0,'CIRCLE',8,'HOLES',10,dN(x),20,dN(y),30,0,40,dN(r)].join('\n')+'\n',
+ dText=(x,y,h,t)=>[0,'TEXT',8,'MARK',10,dN(x),20,dN(y),30,0,40,dN(h),1,String(t).replace(/[^\x20-\x7e]/g,'?')].join('\n')+'\n';
+const placed=(e,ox,oy,rot)=>{const f=rot?([x,y])=>[ox+e.h-y,oy+x]:([x,y])=>[ox+x,oy+y];return[dPoly(e.o.map(f),'CUT'),...e.holes.map(h=>{const p=f(h);return dCirc(p[0],p[1],h[2]/2)})]};
+/* single part: outline and holes; the mark text sits below the part, outside the cut */
+const plateDxf=(e,info)=>dxfDoc([...placed(e,0,0,false),dText(0,-30,12,`${e.mark}  PL${e.t}  ${info.grade}  QTY ${e.qty}`)]);
+/* shelf nesting of enclosing rectangles on raw plates, one thickness at a time */
+function nestPlates(L,SL,SW,gap){const byT=new Map();L.forEach(e=>{if(!byT.has(e.t))byT.set(e.t,[]);for(let i=0;i<e.qty;i++)byT.get(e.t).push(e)});
+ return[...byT].sort((a,b)=>a[0]-b[0]).map(([t,parts])=>{const sheets=[],left=[];parts.sort((a,b)=>b.h-a.h||b.w-a.w).forEach(e=>{
+   const opts=[[e.w,e.h,false],[e.h,e.w,true]].filter(([w,h])=>w<=SL-2*gap&&h<=SW-2*gap);if(!opts.length){left.push(e);return}
+   const put=(s,sh,[w,h,rot])=>{s.parts.push({e,x:sh.x,y:sh.y,rot});sh.x+=w+gap};
+   for(const s of sheets)for(const sh of s.shelves)for(const o of opts)if(sh.x+o[0]<=SL-gap&&o[1]<=sh.h)return put(s,sh,o);
+   for(const s of sheets)for(const o of opts)if(s.top+o[1]<=SW-gap){const sh={x:gap,y:s.top,h:o[1]};s.top+=o[1]+gap;s.shelves.push(sh);return put(s,sh,o)}
+   const o=opts[0],sh={x:gap,y:gap,h:o[1]},s={shelves:[sh],parts:[],top:2*gap+o[1]};sheets.push(s);put(s,sh,o)});
+  const net=sheets.reduce((a,s)=>a+s.parts.reduce((b,p)=>b+p.e.area,0),0);return{t,sheets,left,used:sheets.length?net/(sheets.length*SL*SW):0}})}
+const nestDxf=(g,SL,SW,info)=>dxfDoc(g.sheets.flatMap((s,i)=>{const oy=i*(SW+300);return[dPoly([[0,oy],[SL,oy],[SL,oy+SW],[0,oy+SW]],'SHEET'),dText(0,oy+SW+40,60,`${info.name}  PL${g.t}  ${info.grade}  SHEET ${i+1} OF ${g.sheets.length}  ${SL} x ${SW}`),
+ ...s.parts.flatMap(p=>{const w=p.rot?p.e.h:p.e.w,h=p.rot?p.e.w:p.e.h,sz=Math.max(5,Math.min(20,Math.min(w,h)/7));return[...placed(p.e,p.x,oy+p.y,p.rot),dText(p.x+w*.12,oy+p.y+h*.12,sz,p.e.mark)]})]}));
+/* ZIP, stored (no compression) */
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c2=n;for(let k=0;k<8;k++)c2=c2&1?0xedb88320^(c2>>>1):c2>>>1;t[n]=c2>>>0}return b=>{let c2=0xffffffff;for(let i=0;i<b.length;i++)c2=t[(c2^b[i])&255]^(c2>>>8);return(c2^0xffffffff)>>>0}})();
+function zip(files){const enc=new TextEncoder(),parts=[],dir=[];let off=0;const now=new Date(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),date=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+ const head=(len,fill)=>{const b=new Uint8Array(len),v=new DataView(b.buffer);fill((o,x)=>v.setUint16(o,x,true),(o,x)=>v.setUint32(o,x,true));return b};
+ files.forEach(([name,text])=>{const n=enc.encode(name),data=enc.encode(text),crc=CRC(data);
+  const lh=head(30,(w,l)=>{l(0,0x04034b50);w(4,20);w(6,0x0800);w(10,time);w(12,date);l(14,crc);l(18,data.length);l(22,data.length);w(26,n.length)});
+  dir.push(head(46,(w,l)=>{l(0,0x02014b50);w(4,20);w(6,20);w(8,0x0800);w(12,time);w(14,date);l(16,crc);l(20,data.length);l(24,data.length);w(28,n.length);l(42,off)}),n);parts.push(lh,n,data);off+=30+n.length+data.length});
+ const size=dir.reduce((a,b)=>a+b.length,0),end=head(22,(w,l)=>{l(0,0x06054b50);w(8,files.length);w(10,files.length);l(12,size);l(16,off)});
+ const all=[...parts,...dir,end],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;all.forEach(b=>{out.set(b,p);p+=b.length});return out}
+const safe=s=>String(s).replace(/[^\w\-.]+/g,'_');
+/* DSTV NC1 for a plate (code B). Face v, Y from the lower reference edge (u). For plates: profile height = width,
+   flange width and thickness = 0, web thickness = plate thickness, weight in kg/m2, painting surface in m2/m2. */
+function plateNc1(e,info){const a=s=>String(s).replace(/[^\x20-\x7e]/g,'?').trim().slice(0,60),n=v=>(Math.round(v*100)/100+0).toFixed(2),r=v=>n(v).padStart(11),h=v=>'  '+v;
+ const head=[info.name,e.mark,'1',e.mark,info.grade,String(e.qty),`PL${e.t}*${n(e.h)}`,'B'].map(v=>h(a(v)));
+ const nums=[e.w,e.h,0,0,e.t,0,e.t*7.85,2,0,0,0,0].map(r);
+ const ak=[...e.o,e.o[0]].map((p,i)=>(i?'   ':'  v')+r(p[0])+'u'+r(p[1])+r(0));
+ const bo=e.holes.map(p=>'  v'+r(p[0])+'u'+r(p[1])+r(p[2])+r(0));
+ return['ST','** petroPower plate export',...head,...nums,'  ','  ','  ','  ','AK',...ak,...(bo.length?['BO',...bo]:[]),'EN',''].join('\r\n')}
+const ncFiles=(L,info)=>L.map(e=>[`nc1/${safe(e.mark)}.nc1`,plateNc1(e,info)]);
+const toCsv=r=>'﻿'+r.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+function fabFiles(V,d,SL,SW,gap){const L=plateList(d),info={name:V.name||'hangar',grade:V.grade||'S275JR',date:new Date().toISOString().slice(0,10)},N=nestPlates(L,SL,SW,gap);
+ const readme=['petroPower plate cutting package: '+info.name,'Units: mm, DXF scale 1:1 (DXF R12).','Layers: CUT = outline, HOLES = hole circles, MARK = text (do not cut), SHEET = raw plate border (do not cut).',
+  'plates/    one DXF per plate mark; the quantity is in the file name.','cutting/   one DXF per thickness with every plate laid out on '+SL+' x '+SW+' raw plates, '+gap+' mm between parts and to the edges.',
+  '           This is a simple rectangle layout. No kerf compensation or lead-ins: add them in your cutting software.','nc1/       one DSTV NC1 file per plate mark (code B, outline AK, holes BO, no marking block). Quantity is in the header.',
+  '           NC1 is part data, not a machine program. Convert it for your machine and check the result before cutting.',
+  'drawings/  open plate-drawings.html in a browser and print (A4 landscape) or save as PDF.',
+  'Plate sizes and hole positions come from the model. They have not been structurally designed: get them approved before cutting.',...N.filter(g=>g.left.length).map(g=>'NOT NESTED: '+g.left.length+' plate(s) of '+g.t+' mm do not fit the raw plate size.')].join('\r\n');
+ return[['README.txt',readme],['plate-schedule.csv',toCsv(schedRows(L))],['hole-coordinates.csv',toCsv(holeRows(L))],['drawings/plate-drawings.html',drawingSet(L,info)],
+  ...ncFiles(L,info),...L.map(e=>[`plates/${safe(e.mark)}_PL${e.t}_qty${e.qty}.dxf`,plateDxf(e,info)]),...N.filter(g=>g.sheets.length).map(g=>[`cutting/PL${g.t}_${g.sheets.length}-sheet.dxf`,nestDxf(g,SL,SW,info)])]}
+/* fabrication card */
+let FSEL=null;const SHEET={l:6000,w:1500,g:10};
+function fabCard(V,D){const box=q('#st_fab'),L=plateList(D),info={name:V.name||'hangar',grade:V.grade||'S275JR',date:new Date().toISOString().slice(0,10)},nm=safe(V.name||'hangar')||'hangar';
+ if(!L.length){box.innerHTML='';return}
+ if(!L.some(e=>e.mark==FSEL))FSEL=L[0].mark;
+ const N=nestPlates(L,SHEET.l,SHEET.w,SHEET.g),bad=L.filter(e=>e.check.length),left=N.reduce((a,g)=>a+g.left.length,0);
+ box.innerHTML=`<div class="card"><h2>Plate fabrication drawings, DXF and NC1</h2><p class="note" style="margin:0 0 8px"><b>${L.length}</b> plate marks, <b>${D.plates.length}</b> pieces. Plates share a mark only when thickness, outline and holes all match.</p>
+ ${V.cBo!='yes'?'<p class="stm bad">Bolts and holes are switched off, so the plates have no holes.</p>':''}${bad.length?`<p class="stm bad">Check before cutting: ${bad.map(e=>esc(e.mark+' ('+e.check.join(', ')+')')).join('; ')}</p>`:''}
+ <div class="fld"><label>Raw plate length (mm)<input id="st_sl" type="number" min="500" max="20000" value="${SHEET.l}" style="width:120px"></label><label>Raw plate width (mm)<input id="st_sw" type="number" min="300" max="5000" value="${SHEET.w}" style="width:120px"></label><label>Gap between parts (mm)<input id="st_sg" type="number" min="0" max="100" value="${SHEET.g}" style="width:100px"></label></div>
+ <div class="scroll"><table><thead><tr><th class="l">Thickness</th><th>Raw plates</th><th>Pieces placed</th><th>Net area used</th><th>Not fitting</th></tr></thead><tbody>${N.map(g=>`<tr><td class="l">${g.t} mm</td><td>${g.sheets.length}</td><td>${g.sheets.reduce((a,s)=>a+s.parts.length,0)}</td><td>${(g.used*100).toFixed(0)} %</td><td>${g.left.length}</td></tr>`).join('')}</tbody></table></div>
+ ${left?`<p class="stm bad">${left} plate(s) are larger than the raw plate and are left out of the cutting layouts.</p>`:''}
+ <div class="ctrl"><button class="btn go" id="st_zip">Download all (ZIP: DXF, NC1, drawings, CSV)</button><button class="btn" id="st_nczip">Download NC1 files (ZIP)</button><button class="btn" id="st_dset">Download drawing set (print to PDF)</button></div>
+ <h3>Plate schedule</h3><div class="scroll" style="max-height:340px;overflow:auto"><table><thead><tr>${schedRows([])[0].map((h,i)=>`<th class="${i<2?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${schedRows(L).slice(1).map(r=>`<tr data-mk="${esc(r[0])}" tabindex="0" style="cursor:pointer">${r.map((v,i)=>`<td class="${i<2?'l':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">Select a row to see its drawing.</p><div class="ctrl"><label>Plate <select id="st_psel">${L.map(e=>`<option value="${esc(e.mark)}">${esc(e.mark)} · ${e.name} · PL${e.t} · ${e.qty} off</option>`).join('')}</select></label><button class="btn go" id="st_pdxf">Download this DXF</button><button class="btn" id="st_pnc">Download this NC1</button><button class="btn" id="st_psvg">Download this drawing (SVG)</button></div><div class="scroll"><div id="st_pdraw" style="min-width:640px;border:1px solid var(--line)"></div></div></div>`;
+ const cur=()=>L.find(e=>e.mark==FSEL),show=()=>{q('#st_psel').value=FSEL;q('#st_pdraw').innerHTML=drawing(cur(),info).replace('width="297mm" height="210mm"','style="width:100%;height:auto;display:block"');box.querySelectorAll('[data-mk]').forEach(r=>r.style.background=r.dataset.mk==FSEL?'var(--hot)':'')};
+ show();q('#st_psel').onchange=e=>{FSEL=e.target.value;show()};
+ box.querySelectorAll('[data-mk]').forEach(r=>{r.onclick=()=>{FSEL=r.dataset.mk;show()};r.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();r.onclick()}}});
+ [['st_sl','l',500,20000],['st_sw','w',300,5000],['st_sg','g',0,100]].forEach(([id,k,a,b])=>q('#'+id).onchange=e=>{const v=+e.target.value;if(e.target.value!==''&&isFinite(v))SHEET[k]=Math.min(b,Math.max(a,v));fabCard(V,D)});
+ q('#st_zip').onclick=()=>dl(nm+'-plate-cutting-package.zip',zip(fabFiles(V,D,SHEET.l,SHEET.w,SHEET.g)),'application/zip');
+ q('#st_nczip').onclick=()=>dl(nm+'-plates-nc1.zip',zip(ncFiles(L,info)),'application/zip');
+ q('#st_pnc').onclick=()=>dl(safe(cur().mark)+'.nc1',plateNc1(cur(),info),'application/octet-stream');
+ q('#st_dset').onclick=()=>dl(nm+'-plate-drawings.html',drawingSet(L,info),'text/html');
+ q('#st_pdxf').onclick=()=>{const e=cur();dl(`${nm}-${safe(e.mark)}_PL${e.t}_qty${e.qty}.dxf`,plateDxf(e,info),'application/dxf')};
+ q('#st_psvg').onclick=()=>dl(`${nm}-${safe(cur().mark)}.svg`,drawing(cur(),info),'image/svg+xml')}
 /* ---- Tekla 2024 macro ---- */
 const CS=String.raw`public static class PetroPowerSteel
 {
-    class Mb { public string N, Cls; public int P; public double[] V; public double[] Fit;
-        public Mb(string n, string cls, int p, double[] v, double[] fit) { N = n; Cls = cls; P = p; V = v; Fit = fit; } }
+    class Mb { public string N, Cls; public int P; public double[] V; public double[] Fit, Web;
+        public Mb(string n, string cls, int p, double[] v, double[] fit, double[] web) { N = n; Cls = cls; P = p; V = v; Fit = fit; Web = web; } }
+    class Pl { public string N, Cls; public double T; public double[] P;
+        public Pl(string n, string cls, double t, double[] p) { N = n; Cls = cls; T = t; P = p; } }
+    class Bg { public int A, B; public double[] C, XY; public double D, Grip, Tol; public bool Hole;
+        public Bg(int a, int b, double[] c, double[] xy, double d, double grip, double tol, bool hole) { A = a; B = b; C = c; XY = xy; D = d; Grip = grip; Tol = tol; Hole = hole; } }
+    class Wd { public int A, B; public double S;
+        public Wd(int a, int b, double s) { A = a; B = b; S = s; } }
+    // parts made so far, so that bolts and welds can refer to them
+    static Part[] MP = new Part[MEMBERS.Count];
+    static Part[] PP = new Part[PLATES.Count];
+    static int nBolts, nWelds;
+    static Part Ref(int r) { return r >= 0 ? MP[r] : PP[-r - 1]; }
     static int ok, bad, turned; static string log = "", firstErr = "";
     static string[] found = new string[PROFILES.Length];
 
@@ -3725,20 +4063,36 @@ const CS=String.raw`public static class PetroPowerSteel
         if (best < 0.995) log += "CHECK rotation of " + name + Environment.NewLine;
     }
 
-    // trims a rafter end on a vertical plane x = const (column face or ridge)
-    static void Trim(Beam b, double x, double y, double z, string name)
+    // channel purlins and side rails: the web must be on the cleat side. The centre of gravity of a channel lies towards its web.
+    static double WebSide(Beam b, double[] v, double[] w)
     {
+        double x = 0.0, y = 0.0, z = 0.0;
+        if (!b.GetReportProperty("COG_X", ref x) || !b.GetReportProperty("COG_Y", ref y) || !b.GetReportProperty("COG_Z", ref z)) return 0.0;
+        return (x - (v[0] + v[3]) / 2.0) * w[0] + (y - (v[1] + v[4]) / 2.0) * w[1] + (z - (v[2] + v[5]) / 2.0) * w[2];
+    }
+
+    // trims a beam end: axis 0 = plane x = c, axis 1 = plane y = c, axis 2 = sloped plane at height c (slope along x)
+    static void Trim(Beam b, double[] v, int axis, double c, double slope, string name)
+    {
+        double t = (c - v[axis]) / (v[axis + 3] - v[axis]);
         Fitting f = new Fitting();
         f.Father = b;
         f.Plane = new Plane();
-        f.Plane.Origin = new Point(x, y, z);
-        // the fitting keeps the side of the plane that holds the longer piece of the beam
-        f.Plane.AxisX = new Vector(0.0, 500.0, 0.0);
-        f.Plane.AxisY = new Vector(0.0, 0.0, 500.0);
+        f.Plane.Origin = new Point(v[0] + t * (v[3] - v[0]), v[1] + t * (v[4] - v[1]), v[2] + t * (v[5] - v[2]));
+        if (axis == 2)
+        {
+            f.Plane.AxisX = new Vector(500.0, 0.0, 500.0 * slope);
+            f.Plane.AxisY = new Vector(0.0, 500.0, 0.0);
+        }
+        else
+        {
+            f.Plane.AxisX = axis == 0 ? new Vector(0.0, 500.0, 0.0) : new Vector(500.0, 0.0, 0.0);
+            f.Plane.AxisY = new Vector(0.0, 0.0, 500.0);
+        }
         if (!f.Insert()) Fail("trim " + name, "fitting refused");
     }
 
-    static void Member(Mb m)
+    static void Member(Mb m, int index)
     {
         string[] names = PROFILES[m.P];
         int first = 0, last = names.Length - 1;
@@ -3748,29 +4102,67 @@ const CS=String.raw`public static class PetroPowerSteel
             Beam b = new Beam(new Point(m.V[0], m.V[1], m.V[2]), new Point(m.V[3], m.V[4], m.V[5]));
             Setup(b, m.N, m.Cls, names[i]);
             if (!b.Insert()) continue;
-            found[m.P] = names[i]; ok++;
+            found[m.P] = names[i]; ok++; MP[index] = b;
             Orient(b, m.V[6], m.V[7], m.V[8], m.N);
-            for (int k = 0; k < m.Fit.Length; k++)
+            if (m.Web.Length == 3 && WebSide(b, m.V, m.Web) < -0.5)
             {
-                double t = (m.Fit[k] - m.V[0]) / (m.V[3] - m.V[0]);
-                Trim(b, m.Fit[k], m.V[1], m.V[2] + t * (m.V[5] - m.V[2]), m.N);
+                Orient(b, -m.V[6], -m.V[7], -m.V[8], m.N);     // a channel is symmetric top to bottom, so this only moves the web
+                if (WebSide(b, m.V, m.Web) < -0.5) log += "CHECK web side of " + m.N + Environment.NewLine;
             }
+            for (int k = 0; k + 2 < m.Fit.Length; k += 3)
+                Trim(b, m.V, (int)m.Fit[k], m.Fit[k + 1], m.Fit[k + 2], m.N);
             return;
         }
         Fail(m.N, "Tekla refused profile " + string.Join(" / ", names));
     }
 
-    static void BasePlate(double x, double y, int n)
+    // contour plate: the outline is on the plate mid plane, thickness centred on it
+    static void PlatePart(Pl q, int index)
     {
         ContourPlate cp = new ContourPlate();
-        double a = BP_B / 2.0, c = BP_W / 2.0, z = -BP_T / 2.0;
-        cp.AddContourPoint(new ContourPoint(new Point(x - a, y - c, z), null));
-        cp.AddContourPoint(new ContourPoint(new Point(x + a, y - c, z), null));
-        cp.AddContourPoint(new ContourPoint(new Point(x + a, y + c, z), null));
-        cp.AddContourPoint(new ContourPoint(new Point(x - a, y + c, z), null));
-        Setup(cp, TAG + "-BP1", "1", "PL" + BP_T.ToString("0.###", CultureInfo.InvariantCulture));
+        for (int i = 0; i + 2 < q.P.Length; i += 3)
+            cp.AddContourPoint(new ContourPoint(new Point(q.P[i], q.P[i + 1], q.P[i + 2]), null));
+        Setup(cp, q.N, q.Cls, "PL" + q.T.ToString("0.###", CultureInfo.InvariantCulture));
         cp.Position.Rotation = Position.RotationEnum.FRONT;
-        if (cp.Insert()) ok++; else Fail("base plate " + n, "refused");
+        if (cp.Insert()) { ok++; PP[index] = cp; } else Fail(q.N, "plate refused");
+    }
+
+    // bolt group: the work plane is set on the joint, so the bolts always run along its local Z axis
+    static void BoltSet(Bg g, WorkPlaneHandler wp, int n)
+    {
+        Part a = Ref(g.A), b = Ref(g.B);
+        if (a == null || b == null) { Fail("bolt group " + n, "a connected part is missing"); return; }
+        wp.SetCurrentTransformationPlane(new TransformationPlane());
+        wp.SetCurrentTransformationPlane(new TransformationPlane(new Point(g.C[0], g.C[1], g.C[2]),
+            new Vector(g.C[3], g.C[4], g.C[5]), new Vector(g.C[6], g.C[7], g.C[8])));
+        try
+        {
+            a.Select(); b.Select();
+            BoltXYList s = new BoltXYList();
+            s.PartToBeBolted = a; s.PartToBoltTo = b;
+            s.FirstPosition = new Point(0.0, 0.0, 0.0); s.SecondPosition = new Point(1000.0, 0.0, 0.0);
+            for (int i = 0; i + 1 < g.XY.Length; i += 2) { s.AddBoltDistX(g.XY[i]); s.AddBoltDistY(g.XY[i + 1]); }
+            s.BoltSize = g.D; s.Tolerance = g.Tol; s.BoltStandard = BOLT_STD;
+            s.BoltType = BoltGroup.BoltTypeEnum.BOLT_TYPE_SITE;
+            s.ThreadInMaterial = BoltGroup.BoltThreadInMaterialEnum.THREAD_IN_MATERIAL_YES;
+            s.CutLength = g.Grip + 6.0;
+            s.Position.Plane = Position.PlaneEnum.MIDDLE; s.Position.Depth = Position.DepthEnum.MIDDLE; s.Position.Rotation = Position.RotationEnum.FRONT;
+            s.Bolt = !g.Hole; s.Washer1 = !g.Hole; s.Washer2 = false; s.Washer3 = false; s.Nut1 = !g.Hole; s.Nut2 = false;
+            if (s.Insert()) { ok++; if (!g.Hole) nBolts += g.XY.Length / 2; } else Fail("bolt group " + n, "refused: check the bolt standard and size");
+        }
+        finally { wp.SetCurrentTransformationPlane(new TransformationPlane()); }
+    }
+
+    static void WeldParts(Wd d, int n)
+    {
+        Part a = Ref(d.A), b = Ref(d.B);
+        if (a == null || b == null) { Fail("weld " + n, "a connected part is missing"); return; }
+        Weld w = new Weld();
+        w.MainObject = a; w.SecondaryObject = b;
+        w.TypeAbove = BaseWeld.WeldTypeEnum.WELD_TYPE_FILLET; w.SizeAbove = d.S;
+        w.TypeBelow = BaseWeld.WeldTypeEnum.WELD_TYPE_FILLET; w.SizeBelow = d.S;
+        w.ShopWeld = true;
+        if (w.Insert()) { ok++; nWelds++; } else Fail("weld " + n + " " + a.Name + " to " + b.Name, "refused");
     }
 
     public static void Build()
@@ -3782,36 +4174,58 @@ const CS=String.raw`public static class PetroPowerSteel
         try
         {
             wp.SetCurrentTransformationPlane(new TransformationPlane());   // build in global coordinates
-            foreach (Mb m in MEMBERS)
-                try { Member(m); } catch (Exception e) { Fail(m.N, e.Message); }
-            for (int i = 0; i + 1 < BASES.Length; i += 2)
-                try { BasePlate(BASES[i], BASES[i + 1], i / 2 + 1); } catch (Exception e) { Fail("base plate", e.Message); }
+            for (int i = 0; i < MEMBERS.Count; i++)
+                try { Member(MEMBERS[i], i); } catch (Exception e) { Fail(MEMBERS[i].N, e.Message); }
+            for (int i = 0; i < PLATES.Count; i++)
+                try { PlatePart(PLATES[i], i); } catch (Exception e) { Fail(PLATES[i].N, e.Message); }
+            model.CommitChanges();
+            for (int i = 0; i < BOLTS.Count; i++)
+                try { BoltSet(BOLTS[i], wp, i + 1); } catch (Exception e) { Fail("bolt group " + (i + 1), e.Message); }
+            for (int i = 0; i < WELDS.Count; i++)
+                try { WeldParts(WELDS[i], i + 1); } catch (Exception e) { Fail("weld " + (i + 1), e.Message); }
         }
         catch (Exception e) { Fail("macro", e.Message); }
         finally { wp.SetCurrentTransformationPlane(saved); }
         model.CommitChanges();
-        Operation.DisplayPrompt("petroPower: " + ok + " objects created, " + bad + " failed. " + firstErr);
+        Operation.DisplayPrompt("petroPower: " + ok + " objects created (" + nBolts + " bolts, " + nWelds + " welds), " + bad + " failed. " + firstErr);
         try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "petroPower_steel_macro_log.txt"),
-            ok + " objects created, " + bad + " failed, " + turned + " sections rotated" + Environment.NewLine + log); } catch (Exception) { }
+            ok + " objects created (" + nBolts + " bolts, " + nWelds + " welds), " + bad + " failed, " + turned + " sections rotated" + Environment.NewLine + log); } catch (Exception) { }
     }
 }`;
 function macro(V,d){const f=v=>String(Math.round(v*1000)/1000),u=v=>String(Math.round(v*1e6)/1e6),S=JSON.stringify,cm=s=>String(s).replace(/[\r\n\u0085\u2028\u2029]+/g,' '),tag=(String(V.name).replace(/[^\w\-]+/g,'_')||'STEEL');
  const P=[],ids=new Map(),pid=m=>{if(!ids.has(m.pf)){ids.set(m.pf,P.length);P.push(m.s.cand)}return ids.get(m.pf)};
- const mb=d.M.map(m=>`new Mb(${S(tag+'-'+m.mark)}, "${CLS[m.ty]}", ${pid(m)}, new double[] { ${[...m.a,...m.b].map(f).concat(m.up.map(u)).join(', ')} }, new double[] { ${m.fit.map(f).join(', ')} })`);
+ const mb=d.M.map(m=>`new Mb(${S(tag+'-'+m.mark)}, "${CLS[m.ty]}", ${pid(m)}, new double[] { ${[...m.a,...m.b].map(f).concat(m.up.map(u)).join(', ')} }, new double[] { ${m.fit.map(t=>t[0]+', '+f(t[1])+', '+u(t[2]||0)).join(', ')} }, new double[] { ${(m.web||[]).map(u).join(', ')} })`);
  /* members are split into groups so that no single C# initializer gets too large */
  const G=[];for(let i=0;i<mb.length;i+=200)G.push(`    static void Add${G.length}(List<Mb> a)\n    {\n${mb.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
+ const pl=d.plates.map(p=>`new Pl(${S(tag+'-'+p.mark)}, "${p.ty=='BASE'?'1':'5'}", ${f(p.t)}, new double[] { ${p.pts.flat().map(f).join(', ')} })`);
+ const GP=[];for(let i=0;i<pl.length;i+=200)GP.push(`    static void AddPl${GP.length}(List<Pl> a)\n    {\n${pl.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
+ const chunk=(type,name,items)=>{const g=[];for(let i=0;i<items.length;i+=200)g.push(`    static void Add${name}${g.length}(List<${type}> a)\n    {\n${items.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
+  return `    static readonly List<${type}> ${name.toUpperCase()}S = All${name}s();\n    static List<${type}> All${name}s()\n    {\n        List<${type}> a = new List<${type}>();\n        ${g.map((_,i)=>'Add'+name+i+'(a);').join(' ')}\n        return a;\n    }\n${g.join('\n')}`};
+ const bg=d.bolts.map(g=>`new Bg(${g.a}, ${g.b}, new double[] { ${g.o.map(f).concat(g.ax.map(u),g.ay.map(u)).join(', ')} }, new double[] { ${g.pts.flat().map(f).join(', ')} }, ${f(g.d)}, ${f(g.grip)}, ${f(g.tol)}, ${g.hole})`),
+  wd=d.welds.map(w=>`new Wd(${w.a}, ${w.b}, ${f(w.size)})`);
  const data=`
     // ---- settings ----
     const string GRADE = ${S(V.grade||'S275JR')};      // must exist in your Tekla material catalog
     const string TAG = ${S(tag)};
-    const double BP_B = ${f(V.bpB||0)}, BP_W = ${f(V.bpW||0)}, BP_T = ${f(V.bpT||0)};
+    const string BOLT_STD = ${S(V.bstd||'7990')};     // must exist in your Tekla bolt catalog
     // profile names tried in order for each section: put your catalog name first if one is refused
     static readonly string[][] PROFILES = new string[][] {
 ${P.map(c=>'        new string[] { '+c.map(x=>S(x)).join(', ')+' },').join('\n')}
     };
-    // base plate centres (x, y)
-    static readonly double[] BASES = new double[] { ${d.plates.map(p=>f(p.x)+', '+f(p.y)).join(', ')} };
-    // member: name, class, profile index, { start xyz, end xyz, section depth direction }, { trim planes at x }
+    // plates (base and connection plates): name, class, thickness, outline x, y, z ...
+    static readonly List<Pl> PLATES = AllPlates();
+    static List<Pl> AllPlates()
+    {
+        List<Pl> a = new List<Pl>();
+        ${GP.map((_,i)=>'AddPl'+i+'(a);').join(' ')}
+        return a;
+    }
+${GP.join('\n')}
+    // bolt groups: part, part (member index, or -(plate index + 1)), { origin, x axis, y axis }, positions, diameter, grip, hole clearance, holes only
+${chunk('Bg','Bolt',bg)}
+    // fillet welds: main part, welded part, leg size
+${chunk('Wd','Weld',wd)}
+    // member: name, class, profile index, { start xyz, end xyz, section depth direction }, { end trims: axis, position, slope }, { channel web side }
     static readonly List<Mb> MEMBERS = AllMembers();
     static List<Mb> AllMembers()
     {
@@ -3824,7 +4238,7 @@ ${G.join('\n')}
  /* PROFILES must be declared before the field that uses its length */
  const body=CS.replace('public static class PetroPowerSteel\n{',()=>'public static class PetroPowerSteel\n{'+data);
  return `// petroPower - Tekla Structures 3D model builder for a steel hangar, Tekla 2024 (generated ${new Date().toISOString().slice(0,10)})
-// ${cm(V.name)} | ${V.roof} roof | span ${f(d.W)} | length ${f(d.LT)} | eave ${f(d.H)} | slope ${f(V.slope)} deg | ${d.M.length} members, ${d.plates.length} base plates
+// ${cm(V.name)} | ${V.roof} roof | span ${f(d.W)} | length ${f(d.LT)} | eave ${f(d.H)} | slope ${f(V.slope)} deg | ${d.M.length} members, ${d.plates.length} plates (${d.nBase} base plates)
 // Units: mm. Origin = first end frame, left column centre, top of base plate. X = across the span, Y = along the length, Z = up.
 //
 // HOW TO RUN (test on a copy of a model first):
@@ -3833,8 +4247,10 @@ ${G.join('\n')}
 //  3. The status bar shows the number of objects created. The log is petroPower_steel_macro_log.txt on your Desktop.
 //  Do not add assembly reference lines and do not copy Tekla DLLs next to the macro.
 //
-// NOT MODELLED: connections (end plates, haunches, cleats, gussets, bolts, welds), footings, sheeting, doors.
-// This is a geometry model only. Member sizes are your inputs and have not been structurally designed or checked.
+// PLATES: base, eave and ridge end plates, haunches, column stiffeners and caps, post top plates, fin plates, gussets, cleats (as switched on).
+// BOLTS: ${d.nBolt} bolts and ${d.nHole} anchor holes. WELDS: ${d.welds.length} fillet welds.
+// NOT MODELLED: footings, sheeting, doors, weld preparations.
+// This is a geometry model only. Member, plate, bolt and weld sizes and have not been structurally designed or checked.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -3855,14 +4271,34 @@ namespace Tekla.Technology.Akit.UserScript
 ${body}
 `}
 /* ---- preview ---- */
-const view={az:-35,el:24,off:new Set()};
+const view={az:-35,el:24,off:new Set(),zoom:null};
 function svg(d){const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),se=Math.sin(e),ce=Math.cos(e);
  const pr=([x,y,z])=>{x-=d.W/2;y-=d.LT/2;const X=x*ca-y*sa,D=x*sa+y*ca;return[X,-(z*ce+D*se),D*ce-z*se]};
- const seg=d.M.map(m=>({ty:m.ty,p:pr(m.a),q:pr(m.b),m}));
- d.plates.forEach(p=>{const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,k])=>pr([p.x+i*p.B/2,p.y+k*p.W/2,0]));c.forEach((v,i)=>seg.push({ty:'BASE',p:v,q:c[(i+1)%4]}))});
- const all=seg.flatMap(s=>[s.p,s.q]),x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));
- const k=Math.min(960/Math.max(x1-x0,1),500/Math.max(y1-y0,1)),ox=500-(x0+x1)/2*k,oy=270-(y0+y1)/2*k,n=v=>v.toFixed(1);
- return `<svg viewBox="0 0 1000 540" role="img" aria-label="3D wire view of the steel structure" style="width:100%;display:block;touch-action:none;cursor:grab">`+seg.filter(s=>!view.off.has(s.ty)).sort((s,t)=>(t.p[2]+t.q[2])-(s.p[2]+s.q[2])).map(s=>`<line x1="${n(s.p[0]*k+ox)}" y1="${n(s.p[1]*k+oy)}" x2="${n(s.q[0]*k+ox)}" y2="${n(s.q[1]*k+oy)}" stroke="${TY[s.ty][2]}" stroke-width="${TY[s.ty][3]}" stroke-linecap="round">${s.m?`<title>${s.m.mark} ${TY[s.ty][1]} ${s.m.pf}, ${Math.round(s.m.len)} mm</title>`:''}</line>`).join('')+'</svg>'}
+ const items=[];
+ d.M.forEach(m=>items.push({ty:m.ty,pts:[pr(m.pa),pr(m.pb)],m}));
+ d.plates.forEach(p=>items.push({ty:p.ty,pts:p.pts.map(pr),p}));
+ const add3=(p,q,k)=>[p[0]+q[0]*k,p[1]+q[1]*k,p[2]+q[2]*k];
+ d.bolts.forEach(g=>{if(g.hole)return;const n=[g.ax[1]*g.ay[2]-g.ax[2]*g.ay[1],g.ax[2]*g.ay[0]-g.ax[0]*g.ay[2],g.ax[0]*g.ay[1]-g.ax[1]*g.ay[0]];
+  g.pts.forEach(([x,y])=>{const c0=add3(add3(g.o,g.ax,x),g.ay,y),P=[add3(c0,n,-g.grip/2-8),add3(c0,n,g.grip/2+8)];items.push({ty:'BOLT',pts:P.map(pr),at:c0,bg:g})})});
+ d.welds.forEach(w=>w.seam.forEach(P=>items.push({ty:'WELD',pts:P.map(pr),at:[0,1,2].map(i=>(P[0][i]+P[1][i])/2),w})));
+ items.forEach(s=>s.z=s.pts.reduce((a,q)=>a+q[2],0)/s.pts.length-(s.at?250:0));
+ let k,ox,oy;const Z=view.zoom&&joint(d,view.zoom);
+ if(Z){const c=pr(Z.at);k=900/Z.size;ox=500-c[0]*k;oy=270-c[1]*k}
+ else{const all=items.flatMap(s=>s.pts),x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));
+  k=Math.min(960/Math.max(x1-x0,1),500/Math.max(y1-y0,1));ox=500-(x0+x1)/2*k;oy=270-(y0+y1)/2*k}
+ const n=v=>v.toFixed(1),X=q=>n(q[0]*k+ox),Yy=q=>n(q[1]*k+oy);
+ /* in a joint view only the parts close to the joint are drawn */
+ const near=s=>{if(s.at)return !!Z&&Math.hypot(...[0,1,2].map(i=>s.at[i]-Z.at[i]))<Z.size*.55;if(!Z)return true;const P=s.m?[s.m.pa,s.m.pb]:s.p.pts;if(s.m){const a=P[0],b=P[1],ab=[0,1,2].map(i=>b[i]-a[i]),L2=ab.reduce((t,v)=>t+v*v,0)||1,t=c([0,1,2].reduce((t,i)=>t+(Z.at[i]-a[i])*ab[i],0)/L2);return Math.hypot(...[0,1,2].map(i=>a[i]+t*ab[i]-Z.at[i]))<Z.size*.45}
+  return Math.hypot(...[0,1,2].map(i=>P.reduce((t,q)=>t+q[i],0)/P.length-Z.at[i]))<Z.size*.6};
+ return `<svg viewBox="0 0 1000 540" role="img" aria-label="3D view of the steel structure" style="width:100%;display:block;touch-action:none;cursor:grab">`+items.filter(s=>!view.off.has(s.ty)&&near(s)).sort((s,t)=>t.z-s.z).map(s=>s.bg?
+  `<g stroke="#111a20" stroke-width="3" stroke-linecap="round"><line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}"/><circle cx="${X(s.pts[0])}" cy="${Yy(s.pts[0])}" r="${Math.max(3,s.bg.d*k*.75).toFixed(1)}" fill="#e9eef1" stroke-width="1.5"/><title>M${s.bg.d} bolt</title></g>`:s.w?
+  `<line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}" stroke="#e00000" stroke-width="3" stroke-dasharray="5 3"><title>${s.w.size} mm fillet weld</title></line>`:s.m?
+  `<line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}" stroke="${TY[s.ty][2]}" stroke-width="${TY[s.ty][3]*(Z?1.6:1)}" stroke-linecap="round"><title>${s.m.mark} ${TY[s.ty][1]} ${s.m.pf}, ${Math.round(s.m.len)} mm</title></line>`:
+  `<polygon points="${s.pts.map(q=>X(q)+','+Yy(q)).join(' ')}" fill="${TY[s.ty][2]}" fill-opacity="${Z?.55:.8}" stroke="${TY[s.ty][2]}" stroke-width="1"><title>${s.p.mark} ${TY[s.ty][1]} PL${s.p.t}, ${Math.round(s.p.L)} x ${Math.round(s.p.Wd)} mm</title></polygon>`).join('')+'</svg>'}
+/* joint close-ups: centre point, window width in mm, and a good viewing angle */
+function joint(d,id){const j=d.Y.length>1?0:0,y=d.Y[j];return{
+ eave:{at:[300,y,d.H-100],size:2600,az:-25,el:12},ridge:{at:[d.W/2,y,d.ridge],size:1600,az:-35,el:15},
+ base:{at:[200,y,250],size:1800,az:-55,el:20},purlin:{at:[1700,y,d.H+500],size:1500,az:-40,el:28}}[id]}
 /* ---- UI ---- */
 const read=()=>Object.fromEntries(F_.map(r=>[r[0],q('#st_'+r[0]).value]));
 const write=o=>F_.forEach(r=>{q('#st_'+r[0]).value=o[r[0]]!=null?o[r[0]]:r[3]});
@@ -3876,32 +4312,36 @@ function render(){const raw=read(),{V,err,warn}=check(raw);try{localStorage.setI
  const out=q('#st_out'),ne=Object.keys(err).length;
  if(ne){D=null;out.innerHTML=`<div class="card"><p class="stm bad" style="font-size:14px">Fix the ${ne} input${ne>1?'s':''} marked in red to see the model and export it.</p></div>`;return}
  try{D=model(V);V_=V}catch(e){console.error(e);D=null;out.innerHTML=`<div class="card"><p class="stm bad">Could not build the model: ${esc(e.message)}</p></div>`;return}
- const types=[...new Set([...D.M.map(m=>m.ty),...(D.plates.length?['BASE']:[])])];
- out.innerHTML=`<div class="card"><h2>3D model preview</h2><p class="note" style="margin:0 0 8px"><b>${D.frames}</b> frames · length <b>${(D.LT/1000).toFixed(2)} m</b> · span <b>${(D.W/1000).toFixed(2)} m</b> · ${V.roof=='gable'?'ridge':'high eave'} level <b>${(D.ridge/1000).toFixed(2)} m</b> · <b>${D.np}</b> purlin lines at <b>${Math.round(D.psAct)} mm</b> · <b>${D.M.length}</b> members, <b>${D.plates.length}</b> base plates · steel about <b>${(D.kg/1000).toFixed(2)} t</b></p>
-${warn.length?`<ul class="vlist">${warn.map(w=>`<li style="color:var(--va)">${w}</li>`).join('')}</ul>`:''}
-<div class="ctrl">${[['3D',-35,24],['End view',0,0],['Side view',90,0],['Plan',0,90]].map(([n,a,e])=>`<button class="btn" data-v="${a},${e}">${n}</button>`).join('')}<label>Rotate <input type="range" id="st_az" min="-180" max="180" value="${view.az}"></label></div>
-<div class="stage" id="st_stage">${svg(D)}</div><div class="stleg">${types.map(t=>`<label><input type="checkbox" data-t="${t}" ${view.off.has(t)?'':'checked'}><i style="background:${TY[t][2]}"></i>${TY[t][1]}</label>`).join('')}</div><p class="note">Drag the drawing to rotate it. Lines are member centrelines. Hover a line to see its mark.</p></div>
-<div class="card" id="st_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the columns, rafters, beams, purlins, bracing and bases from the same member list as the preview and the part list.</p>
+ if(V.roof!='gable'&&view.zoom=='ridge')view.zoom=null;
+ const types=[...new Set([...D.M.map(m=>m.ty),...D.plates.map(p=>p.ty),...(D.nBolt?['BOLT']:[]),...(D.welds.length?['WELD']:[])])];
+ out.innerHTML=`<div class="card"><h2>3D model preview</h2><p class="note" style="margin:0 0 8px"><b>${D.frames}</b> frames · length <b>${(D.LT/1000).toFixed(2)} m</b> · span <b>${(D.W/1000).toFixed(2)} m</b> · ${V.roof=='gable'?'ridge':'high eave'} level <b>${(D.ridge/1000).toFixed(2)} m</b> · <b>${D.np}</b> purlin lines at <b>${Math.round(D.psAct)} mm</b> · <b>${D.M.length}</b> members, <b>${D.plates.length}</b> plates · <b>${D.nBolt}</b> bolts · <b>${D.welds.length}</b> welds · steel about <b>${(D.kg/1000).toFixed(2)} t</b> (plates ${(D.plateKg/1000).toFixed(2)} t)</p>
+${D.notes.short?warn.push(D.notes.short+' bracing end(s) only have room for one bolt: use longer gusset legs or a smaller bolt.')&&'':''}${warn.length?`<ul class="vlist">${warn.map(w=>`<li style="color:var(--va)">${w}</li>`).join('')}</ul>`:''}
+<div class="ctrl">${[['3D',-35,24],['End view',0,0],['Side view',90,0],['Plan',0,90]].map(([n,a,e])=>`<button class="btn" data-v="${a},${e}">${n}</button>`).join('')}</div><div class="ctrl"><span class="note">Joint close-up:</span>${[['eave','Eave joint'],['ridge',V.roof=='gable'?'Ridge joint':''],['base','Base and bracing'],['purlin','Purlin cleats']].filter(a=>a[1]).map(([i,n])=>`<button class="btn" data-j="${i}">${n}</button>`).join('')}<label>Rotate <input type="range" id="st_az" min="-180" max="180" value="${view.az}"></label></div>
+<div class="stage" id="st_stage">${svg(D)}</div><div class="stleg">${types.map(t=>`<label><input type="checkbox" data-t="${t}" ${view.off.has(t)?'':'checked'}><i style="background:${TY[t][2]}"></i>${TY[t][1]}</label>`).join('')}</div><p class="note">Drag the drawing to rotate it. Lines are member centrelines; filled shapes are plates. Bolts and weld seams (red dashes, main seams only) show in the joint close-ups. Hover an item to see its size.</p></div>
+<div id="st_fab"></div>
+<div class="card" id="st_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the columns, rafters, beams, purlins, bracing, plates, bolts, anchor holes and welds from the same member list as the preview and the part list.</p>
 <div class="ctrl"><button class="btn go" id="st_tkm">Download Tekla macro (.cs)</button><button class="btn" id="st_tkp">Download part list (CSV)</button></div>
-<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in <code>E:\\TeklaStructuresModels\\New model\\macros\\modeling</code> (change the path for another model), open a copy of the model, then Applications &amp; components &gt; Macros, pick the file and Run. <b>Check after the run:</b> the profile and material names against your catalogs, the turn of every section (especially which way the channel and angle legs face), and the rafter trims at the column faces and ridge. The log is on your Desktop. <b>Not modelled:</b> connections, footings and sheeting. Member sizes are not structurally designed here.</p></div>
-<div class="card"><h2>Member take-off</h2><div class="scroll"><table><thead><tr>${csvRows(D)[0].map((h,i)=>`<th class="${i<3?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${csvRows(D).slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="${i<3?'l':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Nominal weights from centreline lengths (rafters at their trimmed length). Anchor rods are included. Connection material and waste are not.</p></div>`;
+<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in <code>E:\\TeklaStructuresModels\\New model\\macros\\modeling</code> (change the path for another model), open a copy of the model, then Applications &amp; components &gt; Macros, pick the file and Run. <b>Check after the run:</b> the profile and material names against your catalogs, the turn of every section (especially which way the channel and angle legs face), the beam end trims, and that every plate sits against its member (especially purlin cleats against the channel). The log is on your Desktop. Also check that the bolt standard exists, that bolts pass through both parts, that each weld shows on a touching edge, and the flat leg of each angle brace against its gusset. <b>Not modelled:</b> footings and sheeting. Member, plate, bolt and weld sizes are not structurally designed here.</p></div>
+${D.nBolt||D.welds.length?`<div class="card"><h2>Bolts and welds</h2><div class="scroll"><table><thead><tr>${bwRows(D,V)[0].map(h=>`<th class="l">${h}</th>`).join('')}</tr></thead><tbody>${bwRows(D,V).slice(1).map(r=>`<tr>${r.map(c=>`<td class="l">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Weld lengths and weld metal are estimates from the section outlines.</p></div>`:''}<div class="card"><h2>Member take-off</h2><div class="scroll"><table><thead><tr>${csvRows(D)[0].map((h,i)=>`<th class="${i<3?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${csvRows(D).slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="${i<3?'l':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Nominal weights from centreline lengths (rafters at their trimmed length). Plates use their true outline area. Plate marks are listed as thickness x width, with the length beside them. Anchor rods are included; waste is not. Bolts and welds are listed below.</p></div>`;
+ fabCard(V,D);
  const stage=q('#st_stage'),draw=()=>{stage.innerHTML=svg(D);q('#st_az').value=view.az};
  q('#st_az').oninput=e=>{view.az=+e.target.value;stage.innerHTML=svg(D)};
- out.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{[view.az,view.el]=b.dataset.v.split(',').map(Number);draw()});
+ out.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{view.zoom=b.dataset.j;const z=joint(D,view.zoom);view.az=z.az;view.el=z.el;draw()});
+ out.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view.zoom=null;[view.az,view.el]=b.dataset.v.split(',').map(Number);draw()});
  out.querySelectorAll('[data-t]').forEach(b=>b.onchange=()=>{b.checked?view.off.delete(b.dataset.t):view.off.add(b.dataset.t);draw()});
  let g=null;stage.onpointerdown=e=>{g=[e.clientX,e.clientY,view.az,view.el];stage.setPointerCapture(e.pointerId)};
  stage.onpointermove=e=>{if(!g)return;view.az=Math.round(((g[2]+(e.clientX-g[0])*.4+540)%360)-180);view.el=Math.max(0,Math.min(90,g[3]+(e.clientY-g[1])*.3));draw()};
  stage.onpointerup=stage.onpointercancel=()=>g=null;
  const nm=String(V.name||'hangar').replace(/[^\w\-]+/g,'_')||'hangar';
  q('#st_tkm').onclick=()=>dl(nm+'-tekla2024-model.cs','\ufeff'+macro(V_,D),'text/plain');
- q('#st_tkp').onclick=()=>dl(nm+'-part-list.csv','\ufeff'+csvRows(D).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+ q('#st_tkp').onclick=()=>dl(nm+'-part-list.csv','\ufeff'+[...csvRows(D),[],...bwRows(D,V_)].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
 function build(){const opts=[...Object.keys(KGM).map(k=>k.replace('X','x')),'D16','D20','D24','CHS76.1x3.6','CHS88.9x4','CHS114.3x5','SHS80x4','SHS100x5','SHS120x5'];
  q('#st_body').innerHTML=`<div class="hubw"><div class="eyebrow">Steel structures</div><h1>Steel Structure · Hangar</h1><p>Portal frame hangar: columns, rafters, beams, purlins and bracing, with a Tekla Structures 2024 macro.</p>
 <div class="card"><h2>Inputs</h2><div class="scroll"><table class="stin"><thead><tr><th class="l">Parameter</th><th class="l">Value</th><th class="l">Unit</th><th class="l">Notes</th></tr></thead><tbody>${IN.map(r=>r.length==1?`<tr class="stg"><th colspan="4" class="l">${r[0]}</th></tr>`:`<tr><td class="l">${r[1]}</td><td class="l">${field(r)}</td><td class="l">${r[2]}</td><td class="l"><span id="st_m_${r[0]}" class="stm"></span></td></tr>`).join('')}</tbody></table></div><datalist id="st_dl">${opts.map(o=>`<option value="${o}">`).join('')}</datalist>
 <div class="ctrl"><button class="btn go" id="st_run">Update model</button><button class="btn" id="st_rst">Reset to example</button></div></div><div id="st_out"></div></div>`;
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}write(saved);
  F_.forEach(([k])=>q('#st_'+k).onchange=render);q('#st_run').onclick=render;q('#st_rst').onclick=()=>{write(DEF);render()};render()}
-window.STEELH={check,model,macro,csvRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
+window.STEELH={check,model,macro,plateNc1,plateList,drawing,drawingSet,plateDxf,nestPlates,fabFiles,zip,csvRows,bwRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
 })();
 </script>
 
