@@ -4343,14 +4343,17 @@ const IN=[
 ['lv','Side wall beam levels','mm','','text','comma list of heights; blank = none'],
 ['pWall','Side wall beam profile','','HEA120','prof',''],
 ['endtie','End wall tie beam at eave level','','yes','yn','gable and mono end frames'],
-['Purlins and side rails'],
+['Roof purlins'],
 ['pPur','Purlin profile','','C200x75x20x2.5','prof','cold-formed lipped C channel: C height x flange x lip x thickness'],
 ['psp','Maximum purlin spacing along the slope','mm',1500,'num',''],
 ['peave','First purlin from column centre, along slope','mm',300,'num',''],
 ['pridge','Last purlin from ridge, along slope','mm',200,'num','mono: from the high end'],
 ['povh','Purlin overhang past end frames','mm',0,'num',''],
-['gsp','Maximum side rail (girt) spacing','mm',0,'num','0 = no side rails'],
-['pGirt','Side rail profile','','C150x65x20x2.5','prof','cold-formed lipped C channel'],
+['Wall purlins (side rails)'],
+['gwl','Wall purlins on','','b','sel:b=Side walls and end walls|s=Side walls only|e=End walls only','side walls = lines A and B on the outside of the columns; end walls = outside of the first and last frame'],
+['gsp','Maximum wall purlin spacing','mm',1500,'num','0 = no wall purlins (unless levels are listed below)'],
+['glv','Wall purlin levels','mm','','text','comma list of heights, used instead of equal spacing; blank = equal spacing up to the eave'],
+['pGirt','Wall purlin profile','','C150x65x20x2.5','prof','cold-formed lipped C channel: web horizontal, on cleats'],
 ['Bracing'],
 ['bb','Braced bays','','','text','bay numbers, e.g. 1,5; blank = first and last'],
 ['wbr','Side wall bracing','','x','sel:x=X cross|d=Single diagonal|n=None','tiers follow the wall beam levels'],
@@ -4358,13 +4361,25 @@ const IN=[
 ['rpan','Roof bracing panels per slope','no.',3,'int',''],
 ['ebr','End wall bracing (outer panels)','','yes','yn',''],
 ['pBr','Bracing profile','','L70x7','prof','angle, rod (D20), CHS or SHS'],
+['bdbl','Angle bracing arrangement','','d','sel:d=Double angle back to back, gusset plate between|s=Single angle on one face of the gusset','double angles need the bracing gusset plates; an X cross has four arms joined at a centre plate'],
+['bwp','Brace work points','','c','sel:c=Member axes (brace axis meets the column axis at the base plate)|f=Inside faces of the framing','member axes: bottom end of the brace on the column axis at the top of the base plate, centre of the base plate in plan'],
+['bst','Stitch plate spacing, double angles','mm',1000,'num','plates between the two angles along the brace, same thickness as the gusset; 0 = none'],
 ['pStrut','Roof bracing strut profile','','CHS88.9x4','prof','at inner panel points; blank = none'],
+['Corrugated sheet'],
+['csh','Corrugated sheet','','n','sel:n=None|r=Roof only|w=Walls only|b=Roof and walls','76/18 profile drawn as flat steel plates of the sheet thickness at mid depth of the corrugation; roof sheets run down the slope, wall sheets run vertically'],
+['cst','Sheet thickness','mm',0.5,'num',''],
+['csw','Sheet cover width','mm',800,'num','width of one sheet across the corrugations'],
+['cso','Overhang past the walls','mm',100,'num','roof past the eaves and end walls'],
+['csd','Corrugation depth','mm',18,'num',''],
 ['Bases'],
 ['bpl','Base plates','','yes','yn',''],
 ['bpB','Base plate length (X)','mm',450,'num',''],
 ['bpW','Base plate width (Y)','mm',350,'num',''],
 ['bpT','Base plate thickness','mm',20,'num',''],
 ['bd','Anchor rod diameter','mm',24,'num','4 per base plate; 0 = none'],
+['bj','Anchor rod type','','j','sel:j=J bolt (hooked end)|s=Straight rod','J bolt: shank, 180 degree hook at the bottom, tail pointing up; the hook turns in towards the column centre along X'],
+['bjr','J bolt bend radius (to the bar centre)','mm',60,'num','2.5 to 3 bar diameters; the bolt is modelled with square corners, the bend is shown on the drawings'],
+['bjt','J bolt tail length above the bend','mm',100,'num','at least 3 bar diameters'],
 ['Concrete base'],
 ['cfn','Concrete footings','','yes','yn','one pad and pedestal under every column and end wall post'],
 ['cgrade','Concrete grade in Tekla','','C30/37','text','must exist in your material catalog'],
@@ -4450,7 +4465,7 @@ function prof(s){const n=norm(s);let m;
 const list=s=>String(s).split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
 const bayList=s=>list(s).flatMap(x=>{const m=x.match(/^(\d+)\s*[x*×]\s*([\d.]+)$/i);return m?Array(Math.min(+m[1],100)).fill(+m[2]):[+x]});
 const TY={COL:['C','Column','#2f6db5',3],POST:['EP','End wall post','#5b8fd1',2.4],RAF:['R','Rafter','#e4572e',3],EAVE:['EB','Eave beam','#1f8a5b',2],RIDGE:['RB','Ridge beam','#0f9d9a',2],WALL:['WB','Wall beam','#3aa76d',1.8],TIE:['ET','End wall tie','#7a9a2e',1.8],PUR:['P','Purlin','#a06bc4',1.2],GIRT:['SR','Side rail','#c47bb0',1.2],STRUT:['ST','Roof strut','#8a7f2a',1.8],WBR:['WBR','Wall bracing','#d99a00',1.2],RBR:['RBR','Roof bracing','#c77800',1.2],EBR:['EBR','End wall bracing','#b3641a',1.2],ANCH:['AB','Anchor rod','#777f86',1.5],BOLT:['B','Bolts','#111a20',1],WELD:['W','Weld seams','#e00000',1],BASE:['BP','Base plate','#59656d',1],FTG:['F','Concrete footing','#a3abb0',1],
-EPL:['EP-E','Eave end plate','#d6336c',1],RPL:['EP-R','Ridge end plate','#ae3ec9',1],HAW:['HW','Haunch web','#f08c00',1],HAF:['HF','Haunch flange','#e8590c',1],STF:['SF','Column stiffener','#1098ad',1],CAP:['CP','Column cap plate','#0b7285',1],PCAP:['PT','Post top plate','#4263eb',1],FIN:['FP','Fin plate','#37b24d',1],GUS:['GP','Gusset plate','#f5b800',1],CLT:['CL','Purlin cleat','#845ef7',1],GCL:['GC','Side rail cleat','#e64980',1]};
+EPL:['EP-E','Eave end plate','#d6336c',1],RPL:['EP-R','Ridge end plate','#ae3ec9',1],HAW:['HW','Haunch web','#f08c00',1],HAF:['HF','Haunch flange','#e8590c',1],STF:['SF','Column stiffener','#1098ad',1],CAP:['CP','Column cap plate','#0b7285',1],PCAP:['PT','Post top plate','#4263eb',1],FIN:['FP','Fin plate','#37b24d',1],GUS:['GP','Gusset plate','#f5b800',1],BCP:['BC','Brace centre plate','#e0a100',1],CSH:['CS','Corrugated sheet','#5aa0b8',1],STP:['SP','Stitch plate','#c98f00',1],CLT:['CL','Purlin cleat','#845ef7',1],GCL:['GC','Side rail cleat','#e64980',1]};
 TY.POST[0]='PC';
 const CLS={COL:'2',POST:'2',RAF:'3',EAVE:'4',RIDGE:'4',WALL:'4',TIE:'4',PUR:'6',GIRT:'6',STRUT:'9',WBR:'7',RBR:'7',EBR:'7',ANCH:'1',BASE:'1'};
 /* ---- validation: returns {V: values, err: {key: message}, warn: [..]} ---- */
@@ -4459,11 +4474,15 @@ function check(raw){const err={},warn=[],V={};
  const rng=(k,a,b)=>{if(!err[k]&&(V[k]<a||V[k]>b))err[k]='Allowed '+a+' to '+b};
  rng('span',3000,80000);rng('eave',2000,30000);rng('slope',0,45);rng('posts',0,20);rng('psp',300,6000);rng('peave',0,2000);rng('pridge',0,2000);rng('povh',0,2000);rng('rpan',1,12);
  if(!err.gsp&&V.gsp&&(V.gsp<300||V.gsp>6000))err.gsp='0, or 300 to 6000';
+ if(!err.bst)rng('bst',0,3000);
+ if(V.csh!='n'){rng('cst',.3,3);rng('csw',300,1250);rng('cso',0,500);rng('csd',5,60)}
  V.B=bayList(V.bays);if(!V.B.length||V.B.length>60||V.B.some(x=>!(x>=1000&&x<=20000)))err.bays='1 to 60 bays of 1000 to 20000 mm';
+ V.GL=list(V.glv).map(Number).sort((a,b)=>a-b);if(V.GL.some(x=>!(x>0))||(!err.eave&&V.GL.some(x=>x>V.eave))||new Set(V.GL).size<V.GL.length)err.glv='Different heights above 0 and not above the eave height';
  V.L=list(V.lv).map(Number).sort((a,b)=>a-b);if(V.L.some(x=>!(x>0))||(!err.eave&&V.L.some(x=>x>V.eave-300))||new Set(V.L).size<V.L.length)err.lv='Different heights, above 0 and at least 300 below the eave';
  const bl=list(V.bb).map(Number);if(!err.bays){V.BB=bl.length?[...new Set(bl)]:[...new Set([1,V.B.length])];if(bl.some(x=>!(x%1==0&&x>=1&&x<=V.B.length)))err.bb='Bay numbers 1 to '+V.B.length}
- V.S={};F_.filter(r=>r[4]=='prof').forEach(([k])=>{const need=!(k=='pRidge'||k=='pStrut'||(k=='pWall'&&!V.L.length)||(k=='pGirt'&&!V.gsp)||(k=='pPost'&&!V.posts)||(k=='pBr'&&V.wbr=='n'&&V.rbr=='n'&&V.ebr=='no'));
+ V.S={};F_.filter(r=>r[4]=='prof').forEach(([k])=>{const need=!(k=='pRidge'||k=='pStrut'||(k=='pWall'&&!V.L.length)||(k=='pGirt'&&!V.gsp&&!(V.GL&&V.GL.length))||(k=='pPost'&&!V.posts)||(k=='pBr'&&V.wbr=='n'&&V.rbr=='n'&&V.ebr=='no'));
   if(!V[k]){if(need)err[k]='Required';return}const p=prof(V[k]);if(!p)err[k]='Unknown size. Use IPE, HEA, HEB, UPN, C200x75x20x2.5, L70x7, D20, CHS88.9x4 or SHS100x5';else V.S[k]=p});
+ if(V.bd&&V.bj=='j'){rng('bjr',V.bd,300);rng('bjt',0,600);if(!err.bjt&&V.bjt<3*V.bd)err.bjt='At least 3 bar diameters ('+3*V.bd+' mm)'}
  if(V.bpl=='yes')['bpB','bpW','bpT'].forEach(k=>{if(!err[k]&&!(V[k]>0))err[k]='Must be above 0'});
  if(V.cfn=='yes'){rng('cfL',400,12000);rng('cfW',400,12000);rng('cfT',200,3000);rng('cpL',200,6000);rng('cpW',200,6000);rng('cpH',0,3000);rng('cgt',0,150);rng('cbl',0,300);rng('crb',0,300);if(!V.cgrade)err.cgrade='Required';
   if(!err.cpL&&!err.cfL&&V.cpL>V.cfL)err.cpL='Not larger than the pad ('+V.cfL+' mm)';if(!err.cpW&&!err.cfW&&V.cpW>V.cfW)err.cpW='Not larger than the pad ('+V.cfW+' mm)'}
@@ -4480,10 +4499,19 @@ function check(raw){const err={},warn=[],V={};
   if(V.cEp=='yes'&&V.cSt=='yes'&&V.L.some(z=>z>V.eave-(V.cHa=='yes'?V.haD:0)-500))warn.push('The top side wall beam level is close to the eave joint: check its fin plates and gussets against the column stiffeners.');
   if(V.cfn=='yes'){if(V.bpl=='yes'&&(V.cpL<V.bpB+100||V.cpW<V.bpW+100))warn.push('The pedestal is less than 50 mm wider than the base plate on each side: check the grout edge and the anchor rod edge distance.');
    if(V.bpl=='yes'&&V.bd&&V.cgt+V.cpH+V.cfT<475)warn.push('The anchor rods are 400 mm long below the base plate: grout, pedestal and pad give only '+(V.cgt+V.cpH+V.cfT)+' mm of concrete. Make the pad or pedestal deeper.');
+   if(V.bpl=='yes'&&V.bd&&V.bj=='j'&&!err.bjr&&2*Math.max(V.bpB/2-50,V.bpB/4)<4*V.bjr+V.bd)warn.push('The J bolt hooks of the two rods in a row touch each other: reduce the bend radius or use a longer base plate.');
    if(V.bpl=='yes'&&V.bd&&V.cpL<2*(Math.max(V.bpB/2-50,V.bpB/4)+150))warn.push('Anchor rods are closer than 150 mm to the pedestal edge in X: widen the pedestal.')}
   if(V.bpl=='yes'&&V.bpB<hc+60)warn.push('Base plate length '+V.bpB+' mm leaves little room around the '+hc+' mm column.');
   if(V.B.some(x=>x>8000))warn.push('Bays above 8 m: check that the purlin section can span them.');
+  if(V.csh&&V.csh!='n'){if(V.csh!='w'){const L1=((V.roof=='gable'?V.span/2:V.span)/Math.cos(V.slope*Math.PI/180))+400;if(L1>12000)warn.push('Roof sheets are about '+Math.round(L1/100)/10+' m long: sheets over 12 m are hard to transport, so split them with a lap at a purlin.')}
+   if(V.csh!='r'&&!(V.gsp>0||V.GL.length))warn.push('Wall sheets are fixed straight to the columns and posts: add wall purlins to carry them.')}
   if(V.slope<5)warn.push('Roof slope below 5 deg: check drainage with the roof sheeting supplier.');
+  {const isL=/^L\d/.test(norm(V.pBr));
+   if(isL&&V.bdbl!='s'&&V.cGu!='yes')warn.push('Double angle bracing needs the bracing gusset plates (they are the centre plate between the angles): switch the gusset plates on, or use single angles.');
+   if(isL&&V.bdbl!='s'&&V.cGu=='yes'&&V.S.pBr){const reach=V.guT/2+V.S.pBr.h;
+    if(V.ebr=='yes'&&V.gsp&&V.gwl!='s'&&V.posts&&V.S.pPost&&reach>V.S.pPost.h/2)warn.push('The outstanding legs of the double angles reach '+reach+' mm each side of the end wall bracing plane, past the face of the end wall posts ('+V.S.pPost.h/2+' mm): the end wall purlins will touch them. Use a smaller angle or a deeper post.');
+    if(V.bd&&V.bpl=='yes'&&V.S.pBr.h>V.bpW/2)warn.push('The brace angle is wider than half the base plate width.')}}
+  if(V.gsp&&V.gwl!='s'&&V.cBo=='yes'&&V.cCl=='yes'&&V.posts&&V.S.pPost&&V.S.pPost.h&&sec(V.pPost,V.S.pPost).b<130)warn.push('End wall posts have a flange narrower than 130 mm: the wall purlin cleats on the posts will overhang the flange.');
   if(V.wbr=='n'||V.rbr=='n')warn.push('Wall or roof bracing is off: the structure needs another stability system along its length.')}
  return{V,err,warn}}
 /* ---- geometry: every member of the hangar, used by the preview, the take-off and the Tekla macro ---- */
@@ -4503,7 +4531,7 @@ function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W
  /* weld: main part, welded part, leg size, total run length (mm), lines to show in the preview */
  const weld=(a,b,size,len,seam)=>{if(WE&&a!=null&&b!=null&&len>0)welds.push({a,b,size,len,seam:seam||[]})};
  /* bolt group: parts, centre in the middle of the grip, two in-plane axes, positions [x,y] on them, diameter, grip */
- const bolt=(a,b,o,ax,ay,pts,d,grip,hole)=>{if(BO&&a!=null&&b!=null&&pts.length)bolts.push({a,b,o,ax:unit(ax),ay:unit(ay),pts,d,grip,hole:!!hole,tol:hole?V.ahc:V.hcl})};
+ const bolt=(a,b,o,ax,ay,pts,d,grip,hole,c3)=>{if(BO&&a!=null&&b!=null&&pts.length)bolts.push({a,b,c:c3==null?null:c3,o,ax:unit(ax),ay:unit(ay),pts,d,grip,hole:!!hole,tol:hole?V.ahc:V.hcl})};
  const girth=s=>2*s.h+4*s.b-2*s.tw;   /* weld run round an open section */
  /* vertical or level rectangles */
  const rectX=(ty,t,x,y0,y1,z0,z1)=>plate(ty,t,[[x,y0,z0],[x,y1,z0],[x,y1,z1],[x,y0,z1]]);
@@ -4586,18 +4614,43 @@ function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W
      weld(rafRef[j][si],q,V.wGn,2*V.clW,[[pt(dir,sc,yc-V.clW/2,hr/2),pt(dir,sc,yc+V.clW/2,hr/2)]]);
      const zc=pt(dir,s+pur.b/2+(V.clT-pur.tw)/2,yc,off);
      cleatHoles(j,pieces,yc).forEach(([piece,ys])=>bolt(q,piece,zc,UY,nrm,ys.map(v=>[v,0]),V.dCl,V.clT+pur.tw))})}}})}
- if(V.gsp){const z0=Math.min(V.gsp,H),n=Math.max(1,Math.ceil((H-z0)/V.gsp-1e-9)),off=(hc+S.pGirt.h)/2,gs=SC('pGirt');
-  for(let i=0;i<=n;i++){const z=z0+i*(H-z0)/n;if(H==z0&&i)break;xs.forEach((x,xi)=>{const k=x==0?-1:1,xx=x+k*off,pieces=[];for(let j=0;j+1<nf;j++)pieces.push(add('GIRT','pGirt',[xx,Y[j],z],[xx,Y[j+1],z],UX,[],[0,0,-1]));
+ /* wall purlins (side rails). Levels: the listed heights, or equal spacing from the first level up to the top */
+ const wOn=V.gsp>0||V.GL.length>0,wlev=top=>{if(V.GL.length)return V.GL.filter(z=>z<=top+.5);const z0=Math.min(V.gsp,top),n=Math.max(1,Math.ceil((top-z0)/V.gsp-1e-9)),r=[];for(let i=0;i<=n;i++){if(top==z0&&i)break;r.push(z0+i*(top-z0)/n)}return r};
+ /* side walls: outside each column line, one piece per bay, cleats on the column flange */
+ if(wOn&&V.gwl!='e'){const off=(hc+S.pGirt.h)/2,gs=SC('pGirt');
+  wlev(H).forEach(z=>xs.forEach((x,xi)=>{const k=x==0?-1:1,xx=x+k*off,pieces=[];for(let j=0;j+1<nf;j++)pieces.push(add('GIRT','pGirt',[xx,Y[j],z],[xx,Y[j+1],z],UX,[],[0,0,-1]));
    if(on('cCl'))Y.forEach((_,j)=>{const yc=cleatY(j),zq=z-gs.b/2-V.clT/2,xa=x+k*hc/2,q=rectZ('GCL',V.clT,zq,xa,x+k*(hc/2+Math.round(S.pGirt.h*.8)),yc-V.clW/2,yc+V.clW/2);
     weld(colRef[j][xi],q,V.wGn,2*V.clW,[[[xa,yc-V.clW/2,zq],[xa,yc+V.clW/2,zq]]]);
-    cleatHoles(j,pieces,yc).forEach(([piece,ys])=>bolt(q,piece,[xx,yc,z-gs.b/2+(gs.tw-V.clT)/2],UY,UX,ys.map(v=>[v,0]),V.dCl,V.clT+gs.tw))})})}}
+    cleatHoles(j,pieces,yc).forEach(([piece,ys])=>bolt(q,piece,[xx,yc,z-gs.b/2+(gs.tw-V.clT)/2],UY,UX,ys.map(v=>[v,0]),V.dCl,V.clT+gs.tw))})}))}
+ /* end walls: outside the first and last frame, along X between the corner columns, passing over the posts.
+    Cleats on the post flanges; at a corner column the cleat is welded to the inner flange face. Levels stop below the top of the lowest post. */
+ if(wOn&&V.gwl!='s'){const gs=SC('pGirt'),g=[0,...px,W],last=g.length-1,oy=V.posts?post.h/2:Math.max(col.b/2-80,40),
+   zt=Math.min(H,...px.map(x=>zR(x)-vh+60-gs.b/2-20)),cw=V.posts?Math.min(V.clW,post.b):V.clW,e=cw/2-35,h8=Math.round(gs.h*.8);
+  [0,nf-1].forEach(j=>{const sg=j==0?-1:1,yc=Y[j]+sg*(oy+gs.h/2);
+   wlev(zt).forEach(z=>{const pieces=[];
+    for(let i=0;i<last;i++){const xa=i==0?hc/2+GAP:g[i],xb=i+1==last?W-hc/2-GAP:g[i+1];pieces.push(xb-xa>=100?add('GIRT','pGirt',[xa,yc,z],[xb,yc,z],UY,[],[0,0,-1]):null)}
+    if(!on('cCl'))return;
+    const zq=z-gs.b/2-V.clT/2,zb=z-gs.b/2+(gs.tw-V.clT)/2;
+    g.forEach((x,i)=>{
+     if(i==0||i==last){const k=i==0?1:-1,xf=x+k*hc/2,y0=Y[j]+sg*oy,y1=Y[j]+sg*Math.min(oy+h8,col.b/2);if(Math.abs(y1-y0)<40)return;
+      const q=rectZ('GCL',V.clT,zq,xf,xf+k*V.clW,y0,y1);weld(colRef[j][i==0?0:1],q,V.wGn,2*Math.abs(y1-y0),[[[xf,y0,zq],[xf,y1,zq]]]);
+      bolt(q,pieces[i==0?0:last-1],[xf+k*(GAP+35),(y0+y1)/2,zb],UX,UY,[[0,0]],V.dCl,V.clT+gs.tw)}
+     else{const ya=Y[j]+sg*oy,yb=Y[j]+sg*(oy+h8),q=rectZ('GCL',V.clT,zq,x-cw/2,x+cw/2,ya,yb);
+      weld(postRef[j][i-1],q,V.wGn,2*cw,[[[x-cw/2,ya,zq],[x+cw/2,ya,zq]]]);
+      bolt(q,pieces[i-1],[x,yc,zb],UX,UY,[[-e,0]],V.dCl,V.clT+gs.tw);bolt(q,pieces[i],[x,yc,zb],UX,UY,[[e,0]],V.dCl,V.clT+gs.tw)}})})})}
  /* bases */
  const bases=[];Y.forEach((y,j)=>{xs.forEach((x,i)=>bases.push([x,y,colRef[j][i],col]));if(j==0||j==nf-1)px.forEach((x,i)=>bases.push([x,y,postRef[j][i],post]))});
  let nBase=0;const baseMap=new Map(),baseRef=(x,y)=>{const r=baseMap.get(Math.round(x)+'/'+Math.round(y));return r==null?null:r};
  if(V.bpl=='yes')bases.forEach(([x,y,m,sc])=>{nBase++;const q=rectZ('BASE',V.bpT,-V.bpT/2,x-V.bpB/2,x+V.bpB/2,y-V.bpW/2,y+V.bpW/2);baseMap.set(Math.round(x)+'/'+Math.round(y),q);weld(m,q,V.wBp,girth(sc));
   if(V.bd){const ds={h:V.bd,kgm:Math.PI*V.bd*V.bd/4*.00785,cand:['D'+V.bd,'ROD'+V.bd]},dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4),C4=[[-1,-1],[1,-1],[1,1],[-1,1]];
    bolt(q,q,[x,y,-V.bpT/2],UX,UY,C4.map(([i,k])=>[i*dx,k*dy]),V.bd,V.bpT,true);
-   C4.forEach(([i,k])=>M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x+i*dx,y+k*dy,-V.bpT-400],b:[x+i*dx,y+k*dy,80],up:UX,fit:[],web:null}))}});
+   C4.forEach(([i,k])=>{const x0=x+i*dx,y0=y+k*dy;
+    if(V.bj!='j'){M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x0,y0,-V.bpT-400],b:[x0,y0,80],up:UX,fit:[],web:null});return}
+    /* J bolt: shank, bottom run of 2R, tail up; the outer bottom of the hook is 400 below the base plate; one piece, one mark */
+    const R=V.bjr,T=V.bjt,zb=-V.bpT-400+V.bd/2,xt=x0-Math.sign(i)*2*R;
+    M.push({ty:'ANCH',pf:'D'+V.bd,s:ds,a:[x0,y0,zb],b:[x0,y0,80],up:UX,fit:[],web:null,xlen:2*R+T});
+    M.push({ty:'ANCH',hook:1,pf:'D'+V.bd,s:ds,a:[x0,y0,zb],b:[xt,y0,zb],up:UX,fit:[],web:null});
+    M.push({ty:'ANCH',hook:1,pf:'D'+V.bd,s:ds,a:[xt,y0,zb],b:[xt,y0,zb+T],up:UX,fit:[],web:null})})}});
  /* concrete footings under every base: blinding, pad, pedestal and grout. Z = 0 is the top of the base plate. */
  const foot=[];if(V.cfn=='yes'){const pb=V.bpl=='yes'?-V.bpT:0,zt=pb-V.cgt,zp=zt-V.cpH,zb=zp-V.cfT,zl=zb-V.cbl;
   bases.forEach(([x,y],i)=>foot.push({mark:'F'+String(i+1).padStart(2,'0'),x,y,pb,zt,zp,zb,zl,fL:V.cfL,fW:V.cfW,pL:V.cpL,pW:V.cpW,lL:V.cfL+200,lW:V.cfW+200}))}
@@ -4607,26 +4660,68 @@ function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W
   if(!gseen.has(key)){const q=plate('GUS',V.guT,pts);gseen.set(key,q);
    weld(c.su,q,V.wGn,2*G,[[P(0,0),P(0,G)]]);if(c.sv!=null)weld(c.sv,q,V.wGn,2*G,[[P(0,0),P(G,0)]])}
   return gseen.get(key)};
- const angle=/^L\d/.test(norm(V.pBr));
- /* one diagonal between two opposite corners; side = +1/-1 puts it on one face of the gussets so that crossing braces pass each other.
-    With gussets the brace work points are the inside corners of the panel (where the member faces meet). */
- const diag=(ty,c0,c1,up,nrm,side,G)=>{const gu=on('cGu'),wp=c=>gu?add3(add3(c.p,c.u,c.ou),c.v,c.ov):c.p;let a=wp(c0),b=wp(c1);const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L,(b[2]-a[2])/L];
-  if(!gu){add(ty,'pBr',a,b,up);return}
-  const off=side*(V.guT+S.pBr.h)/2,k=Math.min(40,G/4),q0=gusset(c0,G),q1=gusset(c1,G),A=add3(add3(a,d,k),nrm,off),B=add3(add3(b,d,-k),nrm,off),m=add(ty,'pBr',A,B,up);
-  [[c0,q0,A,d],[c1,q1,B,[-d[0],-d[1],-d[2]]]].forEach(([c,q,E,dd])=>{
-   const cu=Math.max(Math.abs(dd[0]*c.u[0]+dd[1]*c.u[1]+dd[2]*c.u[2]),.01),cv=Math.max(Math.abs(dd[0]*c.v[0]+dd[1]*c.v[1]+dd[2]*c.v[2]),.01),lap=Math.min(G/cu,G/cv,1.35*G/(cu+cv))-k;
-   if(!angle){weld(q,m,V.wGn,4*lap,[[E,add3(E,dd,lap)]]);return}
-   const dia=V.dBr,e=Math.round(1.7*dia),x1=Math.round(Math.max(e,1.4*(dia+2)/Math.min(cu,cv)-k)),p2=x1+3*dia,two=lap>=p2+1.2*dia,xs2=two?[x1,p2]:[x1];if(!two)notes.short++;
-   const across=unit([nrm[1]*dd[2]-nrm[2]*dd[1],nrm[2]*dd[0]-nrm[0]*dd[2],nrm[0]*dd[1]-nrm[1]*dd[0]]);
-   /* bolt axis along the panel normal; the cut length covers the gusset and the whole angle depth */
-   bolt(q,m,add3(E,nrm,-side*V.guT/2),dd,across,xs2.map(v=>[v,0]),dia,V.guT+S.pBr.h)})};
+ const angle=/^L\d/.test(norm(V.pBr)),dbl=angle&&V.bdbl!='s'&&on('cGu'),conc=V.bwp!='f',tAng=+(norm(V.pBr).split('X').pop())||6,reach=V.guT/2+(S.pBr?S.pBr.h:0);
+ const vdt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vcx=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],vsb=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+ /* double angles: where the outstanding legs would touch the flanges of the framing, the brace is started beyond the flange tips (oc) */
+ const ocW=dbl&&reach>hc/2-col.tf?col.b/2:null,ocP=dbl&&reach>post.h/2-post.tf?post.b/2:null,ocR=dbl&&reach>hr/2-raf.tf?raf.b/2:null;
+ /* work point of a corner: the node where the member axes meet (the brace axis then ends on the column axis at the top of the base plate),
+    or the inside corner of the panel where the member faces meet */
+ const node=c=>conc?c.p:add3(add3(c.p,c.u,c.ou),c.v,c.ov);
+ /* one end of a brace on a corner gusset. d points from the end into the brace, hw is half the brace width in the plane.
+    s0 = distance from the work point to the cut end of the brace; lap = how far the gusset reaches along the brace from that end;
+    x1min = nearest bolt position from the cut end */
+ const cornerEnd=(c,d,G,hw)=>{const cu=Math.max(Math.abs(vdt(d,c.u)),.01),cv=Math.max(Math.abs(vdt(d,c.v)),.01),gap=10,cl=1.4*(V.dBr+2),
+   ou0=conc?c.ou:0,ov0=conc?c.ov:0,oc=conc?(c.oc!=null?c.oc:c.ou):0,
+   s0=conc?Math.max(0,(oc+gap+hw*cv)/cu,(ov0+gap+hw*cu)/cv,(oc+gap-hw*cv)/cu,(ov0+gap-hw*cu)/cv):Math.min(40,G/4),
+   sb=conc?Math.max((oc+cl)/cu,(ov0+cl)/cv):cl/Math.min(cu,cv),
+   reachOf=g=>Math.min((g+ou0)/cu,(g+ov0)/cv,(1.35*g+ou0+ov0)/(cu+cv)),endm=conc?1.25*(V.dBr+2)/Math.min(cu,cv,(cu+cv)/1.4142):1.2*V.dBr,need=Math.max(Math.round(1.7*V.dBr),sb-s0)+3*V.dBr+endm+5;
+  /* on the member axes the gusset can sit well away from the node (below a stiffener, say): make it larger until two bolts fit */
+  let G2=G;if(conc&&G>0)while(reachOf(G2)-s0<need&&G2<G+900)G2+=25;
+  return{s0,lap:reachOf(G2)-s0,x1min:sb-s0,endm,q:gusset(c,G2)}};
+ /* one brace from end k0 to end k1. An end is a gusset corner {c} or the centre plate of an X {C, r0, lapC, q}.
+    single: on one face of the gusset (side +1/-1). double: two angles back to back, the gusset is the plate between them, with stitch plates along the length */
+ const arm=(ty,k0,k1,up,nrm,R,side,G)=>{
+  const hh=S.pBr.h,hw=hh/2,dia=V.dBr,ee=Math.round(1.7*dia),ndOf=k=>k.c?node(k.c):k.C,a0=ndOf(k0),b0=ndOf(k1),dv=vsb(b0,a0),L0=Math.hypot(...dv);if(L0<1)return;
+  const d=dv.map(v=>v/L0),dn=d.map(v=>-v),endOf=(k,dd)=>k.c?cornerEnd(k.c,dd,G,hw):{s0:k.r0,lap:k.lapC,x1min:0,q:k.q},
+   e0=endOf(k0,d),e1=endOf(k1,dn),A=add3(a0,d,e0.s0),B=add3(b0,d,-e1.s0),L=Math.hypot(...vsb(B,A));if(L<60)return;
+  const joint=(e,E,o,dd,ms,grip)=>{const q=e.q,lap=e.lap;
+   if(!angle){weld(q,ms[0],V.wGn,4*lap,[[E,add3(E,dd,lap)]]);return}
+   const x1=Math.round(Math.max(ee,e.x1min)),p2=x1+3*dia,two=lap>=p2+(e.endm||1.2*dia);if(!two)notes.short++;
+   bolt(q,ms[0],o,dd,unit(vcx(nrm,dd)),(two?[x1,p2]:[x1]).map(v=>[v,0]),dia,grip,false,ms[1])};
+  if(!dbl){const off=side*(V.guT+hh)/2,A2=add3(A,nrm,off),B2=add3(B,nrm,off),m=add(ty,'pBr',A2,B2,up),g=V.guT+hh;
+   joint(e0,A2,add3(A2,nrm,-side*V.guT/2),d,[m],g);joint(e1,B2,add3(B2,nrm,-side*V.guT/2),dn,[m],g);return}
+  /* the heel (outstanding legs) of both angles is on the same side in the plane: the side towards R */
+  let pp=unit(vcx(nrm,d));if(vdt(pp,R)<0)pp=pp.map(v=>-v);
+  const ms=[1,-1].map(s=>add(ty,'pBr',add3(A,nrm,s*(V.guT+hh)/2),add3(B,nrm,s*(V.guT+hh)/2),nrm,[],unit(add3(pp,nrm,-s)))),grip=V.guT+2*tAng;
+  joint(e0,A,A,d,ms,grip);joint(e1,B,B,dn,ms,grip);
+  if(V.bst>0){const pitch=3*dia,Ls=Math.ceil((2*ee+pitch)/5)*5,n=Math.max(0,Math.ceil(L/V.bst)-1),across=unit(vcx(nrm,d));
+   for(let i=1;i<=n;i++){const sp=L*i/(n+1);if(sp-Ls/2<e0.lap+10||sp+Ls/2>L-e1.lap-10)continue;
+    const P0=add3(A,d,sp),sq=plate('STP',V.guT,[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>add3(add3(P0,d,u*Ls/2),pp,v*hw)));
+    bolt(sq,ms[0],P0,d,across,[[-pitch/2,0],[pitch/2,0]],dia,grip,false,ms[1])}}};
+ /* X cross of double angles: four arms from the corners meet at one centre plate, in the plane between the angles */
+ const xDouble=(ty,c,up,nrm,R,G)=>{
+  const hw=S.pBr.h/2,dia=V.dBr,ee=Math.round(1.7*dia),N=c.map(node),ea=vsb(N[3],N[0]),eb=vsb(N[1],N[2]),cr=vcx(ea,eb),den=vdt(cr,cr);if(den<1e-6)return;
+  const C=add3(N[0],ea,vdt(vcx(vsb(N[2],N[0]),eb),cr)/den),ds=N.map(p=>unit(vsb(p,C))),ey=vcx(nrm,ds[0]),ang=ds.map(v=>Math.atan2(vdt(v,ey),vdt(v,ds[0]))),ord=[0,1,2,3].sort((p,q)=>ang[p]-ang[q]),
+   gap=(i)=>{let a=ang[ord[(i+1)%4]]-ang[ord[i]];return a<=0?a+2*Math.PI:a},dmin=Math.min(...[0,1,2,3].map(gap)),
+   r0=Math.ceil(hw/Math.tan(dmin/2)+15),lapC=Math.ceil((2*ee+3*dia)/10)*10,Rr=r0+lapC,wd=Math.max(hw+10,ee),pts=[];
+  ord.forEach((k,i)=>{const dk=ds[k],pk=unit(vcx(nrm,dk)),dnx=ds[ord[(i+1)%4]],bis=unit(add3(dk,dnx,1)),E=add3(C,dk,Rr);
+   pts.push(add3(E,pk,-wd),add3(E,pk,wd),add3(C,bis,wd/Math.sin(gap(i)/2)))});
+  /* centre plate as in Tekla's Gusset Plate: one rectangle in the panel axes that carries the bolts of all four arms */
+  const u0=unit(vsb(c[1].p,c[0].p)),v0=unit(vcx(nrm,u0)),db=r0+ee+3*dia,mg=Math.max(ee,hw+10),
+   Hu=Math.max(...ds.map(dk=>Math.abs(vdt(dk,u0))*db))+mg,Hv=Math.max(...ds.map(dk=>Math.abs(vdt(dk,v0))*db))+mg,
+   q=plate('BCP',V.guT,[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>add3(add3(C,u0,a*Hu),v0,b*Hv)));
+  [0,1,2,3].forEach(i=>arm(ty,{c:c[i]},{C,r0,lapC,q},up,nrm,R,0,G))};
  /* panel corners: c00, c11 and c10, c01 are the two diagonals */
- const brace=(ty,mode,c,up,nrm,flip,G)=>{if(mode=='x'){diag(ty,c[0],c[3],up,nrm,1,G);diag(ty,c[2],c[1],up,nrm,-1,G)}else if(mode=='d')diag(ty,flip?c[2]:c[0],flip?c[1]:c[3],up,nrm,1,G)};
+ const brace=(ty,mode,c,up,nrm,flip,G)=>{
+  if(!on('cGu')){const dg=(a,b)=>add(ty,'pBr',c[a].p,c[b].p,up);if(mode=='x'){dg(0,3);dg(2,1)}else if(mode=='d')flip?dg(2,1):dg(0,3);return}
+  const R=unit(vsb(c[1].p,c[0].p)),K=i=>({c:c[i]});
+  if(mode=='x'){if(dbl)xDouble(ty,c,up,nrm,R,G);else{arm(ty,K(0),K(3),up,nrm,R,1,G);arm(ty,K(2),K(1),up,nrm,R,-1,G)}}
+  else if(mode=='d')flip?arm(ty,K(2),K(1),up,nrm,R,1,G):arm(ty,K(0),K(3),up,nrm,R,1,G)};
  const gSize=(a,b)=>on('cGu')?Math.round(Math.min(V.guS,a*.3,b*.3)):0;
  const struts=new Set();
  V.BB.forEach(bn=>{const j=bn-1,y0=Y[j],y1=Y[j+1],ny=[0,-1,0];
   if(V.wbr!='n')xs.forEach(x=>{const t=[0,...V.L,zR(x)],hb=z=>z==0?0:V.L.includes(z)?S.pWall.h/2:S.pEave.h/2;
-   for(let i=0;i+1<t.length;i++){const C=(y,z,u,v,zz)=>({p:[x,y,z],u:[0,u,0],v:[0,0,v],ou:col.tw/2,ov:hb(zz)});
+   for(let i=0;i+1<t.length;i++){const C=(y,z,u,v,zz)=>({p:[x,y,z],u:[0,u,0],v:[0,0,v],ou:col.tw/2,ov:hb(zz),oc:ocW});
     /* top corners: start below the lower column stiffener of that frame */
     const xi=x==0?0:1,beamAt=z=>{if(z==0)return null;const w=V.L.indexOf(z);return M.findIndex(m=>m.ty==(w>=0?'WALL':'EAVE')&&m.a[0]==x&&Math.abs(m.a[1]-y0)<1&&Math.abs(m.a[2]-z)<1)};
     const Bt=(y,k,u)=>{const c=C(y,t[i],u,1,t[i]);c.su=colRef[k][xi];const bm=beamAt(t[i]);c.sv=bm==null?baseRef(x,Y[k]):bm<0?null:bm;return c};
@@ -4636,7 +4731,7 @@ function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W
    const along=[dir*cs,0,sn],nrm=[-dir*sn,0,cs];
    /* distance from a roof node to the face it frames into, along the slope */
    const face=i=>i==0?(hc/2+tep)/cs:i==V.rpan?(gab?tep/cs:(hc/2+tep)/cs):V.pStrut?S.pStrut.h/2:0;
-   for(let i=0;i<V.rpan;i++){const a=run*i/V.rpan,b=run*(i+1)/V.rpan,C=(y,s,u,v,n)=>({p:pt(dir,s,y,0),u:[0,u,0],v:[along[0]*v,0,along[2]*v],ou:raf.tw/2,ov:face(n),su:rafRef[y==y0?j:j+1][dir>0?0:1],sv:null});
+   for(let i=0;i<V.rpan;i++){const a=run*i/V.rpan,b=run*(i+1)/V.rpan,C=(y,s,u,v,n)=>({p:pt(dir,s,y,0),u:[0,u,0],v:[along[0]*v,0,along[2]*v],ou:raf.tw/2,ov:face(n),oc:ocR,su:rafRef[y==y0?j:j+1][dir>0?0:1],sv:null});
     const cn=[C(y0,a,1,1,i),C(y0,b,1,-1,i+1),C(y1,a,-1,1,i),C(y1,b,-1,-1,i+1)];[i,i+1,i,i+1].forEach((n,q)=>{if(strutM[n]!=null)cn[q].sv=strutM[n]});
     brace('RBR',V.rbr,cn,nrm,nrm,i%2,gSize(y1-y0,b-a))}
    })});
@@ -4644,22 +4739,39 @@ function model(V){const M=[],plates=[],bolts=[],welds=[],notes={short:0},S=V.S,W
   [0,LT].forEach(y=>pans.forEach(([a,b])=>{const top=x=>tie?tieZ:zR(x)-(x==0||x==W?0:vh),G=gSize(b-a,Math.min(top(a),top(b))),half=x=>x==0||x==W?hc/2:post.tw/2,
     ovT=x=>tie?S.pEave.h/2:(x==0||x==W?vh:0)+G*tn,fj=y==0?0:nf-1,supU=x=>x==0?colRef[fj][0]:x==W?colRef[fj][1]:postRef[fj][g.indexOf(x)-1],
     tieAt=(x,u)=>{const i=M.findIndex(m=>m.ty=='TIE'&&Math.abs(m.a[1]-y)<1&&Math.abs((u>0?m.a[0]:m.b[0])-x)<1);return i<0?null:i},
-    C=(x,z,u,v,ov)=>({p:[x,y,z],u:[u,0,0],v:[0,0,v],ou:half(x),ov,su:supU(x),sv:v>0?baseRef(x,y):tie?tieAt(x,u):null});
+    C=(x,z,u,v,ov)=>({p:[x,y,z],u:[u,0,0],v:[0,0,v],ou:half(x),ov,oc:x==0||x==W?null:ocP,su:supU(x),sv:v>0?baseRef(x,y):tie?tieAt(x,u):null});
    brace('EBR','x',[C(a,0,1,1,0),C(a,top(a),1,-1,ovT(a)),C(b,0,-1,1,0),C(b,top(b),-1,-1,ovT(b))],UY,UY,0,G)}))}
+ /* corrugated sheet: flat plates at mid depth of the corrugation. Roof sheets rest on the purlins; wall sheets are fixed outside the wall purlins
+    (or the columns and posts). They are listed apart from the fabricated plates and are not nested or cut. */
+ const sheets=[];
+ if(V.csh!='n'){const cw=V.csw,td=V.csd,o0=hr/2+S.pPur.h,oP=o0+td/2,gsH=wOn?SC('pGirt').h:0,
+   xS=hc/2+(wOn&&V.gwl!='e'?gsH:0)+td/2,
+   yE=(wOn&&V.gwl!='s'?(V.posts?post.h/2:Math.max(col.b/2-80,40))+gsH:Math.max(V.posts?post.h/2:0,col.b/2))+td/2,
+   strips=(a,b)=>{const r=[];for(let u=a;u<b-1e-6;u+=cw)r.push([u,Math.min(b,u+cw)]);return r},
+   shoe=P=>{let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]});return Math.abs(A)/2},
+   push=(pts,L,Wd,xz)=>sheets.push({ty:'CSH',t:V.cst,pts,L,Wd,area:shoe(xz||[[0,0],[L,0],[L,Wd],[0,Wd]])});
+  if(V.csh=='r'||V.csh=='b'){const y0=-(yE+V.cso),y1=LT+yE+V.cso,sA=(-(xS+V.cso)+sn*oP)/cs,sB=gab?(W/2+sn*oP)/cs:(W+xS+V.cso+sn*oP)/cs;
+   slopes.forEach(dir=>strips(y0,y1).forEach(([a,b])=>push([pt(dir,sA,a,oP),pt(dir,sB,a,oP),pt(dir,sB,b,oP),pt(dir,sA,b,oP)],sB-sA,b-a)))}
+  if(V.csh=='w'||V.csh=='b'){
+   [-xS,W+xS].forEach(x=>{const zt=zR(x)+o0/cs;strips(-yE,LT+yE).forEach(([a,b])=>push([[x,a,0],[x,b,0],[x,b,zt],[x,a,zt]],zt,b-a))});
+   [-yE,LT+yE].forEach(y=>strips(-xS,W+xS).forEach(([a,b])=>{const zo=x=>zR(x)+o0/cs,xz=[[a,0],[b,0],[b,zo(b)]];
+    if(gab&&a<W/2&&b>W/2)xz.push([W/2,zo(W/2)]);xz.push([a,zo(a)]);
+    push(xz.map(([x,z])=>[x,y,z]),Math.max(...xz.map(p=>p[1])),b-a,xz)}))}}
  /* piece marks: same type + profile + cut size = same mark */
  const rows=new Map(),cnt={},row=(key,ty,pf,len,unit)=>{let r=rows.get(key);if(!r){cnt[ty]=(cnt[ty]||0)+1;r={mark:TY[ty][0]+(TY[ty][0].includes('-')?'-':'')+cnt[ty],ty,pf,len,qty:0,unit};rows.set(key,r)}r.qty++;return r.mark};
- M.forEach(m=>{const at=c=>{const[ax,v]=c,t=(v-m.a[ax])/(m.b[ax]-m.a[ax]);return[0,1,2].map(i=>m.a[i]+t*(m.b[i]-m.a[i]))};
+ let hmk=null;M.forEach(m=>{const at=c=>{const[ax,v]=c,t=(v-m.a[ax])/(m.b[ax]-m.a[ax]);return[0,1,2].map(i=>m.a[i]+t*(m.b[i]-m.a[i]))};
   const topOnly=m.fit.length==1&&m.fit[0][0]==2;m.pa=m.fit[0]&&!topOnly?at(m.fit[0]):m.a;m.pb=topOnly?at(m.fit[0]):m.fit[1]?at(m.fit[1]):m.b;m.len=Math.hypot(...[0,1,2].map(i=>m.pb[i]-m.pa[i]));
-  m.mark=row(m.ty+'|'+m.pf+'|'+Math.round(m.len),m.ty,m.pf,m.len,m.len/1000*m.s.kgm)});
+  if(m.hook){m.mark=hmk;return}const ex=m.xlen||0;m.mark=row(m.ty+'|'+m.pf+'|'+Math.round(m.len+ex),m.ty,m.pf,m.len+ex,(m.len+ex)/1000*m.s.kgm);if(m.ty=='ANCH')hmk=m.mark});
  const flats=flatten(plates,bolts);
  plates.forEach((p,i)=>{const f=flats[i];p.flat=f;p.L=f.w;p.Wd=f.ht;p.area=plateSize(p.pts).A;
   p.mark=row(p.ty+'|'+p.t+'|'+f.sig,p.ty,'PL'+p.t+'x'+Math.round(f.ht),f.w,p.area*p.t*7.85e-6)});
+ sheets.forEach(s=>{s.kg=s.area/1e6*s.t*7.85*1.12;s.mark=row('CSH|'+s.t+'|'+Math.round(s.L)+'|'+Math.round(s.Wd)+'|'+Math.round(s.area/1000),'CSH','PL'+s.t+'x'+Math.round(s.Wd),s.L,s.kg)});
  const R=[...rows.values()],kg=R.reduce((a,r)=>a+r.qty*r.unit,0),plateKg=plates.reduce((a,p)=>a+p.area*p.t*7.85e-6,0);
  /* bolt and weld take-off */
- const bm=new Map();let nBolt=0,nHole=0;bolts.forEach(g=>{if(g.hole){nHole+=g.pts.length;return}const grip=g.a&&g.grip,angleBr=g.a<0&&plates[-g.a-1].ty=='GUS',real=angleBr?V.guT+(+(norm(V.pBr).split('X').pop())||6):grip,len=Math.ceil((real+1.5*g.d+8)/5)*5,key=g.d+'x'+len;nBolt+=g.pts.length;bm.set(key,{d:g.d,len,qty:(bm.get(key)?bm.get(key).qty:0)+g.pts.length})});
+ const bm=new Map();let nBolt=0,nHole=0;bolts.forEach(g=>{if(g.hole){nHole+=g.pts.length;return}const grip=g.a&&g.grip,angleBr=g.a<0&&['GUS','BCP','STP'].includes(plates[-g.a-1].ty),real=angleBr?V.guT+(g.c!=null?2:1)*(+(norm(V.pBr).split('X').pop())||6):grip,len=Math.ceil((real+1.5*g.d+8)/5)*5,key=g.d+'x'+len;nBolt+=g.pts.length;bm.set(key,{d:g.d,len,qty:(bm.get(key)?bm.get(key).qty:0)+g.pts.length})});
  const wm=new Map();welds.forEach(w=>wm.set(w.size,(wm.get(w.size)||0)+w.len));
  const boltRows=[...bm.values()].sort((a,b)=>a.d-b.d||a.len-b.len),weldRows=[...wm].sort((a,b)=>a[0]-b[0]).map(([size,len])=>({size,m:len/1000,kg:size*size/2*len*7.85e-6}));
- return{M,plates,bolts,welds,boltRows,weldRows,nBolt,nHole,notes,nBase,foot,rows:R,kg,plateKg,Y,LT,W,H,ridge:zR(gab?W/2:W),np,psAct,frames:nf}}
+ return{M,plates,sheets,bolts,welds,boltRows,weldRows,nBolt,nHole,notes,nBase,foot,rows:R,kg,plateKg,Y,LT,W,H,ridge:zR(gab?W/2:W),np,psAct,frames:nf}}
 /* true area (Newell) and the smallest enclosing rectangle that has one side on a plate edge */
 function plateSize(P){const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
  let N=[0,0,0];P.forEach((p,i)=>{const c=cross(sub3(p,P[0]),sub3(P[(i+1)%P.length],P[0]));N=N.map((v,k)=>v+c[k])});
@@ -4821,8 +4933,8 @@ const CS=String.raw`public static class PetroPowerSteel
         public Mb(string n, string cls, int p, double[] v, double[] fit, double[] web) { N = n; Cls = cls; P = p; V = v; Fit = fit; Web = web; } }
     class Pl { public string N, Cls; public double T; public double[] P;
         public Pl(string n, string cls, double t, double[] p) { N = n; Cls = cls; T = t; P = p; } }
-    class Bg { public int A, B; public double[] C, XY; public double D, Grip, Tol; public bool Hole;
-        public Bg(int a, int b, double[] c, double[] xy, double d, double grip, double tol, bool hole) { A = a; B = b; C = c; XY = xy; D = d; Grip = grip; Tol = tol; Hole = hole; } }
+    class Bg { public int A, B, C3; public double[] C, XY; public double D, Grip, Tol; public bool Hole;
+        public Bg(int a, int b, double[] c, double[] xy, double d, double grip, double tol, bool hole, int c3) { A = a; B = b; C = c; XY = xy; D = d; Grip = grip; Tol = tol; Hole = hole; C3 = c3; } }
     class Bx { public string N, Cls; public double X, Y, Lx, Ly, Z0, Z1;
         public Bx(string n, string cls, double x, double y, double lx, double ly, double z0, double z1) { N = n; Cls = cls; X = x; Y = y; Lx = lx; Ly = ly; Z0 = z0; Z1 = z1; } }
     class Wd { public int A, B; public double S;
@@ -4860,7 +4972,7 @@ const CS=String.raw`public static class PetroPowerSteel
         if (Score(b, up) > 0.999) return;
         Position.RotationEnum[] rots = new Position.RotationEnum[] { Position.RotationEnum.TOP, Position.RotationEnum.FRONT, Position.RotationEnum.BELOW, Position.RotationEnum.BACK };
         double tilt = Math.Atan2(Math.Min(Math.Abs(ux), Math.Abs(uz)), Math.Max(Math.Abs(ux), Math.Abs(uz))) * 180.0 / Math.PI;
-        double[] offs = new double[] { 0.0, tilt, -tilt };
+        double[] offs = tilt < 0.01 ? new double[] { 0.0 } : new double[] { 0.0, tilt, -tilt };
         double best = -2.0; Position.RotationEnum br = Position.RotationEnum.TOP; double bo = 0.0;
         foreach (Position.RotationEnum r in rots)
             foreach (double o in offs)
@@ -4881,6 +4993,25 @@ const CS=String.raw`public static class PetroPowerSteel
         double x = 0.0, y = 0.0, z = 0.0;
         if (!b.GetReportProperty("COG_X", ref x) || !b.GetReportProperty("COG_Y", ref y) || !b.GetReportProperty("COG_Z", ref z)) return 0.0;
         return (x - (v[0] + v[3]) / 2.0) * w[0] + (y - (v[1] + v[4]) / 2.0) * w[1] + (z - (v[2] + v[5]) / 2.0) * w[2];
+    }
+
+    // double angles: turns an angle in 90 degree steps until its centre of gravity lies towards the heel side given in Web
+    // (towards the gusset plate and towards the side of its outstanding leg), so that both angles have their backs against the plate
+    static void HeelSide(Beam b, Mb m)
+    {
+        Vector u = new Vector(m.V[6], m.V[7], m.V[8]); u.Normalize();
+        Vector d = new Vector(m.V[3] - m.V[0], m.V[4] - m.V[1], m.V[5] - m.V[2]); d.Normalize();
+        Vector w = d.Cross(u); w.Normalize();
+        double[][] c = new double[][] { new double[] { u.X, u.Y, u.Z }, new double[] { w.X, w.Y, w.Z }, new double[] { -u.X, -u.Y, -u.Z }, new double[] { -w.X, -w.Y, -w.Z } };
+        double best = -1e9; int bi = 0; bool found = false;
+        for (int k = 0; k < 4 && !found; k++)
+        {
+            Orient(b, c[k][0], c[k][1], c[k][2], m.N);
+            double s = WebSide(b, m.V, m.Web);
+            if (s > best) { best = s; bi = k; }
+            if (s > 1.0) found = true;
+        }
+        if (!found) { Orient(b, c[bi][0], c[bi][1], c[bi][2], m.N); log += "CHECK heel side of " + m.N + Environment.NewLine; }
     }
 
     static string Fn(double v) { return v.ToString("0.###", CultureInfo.InvariantCulture); }
@@ -4935,7 +5066,8 @@ const CS=String.raw`public static class PetroPowerSteel
             if (!b.Insert()) continue;
             found[m.P] = names[i]; ok++; MP[index] = b;
             Orient(b, m.V[6], m.V[7], m.V[8], m.N);
-            if (m.Web.Length == 3 && WebSide(b, m.V, m.Web) < -0.5)
+            if (m.Web.Length == 3 && names[i].StartsWith("L")) HeelSide(b, m);
+            else if (m.Web.Length == 3 && WebSide(b, m.V, m.Web) < -0.5)
             {
                 Orient(b, -m.V[6], -m.V[7], -m.V[8], m.N);     // a channel is symmetric top to bottom, so this only moves the web
                 if (WebSide(b, m.V, m.Web) < -0.5) log += "CHECK web side of " + m.N + Environment.NewLine;
@@ -4969,8 +5101,12 @@ const CS=String.raw`public static class PetroPowerSteel
         try
         {
             a.Select(); b.Select();
+            Part c3 = g.C3 == int.MaxValue ? null : Ref(g.C3);
+            if (g.C3 != int.MaxValue && c3 == null) { Fail("bolt group " + n, "the second angle is missing"); return; }
+            if (c3 != null) c3.Select();
             BoltXYList s = new BoltXYList();
             s.PartToBeBolted = a; s.PartToBoltTo = b;
+            if (c3 != null) s.AddOtherPartToBolt(c3);
             s.FirstPosition = new Point(0.0, 0.0, 0.0); s.SecondPosition = new Point(1000.0, 0.0, 0.0);
             for (int i = 0; i + 1 < g.XY.Length; i += 2) { s.AddBoltDistX(g.XY[i]); s.AddBoltDistY(g.XY[i + 1]); }
             s.BoltSize = g.D; s.Tolerance = g.Tol; s.BoltStandard = BOLT_STD;
@@ -5030,11 +5166,11 @@ function macro(V,d){const f=v=>String(Math.round(v*1000)/1000),u=v=>String(Math.
  const mb=d.M.map(m=>`new Mb(${S(tag+'-'+m.mark)}, "${CLS[m.ty]}", ${pid(m)}, new double[] { ${[...m.a,...m.b].map(f).concat(m.up.map(u)).join(', ')} }, new double[] { ${m.fit.map(t=>t[0]+', '+f(t[1])+', '+u(t[2]||0)).join(', ')} }, new double[] { ${(m.web||[]).map(u).join(', ')} })`);
  /* members are split into groups so that no single C# initializer gets too large */
  const G=[];for(let i=0;i<mb.length;i+=200)G.push(`    static void Add${G.length}(List<Mb> a)\n    {\n${mb.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
- const pl=d.plates.map(p=>`new Pl(${S(tag+'-'+p.mark)}, "${p.ty=='BASE'?'1':'5'}", ${f(p.t)}, new double[] { ${p.pts.flat().map(f).join(', ')} })`);
+ const pl=d.plates.concat(d.sheets||[]).map(p=>`new Pl(${S(tag+'-'+p.mark)}, "${p.ty=='BASE'?'1':p.ty=='CSH'?'8':'5'}", ${f(p.t)}, new double[] { ${p.pts.flat().map(f).join(', ')} })`);
  const GP=[];for(let i=0;i<pl.length;i+=200)GP.push(`    static void AddPl${GP.length}(List<Pl> a)\n    {\n${pl.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
  const chunk=(type,name,items)=>{const g=[];for(let i=0;i<items.length;i+=200)g.push(`    static void Add${name}${g.length}(List<${type}> a)\n    {\n${items.slice(i,i+200).map(s=>'        a.Add('+s+');').join('\n')}\n    }`);
   return `    static readonly List<${type}> ${name.toUpperCase()}S = All${name}s();\n    static List<${type}> All${name}s()\n    {\n        List<${type}> a = new List<${type}>();\n        ${g.map((_,i)=>'Add'+name+i+'(a);').join(' ')}\n        return a;\n    }\n${g.join('\n')}`};
- const bg=d.bolts.map(g=>`new Bg(${g.a}, ${g.b}, new double[] { ${g.o.map(f).concat(g.ax.map(u),g.ay.map(u)).join(', ')} }, new double[] { ${g.pts.flat().map(f).join(', ')} }, ${f(g.d)}, ${f(g.grip)}, ${f(g.tol)}, ${g.hole})`),
+ const bg=d.bolts.map(g=>`new Bg(${g.a}, ${g.b}, new double[] { ${g.o.map(f).concat(g.ax.map(u),g.ay.map(u)).join(', ')} }, new double[] { ${g.pts.flat().map(f).join(', ')} }, ${f(g.d)}, ${f(g.grip)}, ${f(g.tol)}, ${g.hole}, ${g.c==null?'int.MaxValue':g.c})`),
   wd=d.welds.map(w=>`new Wd(${w.a}, ${w.b}, ${f(w.size)})`);
  const bx=(d.foot||[]).flatMap(q=>[...(q.zl<q.zb-.5?[`new Bx(${S(tag+'-'+q.mark+'-BL')}, "102", ${f(q.x)}, ${f(q.y)}, ${f(q.lL)}, ${f(q.lW)}, ${f(q.zl)}, ${f(q.zb)})`]:[]),
   `new Bx(${S(tag+'-'+q.mark+'-PAD')}, "100", ${f(q.x)}, ${f(q.y)}, ${f(q.fL)}, ${f(q.fW)}, ${f(q.zb)}, ${f(q.zp)})`,
@@ -5089,7 +5225,7 @@ ${G.join('\n')}
 //
 // PLATES: base, eave and ridge end plates, haunches, column stiffeners and caps, post top plates, fin plates, gussets, cleats (as switched on).
 // BOLTS: ${d.nBolt} bolts and ${d.nHole} anchor holes. WELDS: ${d.welds.length} fillet welds.
-// CONCRETE: ${(d.foot||[]).length} footings (blinding, pad, pedestal, grout) as rectangular concrete parts, grade ${cm(V.cgrade||'')}. NOT MODELLED: reinforcement, sheeting, doors, weld preparations.
+// CONCRETE: ${(d.foot||[]).length} footings (blinding, pad, pedestal, grout) as rectangular concrete parts, grade ${cm(V.cgrade||'')}. NOT MODELLED: reinforcement, the corrugation shape and laps of the sheet, doors, weld preparations.
 // This is a geometry model only. Member, plate, bolt and weld sizes and have not been structurally designed or checked.
 using System;
 using System.Collections.Generic;
@@ -5117,6 +5253,7 @@ function svg(d){const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ca=Math.cos(a)
  const items=[];
  d.M.forEach(m=>items.push({ty:m.ty,pts:[pr(m.pa),pr(m.pb)],m}));
  d.plates.forEach(p=>items.push({ty:p.ty,pts:p.pts.map(pr),p}));
+ (d.sheets||[]).forEach(p=>items.push({ty:p.ty,pts:p.pts.map(pr),p}));
  /* concrete boxes: only the faces that turn towards the viewer are drawn */
  const cbox=(f,cx,cy,L,Wd,z0,z1,tone)=>{const x0=cx-L/2,x1=cx+L/2,y0=cy-Wd/2,y1=cy+Wd/2,c=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
   [[[0,1,2,3],[0,0,-1],0],[[4,5,6,7],[0,0,1],1],[[0,1,5,4],[0,-1,0],2],[[1,2,6,5],[1,0,0],3],[[2,3,7,6],[0,1,0],2],[[3,0,4,7],[-1,0,0],3]].forEach(([q,n,sh])=>{
@@ -5141,7 +5278,7 @@ function svg(d){const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ca=Math.cos(a)
   `<g stroke="#111a20" stroke-width="3" stroke-linecap="round"><line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}"/><circle cx="${X(s.pts[0])}" cy="${Yy(s.pts[0])}" r="${Math.max(3,s.bg.d*k*.75).toFixed(1)}" fill="#e9eef1" stroke-width="1.5"/><title>M${s.bg.d} bolt</title></g>`:s.w?
   `<line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}" stroke="#e00000" stroke-width="3" stroke-dasharray="5 3"><title>${s.w.size} mm fillet weld</title></line>`:s.m?
   `<line x1="${X(s.pts[0])}" y1="${Yy(s.pts[0])}" x2="${X(s.pts[1])}" y2="${Yy(s.pts[1])}" stroke="${TY[s.ty][2]}" stroke-width="${TY[s.ty][3]*(Z?1.6:1)}" stroke-linecap="round"><title>${s.m.mark} ${TY[s.ty][1]} ${s.m.pf}, ${Math.round(s.m.len)} mm</title></line>`:
-  s.p.cf?`<polygon points="${s.pts.map(q=>X(q)+','+Yy(q)).join(' ')}" fill="${s.p.cf}" stroke="#4a5358" stroke-width="1" stroke-linejoin="round"><title>${s.p.mark} concrete footing</title></polygon>`:`<polygon points="${s.pts.map(q=>X(q)+','+Yy(q)).join(' ')}" fill="${TY[s.ty][2]}" fill-opacity="${Z?.55:.8}" stroke="${TY[s.ty][2]}" stroke-width="1"><title>${s.p.mark} ${TY[s.ty][1]} PL${s.p.t}, ${Math.round(s.p.L)} x ${Math.round(s.p.Wd)} mm</title></polygon>`).join('')+'</svg>'}
+  s.p.cf?`<polygon points="${s.pts.map(q=>X(q)+','+Yy(q)).join(' ')}" fill="${s.p.cf}" stroke="#4a5358" stroke-width="1" stroke-linejoin="round"><title>${s.p.mark} concrete footing</title></polygon>`:`<polygon points="${s.pts.map(q=>X(q)+','+Yy(q)).join(' ')}" fill="${TY[s.ty][2]}" fill-opacity="${s.ty=='CSH'?.2:Z?.55:.8}" stroke="${TY[s.ty][2]}" stroke-width="1"><title>${s.p.mark} ${TY[s.ty][1]} PL${s.p.t}, ${Math.round(s.p.L)} x ${Math.round(s.p.Wd)} mm</title></polygon>`).join('')+'</svg>'}
 /* joint close-ups: centre point, window width in mm, and a good viewing angle */
 function joint(d,id){const j=d.Y.length>1?0:0,y=d.Y[j];return{
  eave:{at:[300,y,d.H-100],size:2600,az:-25,el:12},ridge:{at:[d.W/2,y,d.ridge],size:1600,az:-35,el:15},
@@ -5160,7 +5297,7 @@ function render(){const raw=read(),{V,err,warn}=check(raw);try{localStorage.setI
  if(ne){D=null;out.innerHTML=`<div class="card"><p class="stm bad" style="font-size:14px">Fix the ${ne} input${ne>1?'s':''} marked in red to see the model and export it.</p></div>`;return}
  try{D=model(V);V_=V}catch(e){console.error(e);D=null;out.innerHTML=`<div class="card"><p class="stm bad">Could not build the model: ${esc(e.message)}</p></div>`;return}
  if(V.roof!='gable'&&view.zoom=='ridge')view.zoom=null;
- const types=[...new Set([...D.M.map(m=>m.ty),...D.plates.map(p=>p.ty),...(D.foot.length?['FTG']:[]),...(D.nBolt?['BOLT']:[]),...(D.welds.length?['WELD']:[])])];
+ const types=[...new Set([...D.M.map(m=>m.ty),...D.plates.map(p=>p.ty),...(D.sheets&&D.sheets.length?['CSH']:[]),...(D.foot.length?['FTG']:[]),...(D.nBolt?['BOLT']:[]),...(D.welds.length?['WELD']:[])])];
  out.innerHTML=`<div class="card"><h2>3D model preview</h2><p class="note" style="margin:0 0 8px"><b>${D.frames}</b> frames · length <b>${(D.LT/1000).toFixed(2)} m</b> · span <b>${(D.W/1000).toFixed(2)} m</b> · ${V.roof=='gable'?'ridge':'high eave'} level <b>${(D.ridge/1000).toFixed(2)} m</b> · <b>${D.np}</b> purlin lines at <b>${Math.round(D.psAct)} mm</b> · <b>${D.M.length}</b> members, <b>${D.plates.length}</b> plates · <b>${D.nBolt}</b> bolts · <b>${D.welds.length}</b> welds · steel about <b>${(D.kg/1000).toFixed(2)} t</b> (plates ${(D.plateKg/1000).toFixed(2)} t)</p>
 ${D.notes.short?warn.push(D.notes.short+' bracing end(s) only have room for one bolt: use longer gusset legs or a smaller bolt.')&&'':''}${warn.length?`<ul class="vlist">${warn.map(w=>`<li style="color:var(--va)">${w}</li>`).join('')}</ul>`:''}
 <div class="ctrl">${[['3D',-35,24],['End view',0,0],['Side view',90,0],['Plan',0,90]].map(([n,a,e])=>`<button class="btn" data-v="${a},${e}">${n}</button>`).join('')}</div><div class="ctrl"><span class="note">Joint close-up:</span>${[['eave','Eave joint'],['ridge',V.roof=='gable'?'Ridge joint':''],['base','Base and bracing'],['purlin','Purlin cleats']].filter(a=>a[1]).map(([i,n])=>`<button class="btn" data-j="${i}">${n}</button>`).join('')}<label>Rotate <input type="range" id="st_az" min="-180" max="180" value="${view.az}"></label></div>
@@ -5168,7 +5305,7 @@ ${D.notes.short?warn.push(D.notes.short+' bracing end(s) only have room for one 
 <div id="st_fab"></div>
 <div class="card" id="st_tekla"><h2>Tekla Structures 2024 · 3D model export</h2><p class="note" style="margin:0 0 8px">Builds the columns, rafters, beams, purlins, bracing, plates, bolts, anchor holes, welds and concrete footings from the same member list as the preview and the part list.</p>
 <div class="ctrl"><button class="btn go" id="st_tkm">Download Tekla macro (.cs)</button><button class="btn" id="st_tkp">Download part list (CSV)</button></div>
-<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in <code>E:\\TeklaStructuresModels\\New model\\macros\\modeling</code> (change the path for another model), open a copy of the model, then Applications &amp; components &gt; Macros, pick the file and Run. <b>Check after the run:</b> the profile and material names against your catalogs, the turn of every section (especially which way the channel and angle legs face), the beam end trims, and that every plate sits against its member (especially purlin cleats against the channel). The log is on your Desktop. Also check that the bolt standard exists, that bolts pass through both parts, that each weld shows on a touching edge, and the flat leg of each angle brace against its gusset. <b>Concrete:</b> blinding, pad, pedestal and grout are modelled as rectangular concrete parts (class 100 pad, 101 pedestal, 102 blinding, 103 grout); if Tekla refuses the name, change the concrete profile name or the material grade. <b>Not modelled:</b> reinforcement and sheeting. Member, plate, bolt and weld sizes are not structurally designed here.</p></div>
+<p class="note"><b>Run in Tekla 2024:</b> save the .cs file in <code>E:\\TeklaStructuresModels\\New model\\macros\\modeling</code> (change the path for another model), open a copy of the model, then Applications &amp; components &gt; Macros, pick the file and Run. <b>Check after the run:</b> the profile and material names against your catalogs, the turn of every section (especially which way the channel and angle legs face), the beam end trims, and that every plate sits against its member (especially purlin cleats against the channel). The log is on your Desktop. Also check that the bolt standard exists, that bolts pass through both parts, that each weld shows on a touching edge, and the flat leg of each angle brace against its gusset. <b>Concrete:</b> blinding, pad, pedestal and grout are modelled as rectangular concrete parts (class 100 pad, 101 pedestal, 102 blinding, 103 grout); if Tekla refuses the name, change the concrete profile name or the material grade. <b>Not modelled:</b> reinforcement, the corrugation shape and laps of the sheet (sheets are flat plates), doors and flashing. Member, plate, bolt and weld sizes are not structurally designed here.</p></div>
 ${D.foot.length?`<div class="card"><h2>Concrete footings · ${D.foot.length} bases</h2><div class="scroll"><table><thead><tr>${concRows(D,V)[0].map(h=>`<th class="l">${h}</th>`).join('')}</tr></thead><tbody>${concRows(D,V).slice(1).map(r=>`<tr>${r.map(c=>`<td class="l">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Same pad, pedestal and grout under every column and end wall post. Z = 0 is the top of the base plate; the underside of the pad is ${Math.round(-D.foot[0].zb)} mm below it${V.cbl?`, the blinding ${Math.round(-D.foot[0].zl)} mm`:''}. Volumes are gross: no chamfers, no anchor sleeves, no excavation or backfill. Pad size, depth and reinforcement are not designed here: size them from the column loads, the soil bearing capacity and the code.</p></div>`:''}${D.nBolt||D.welds.length?`<div class="card"><h2>Bolts and welds</h2><div class="scroll"><table><thead><tr>${bwRows(D,V)[0].map(h=>`<th class="l">${h}</th>`).join('')}</tr></thead><tbody>${bwRows(D,V).slice(1).map(r=>`<tr>${r.map(c=>`<td class="l">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Weld lengths and weld metal are estimates from the section outlines.</p></div>`:''}<div class="card"><h2>Member take-off</h2><div class="scroll"><table><thead><tr>${csvRows(D)[0].map((h,i)=>`<th class="${i<3?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${csvRows(D).slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="${i<3?'l':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Nominal weights from centreline lengths (rafters at their trimmed length). Plates use their true outline area. Plate marks are listed as thickness x width, with the length beside them. Anchor rods are included; waste is not. Bolts and welds are listed below.</p></div>`;
  fabCard(V,D);evCard(V,D);
  const stage=q('#st_stage'),draw=()=>{stage.innerHTML=svg(D);q('#st_az').value=view.az};
@@ -5197,6 +5334,8 @@ function endView(V,D){
  const col=sec(norm(V.pCol),D.M.find(m=>m.ty=='COL').s),hc=col.h;
  /* members */
  D.M.forEach(m=>{
+  if(m.ty=='ANCH'&&m.hook){if(Math.abs(m.a[1])<=V.bpW/2+1){const r=m.s.h/2,x0=Math.min(m.a[0],m.b[0]),x1=Math.max(m.a[0],m.b[0]),z0=Math.min(m.a[2],m.b[2]),z1=Math.max(m.a[2],m.b[2]),hz=z1-z0<1,key='h'+Math.round(x0)+'/'+Math.round(x1)+'/'+Math.round(z0)+'/'+Math.round(z1);
+   if(!S.some(q=>q.hk==key))S.push({t:'P',pts:hz?[[x0-r,z0-r],[x1+r,z0-r],[x1+r,z0+r],[x0-r,z0+r]]:[[x0-r,z0],[x0+r,z0],[x0+r,z1],[x0-r,z1]],l:'BOLT',cl:1,hk:key})}return}
   if(m.ty=='ANCH'){if(Math.abs(m.a[1])<=V.bpW/2+1&&!S.some(s=>s.anc==m.a[0])){const x=m.a[0],r=m.s.h/2;S.push({t:'P',pts:[[x-r,m.a[2]],[x+r,m.a[2]],[x+r,m.b[2]],[x-r,m.b[2]]],l:'BOLT',cl:1,anc:x});const nh=.9*m.s.h,af=1.6*m.s.h;S.push({t:'P',pts:[[x-af/2,0],[x+af/2,0],[x+af/2,nh],[x-af/2,nh]],l:'BOLT',cl:1,keep:1});L.push({kind:'a',x,z:m.a[2]/2})}return}
   const a=m.pa,b=m.pb;if(m.len<1)return;
   if(Math.abs(a[1]-b[1])<1&&Math.abs(a[1])<lim+60){
@@ -5208,7 +5347,7 @@ function endView(V,D){
   if(Math.abs(b[1]-a[1])>.99*m.len&&a[1]<lim){
    const sc=sc3(m),h=sc.h,eu=un([m.up[0],m.up[2]]),ev=[-eu[1],eu[0]],c=[a[0],a[2]],T=(u,v)=>[c[0]+eu[0]*u+ev[0]*v,c[1]+eu[1]*u+ev[1]*v],nm=norm(m.pf),cm=nm.match(/^C(\d+)X(\d+)X(\d+)X([\d.]+)$/),ch=nm.match(/^(CHS|PD|PIPE)([\d.]+)X([\d.]+)$/);
    if(isI(nm)){const b2=sc.b/2,tf=sc.tf,tw=sc.tw/2;P([[-h/2,-b2],[-h/2,b2],[-h/2+tf,b2],[-h/2+tf,tw],[h/2-tf,tw],[h/2-tf,b2],[h/2,b2],[h/2,-b2],[h/2-tf,-b2],[h/2-tf,-tw],[-h/2+tf,-tw],[-h/2+tf,-b2]].map(p=>T(p[0],p[1])))}
-   else if(cm){const hh=+cm[1],bb=+cm[2],l=+cm[3],t=+cm[4],wv=m.web?un([m.web[0],m.web[2]]):ev,e2=[-eu[1],eu[0]],sg=(wv[0]*e2[0]+wv[1]*e2[1])<0?-1:1,V2=(u,v)=>T(u,sg*(v-bb/2));P([[-hh/2,0],[hh/2,0],[hh/2,bb],[hh/2-l,bb],[hh/2-l,bb-t],[hh/2-t,bb-t],[hh/2-t,t],[-hh/2+t,t],[-hh/2+t,bb-t],[-hh/2+l,bb-t],[-hh/2+l,bb],[-hh/2,bb]].map(p=>V2(p[0],p[1])))}
+   else if(cm){const hh=+cm[1],bb=+cm[2],l=+cm[3],t=+cm[4],wv=m.web?un([m.web[0],m.web[2]]):ev,e2=[-eu[1],eu[0]],sg=(wv[0]*e2[0]+wv[1]*e2[1])<0?1:-1,V2=(u,v)=>T(u,sg*(v-bb/2));P([[-hh/2,0],[hh/2,0],[hh/2,bb],[hh/2-l,bb],[hh/2-l,bb-t],[hh/2-t,bb-t],[hh/2-t,t],[-hh/2+t,t],[-hh/2+t,bb-t],[-hh/2+l,bb-t],[-hh/2+l,bb],[-hh/2,bb]].map(p=>V2(p[0],p[1])))}
    else if(ch||/^(D|ROD)/.test(nm)){Ci(c[0],c[1],h/2);if(ch)Ci(c[0],c[1],h/2-+ch[3])}
    else P([[-h/2,-h/2],[h/2,-h/2],[h/2,h/2],[-h/2,h/2]].map(p=>T(p[0],p[1])));
    if(a[0]<W/2+1||true)L.push({kind:'e',mark:m.mark,ty:m.ty,pf:m.pf,x:c[0],z:c[1]})}});
@@ -5229,7 +5368,7 @@ function endView(V,D){
  const rd=v=>Math.round(v),N=EVN.find(n=>(W+2600)/n<=500&&(D.ridge+2600)/n<=275)||200,PP=v=>v*N,th=2.8*N,k=K0(th);
  const clip=(a,b,w)=>{let t0=0,t1=1;const dx=b[0]-a[0],dz=b[1]-a[1];for(const[p,q]of[[-dx,a[0]-w.x0],[dx,w.x1-a[0]],[-dz,a[1]-w.z0],[dz,w.z1-a[1]]]){if(p==0){if(q<0)return null}else{const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r}else{if(r<t0)return null;if(r<t1)t1=r}}}return[[a[0]+t0*dx,a[1]+t0*dz],[a[0]+t1*dx,a[1]+t1*dz]]};
  const emit=(w,f,Ox,Oy,main)=>{const X=x=>(x-w.x0)*f+Ox,Z=z=>(z-w.z0)*f+Oy,ls=(a,b,l)=>{const c=clip(a,b,w);if(c)k.L(X(c[0][0]),Z(c[0][1]),X(c[1][0]),Z(c[1][1]),l)};
-  S.forEach(s=>{if(main&&(s.l=='WELD'||s.l=='HOLE'||(s.l=='BOLT'&&s.anc==null&&!s.keep)))return;if(s.t=='C'){if(s.x+s.r>w.x0&&s.x-s.r<w.x1&&s.z+s.r>w.z0&&s.z-s.r<w.z1)k.C(X(s.x),Z(s.z),s.r*f,s.l)}else s.pts.forEach((p,i)=>{const q=s.pts[i+1]||(s.cl?s.pts[0]:null);if(q)ls(p,q,s.l)})});return{X,Z}};
+  S.forEach(s=>{if(main?s.l=='WELD':(s.l=='HOLE'||(s.l=='BOLT'&&s.anc==null&&!s.keep&&s.hk==null)))return;if(s.t=='C'){if(s.x+s.r>w.x0&&s.x-s.r<w.x1&&s.z+s.r>w.z0&&s.z-s.r<w.z1)k.C(X(s.x),Z(s.z),s.r*f,s.l)}else s.pts.forEach((p,i)=>{const q=s.pts[i+1]||(s.cl?s.pts[0]:null);if(q)ls(p,q,s.l)})});return{X,Z}};
  const box=(px,py,w,h,t)=>{k.rect(PP(px),PP(py),PP(px+w),PP(py+h),'BORD');k.T(PP(px+3),PP(py+h-5),th,t,'TXT')};
  const fitDS=(w,h,cw,ch)=>[2,2.5,4,5,6,8,10,12.5,15,20,25,30,40,50,75,100,150,200].find(n=>w/n<=cw&&h/n<=ch)||200;
  const sortL=(items,w)=>items.filter(i=>i.x>w.x0&&i.x<w.x1&&i.z>w.z0&&i.z<w.z1);
@@ -5292,7 +5431,7 @@ function endView(V,D){
  const used=[...new Map(L.filter(l=>l.mark).map(l=>[l.mark,l])).values()].sort((a,b)=>a.mark.localeCompare(b.mark,undefined,{numeric:true})),rows=used.map(l=>{const r=D.rows.find(q=>q.mark==l.mark);return[l.mark,TY[l.ty][1],r?r.pf:'',r?rd(r.len):'',r?r.qty:'']});
  const cwid=[22,66,48,22,12],rh=4.6,per=Math.min(24,Math.ceil(rows.length/2)||1),tab=(x0,y0,data)=>{const tw=cwid.reduce((a,b)=>a+b,0);[['MARK','DESCRIPTION','PROFILE','LENGTH','QTY'],...data].forEach((r,i)=>{const y=y0-i*rh;k.L(PP(x0),PP(y),PP(x0+tw),PP(y));let x=x0;r.forEach((c,j)=>{k.T(PP(x+1),PP(y-rh*.75),th*.85,c,'TXT');x+=cwid[j]})});const e=y0-(data.length+1)*rh;k.L(PP(x0),PP(e),PP(x0+tw),PP(e));let x=x0;cwid.concat([0]).forEach(c=>{k.L(PP(x),PP(y0),PP(x),PP(e));x+=c})};
  k.T(PP(0),PP(146),th*1.1,'MARK SCHEDULE (QTY = WHOLE STRUCTURE)','TXT');tab(0,142,rows.slice(0,per));if(rows.length>per)tab(176,142,rows.slice(per));
- const nt=['NOTES','1. STEEL GRADE '+V.grade+'. ALL WELDS ARE SHOP FILLET WELDS, SIZES AS SHOWN (END PLATES '+V.wEp+', BASE '+V.wBp+', OTHER '+V.wGn+').','2. BOLTS PER STANDARD '+V.bstd+'; HOLE CLEARANCE '+V.hcl+' (ANCHOR RODS '+V.ahc+'). HOLES DRILLED OR PUNCHED, NO GAS CUTTING.','3. FRAMES BEHIND THE END WALL ARE IDENTICAL TO THE FRAME SHOWN EXCEPT END WALL POSTS, TIE AND BRACING.','4. PURLINS AND SIDE RAILS ARE SHOWN END-ON, LIPS TOWARD THE WEB DIRECTION IN THE MODEL (CHECK).','5. CHECK ALL DIMENSIONS ON SITE BEFORE FABRICATION. ISSUED FOR CHECKING.'];
+ const nt=['NOTES','1. STEEL GRADE '+V.grade+'. ALL WELDS ARE SHOP FILLET WELDS, SIZES AS SHOWN (END PLATES '+V.wEp+', BASE '+V.wBp+', OTHER '+V.wGn+').','2. BOLTS PER STANDARD '+V.bstd+'; HOLE CLEARANCE '+V.hcl+' (ANCHOR RODS '+V.ahc+'). HOLES DRILLED OR PUNCHED, NO GAS CUTTING.','3. FRAMES BEHIND THE END WALL ARE IDENTICAL TO THE FRAME SHOWN EXCEPT END WALL POSTS, TIE AND BRACING.','4. PURLINS AND SIDE RAILS ARE SHOWN END-ON WITH THE WEB AGAINST THE CLEAT. ALL BOLTS AND HOLES ARE SHOWN ON THE MAIN VIEW, NOT IN THE DETAILS.','5. CHECK ALL DIMENSIONS ON SITE BEFORE FABRICATION. ISSUED FOR CHECKING.'];
  nt.forEach((t,i)=>k.T(PP(372),PP(142)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
  return{ents:k.e,N,marks:used.length}}
 
@@ -5306,7 +5445,7 @@ function sideView(V,D){
  const vis=x=>gab?x<=W/2+1:true,zcut=(x,ty)=>!gab&&x>W/2+1&&wallTy.test(ty)?H+40:null;
  const rect=(y0,y1,z0,z1)=>[[y0,z0],[y1,z0],[y1,z1],[y0,z1]],seenA=new Set();
  D.M.forEach(m=>{
-  if(m.ty=='ANCH'){if(!vis(m.a[0]))return;const y=m.a[1],key=rd(y)+'/'+rd(m.a[2]);if(seenA.has(key))return;seenA.add(key);const r=m.s.h/2,nh=.9*m.s.h,af=1.6*m.s.h;
+  if(m.ty=='ANCH'){if(m.hook||!vis(m.a[0]))return;const y=m.a[1],key=rd(y)+'/'+rd(m.a[2]);if(seenA.has(key))return;seenA.add(key);const r=m.s.h/2,nh=.9*m.s.h,af=1.6*m.s.h;
    P(rect(y-r,y+r,0,m.b[2]),'BOLT',1);P([[y-r,m.a[2]],[y-r,0]],'HID',0);P([[y+r,m.a[2]],[y+r,0]],'HID',0);P(rect(y-af/2,y+af/2,0,nh),'BOLT',1);return}
   if(/^(POST|TIE|EBR)$/.test(m.ty)||!(m.len>=1))return;
   const a=m.pa,b=m.pb,mx=(a[0]+b[0])/2;if(!vis(mx))return;
@@ -5381,7 +5520,7 @@ function planView(V,D){
  const outline=(c,h,b,tf,tw,rot)=>{const hh=h/2,bb=b/2,w=tw/2;const q=[[-hh,-bb],[-hh,bb],[-hh+tf,bb],[-hh+tf,w],[hh-tf,w],[hh-tf,bb],[hh,bb],[hh,-bb],[hh-tf,-bb],[hh-tf,-w],[-hh+tf,-w],[-hh+tf,-bb]];return q.map(p=>rot?[c[0]+p[0],c[1]+p[1]]:[c[0]+p[1],c[1]+p[0]])};
  const seenC=new Set();
  D.M.forEach(m=>{
-  if(m.ty=='ANCH'){const k=rd(m.a[0])+'/'+rd(m.a[1]);if(seenC.has(k))return;seenC.add(k);Ci(m.a[1],m.a[0],m.s.h/2,'BOLT','b');if(V.ahc!=null)Ci(m.a[1],m.a[0],(m.s.h+(V.ahc||0))/2,'HOLE','b');return}
+  if(m.ty=='ANCH'){if(m.hook)return;const k=rd(m.a[0])+'/'+rd(m.a[1]);if(seenC.has(k))return;seenC.add(k);Ci(m.a[1],m.a[0],m.s.h/2,'BOLT','b');if(V.ahc!=null)Ci(m.a[1],m.a[0],(m.s.h+(V.ahc||0))/2,'HOLE','b');return}
   if(/^(GIRT|WALL|WBR|EBR)$/.test(m.ty)||!(m.len>=1))return;
   const a=m.pa,b=m.pb,sc=sc3(m),dx=b[0]-a[0],dy=b[1]-a[1],len=m.len,u=m.up,push=(av,v)=>L.push({kind:'m',mark:m.mark,ty:m.ty,pf:m.pf,au:av,av:v});
   if(m.ty=='COL'||m.ty=='POST'){const x=a[0],y=a[1],isC=m.ty=='COL',h=sc.h,bw=sc.b;const alongX=Math.abs(u[0])>.7;
@@ -5438,18 +5577,250 @@ function planView(V,D){
  nt.forEach((t,i)=>k.T(PP(372),PP(214)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
  return{ents:k.e,N,marks:used.length}}
 
-function evCard(V,D){const R={};[['end',endView],['side',sideView],['plan',planView]].forEach(([k,f])=>{try{R[k]=f(V,D)}catch(e){console.error(e)}});if(!R.end&&!R.side)return;
+/* ---- Footings plan shop drawing (DXF): concrete pads and pedestals in plan, line A at the top, typical footing plan and section, schedules ---- */
+function footView(V,D){
+ const F=D.foot||[];if(!F.length)return null;
+ const K0=HG.kit,{W,LT,Y}=D,rd=v=>Math.round(v),f0=F[0],n=F.length,bpOn=V.bpl=='yes',bt=bpOn?V.bpT:0,
+  colM=D.M.find(m=>m.ty=='COL'),col=sec(norm(V.pCol),colM.s),hc=col.h,cb=col.b,isI=s=>/^(IPE|HEA|HEB|UPN)/.test(s),
+  lvl=v=>Math.abs(v)<.5?'0':(v>0?'+':'-')+Math.abs(rd(v)),
+  outline=(c,h,b,tf,tw,rot)=>{const hh=h/2,bb=b/2,w=tw/2;return[[-hh,-bb],[-hh,bb],[-hh+tf,bb],[-hh+tf,w],[hh-tf,w],[hh-tf,bb],[hh,bb],[hh,-bb],[hh-tf,-bb],[hh-tf,-w],[-hh+tf,-w],[-hh+tf,-bb]].map(p=>rot?[c[0]+p[0],c[1]+p[1]]:[c[0]+p[1],c[1]+p[0]])};
+ /* ---- layout in paper mm, model units = paper x N ---- */
+ const EVS=[1,2,2.5,4,5,10,20,25,40,50,75,100,150,200,250,300,400,500],N=EVS.find(s=>(LT+f0.lW)/s<=690&&(W+f0.lL)/s<=165)||500,PP=v=>v*N,th=2.8*N,k=K0(th);
+ const fitDS=(w,h,cw,ch)=>[2,2.5,4,5,6,8,10,12.5,15,20,25,30,40,50,75,100,150,200].find(s=>w/s<=cw&&h/s<=ch)||200;
+ const box=(px,py,w,h,t)=>{k.rect(PP(px),PP(py),PP(px+w),PP(py+h),'BORD');k.T(PP(px+3),PP(py+h-5),th,t,'TXT')};
+ const dhn=(x1,x2,y,off,s)=>{if(s)return k.dh(x1,x2,y,off,s);const yy=y+off,kk=th*.5,g=Math.sign(off);k.L(x1,y+g*2,x1,yy+g*kk,'DIM');k.L(x2,y+g*2,x2,yy+g*kk,'DIM');k.L(x1,yy,x2,yy,'DIM');[x1,x2].forEach(x=>k.L(x-kk/2,yy-kk/2,x+kk/2,yy+kk/2,'DIM'))};
+ const mem=(x,y)=>D.M.find(m=>(m.ty=='COL'||m.ty=='POST')&&Math.abs((m.pa||m.a)[0]-x)<1&&Math.abs((m.pa||m.a)[1]-y)<1);
+ const ANC=D.M.filter(m=>m.ty=='ANCH'&&!m.hook),J=V.bj=='j'&&V.bd;
+ /* ---- main view: u = y along the length to the right, v = x across the span down from line A ---- */
+ const win={x0:-f0.lW/2-PP(46),x1:LT+f0.lW/2+PP(44),z0:-f0.lL/2-PP(14),z1:W+f0.lL/2+PP(20)},Ox=PP(400)-(win.x1-win.x0)/2,Oy=PP(438),
+  X=u=>u-win.x0+Ox,Z=v=>Oy-(v-win.z0),rc=(u0,u1,v0,v1,l)=>k.rect(X(u0),Z(v0),X(u1),Z(v1),l);
+ F.forEach(f=>{const u=f.y,v=f.x;
+  if(f.zl<f.zb-.5)rc(u-f.lW/2,u+f.lW/2,v-f.lL/2,v+f.lL/2,'HID');
+  rc(u-f.fW/2,u+f.fW/2,v-f.fL/2,v+f.fL/2,'OUT');rc(u-f.pW/2,u+f.pW/2,v-f.pL/2,v+f.pL/2,'OUT');
+  if(bpOn)rc(u-V.bpW/2,u+V.bpW/2,v-V.bpB/2,v+V.bpB/2,'PLATE');
+  const m=mem(v,u),sc=m?sec(m.pf,m.s):col,alongX=m?Math.abs(m.up[0])>.7:true;
+  if(isI(m?m.pf:norm(V.pCol)))k.P(outline([u,v],sc.h,sc.b,sc.tf,sc.tw,!alongX).map(p=>[X(p[0]),Z(p[1])]),'OUT',1);
+  else rc(u-(alongX?sc.b:sc.h)/2,u+(alongX?sc.b:sc.h)/2,v-(alongX?sc.h:sc.b)/2,v+(alongX?sc.h:sc.b)/2,'OUT');
+  k.L(X(u-f.fW/2-200),Z(v),X(u+f.fW/2+200),Z(v),'CEN');k.L(X(u),Z(v-f.fL/2-200),X(u),Z(v+f.fL/2+200),'CEN');
+  k.T(X(u+f.fW/2)+th*.6,Z(v)-th*.35,th,f.mark,'TXT')});
+ ANC.forEach(m=>{k.C(X(m.a[1]),Z(m.a[0]),m.s.h/2,'BOLT')});
+ /* frame line bubbles at the top, line A and B bubbles at the left */
+ const gy=Z(win.z0)-th*0.4;Y.forEach((y,j)=>{k.L(X(y),gy-th*1.4,X(y),Z(W+f0.lL/2+PP(2)),'CEN');k.C(X(y),gy,th*1.4,'DIM');const s=String(j+1);k.T(X(y)-s.length*th*.3,gy-th*.35,th,s,'DIM')});
+ [[0,'A'],[W,'B']].forEach(([v,s])=>{const bx=X(win.x0)+PP(5);k.L(bx+th*1.4,Z(v),X(LT+f0.lW/2+PP(2)),Z(v),'CEN');k.C(bx,Z(v),th*1.4,'DIM');k.T(bx-th*.4,Z(v)-th*.35,th,s,'DIM')});
+ /* bay dimensions along the bottom */
+ const bz=Z(win.z1)+th*2,nb=Y.length-1,eq=Y.slice(1).every((y,i)=>Math.abs(y-Y[i]-(Y[1]-Y[0]))<1);
+ for(let j=0;j<nb;j++){const w=Y[j+1]-Y[j],s=String(rd(w));dhn(X(Y[j]),X(Y[j+1]),bz,-th*1.5,w>=s.length*th*.75?s:'')}
+ if(nb>0)k.dh(X(0),X(LT),bz,-th*5.5,'OVERALL '+rd(LT)+(eq&&nb>1?'  =  '+nb+' x '+rd(Y[1]):'  ('+nb+' BAYS)')+'  FRAME CENTRES');
+ {const xs=[...new Set(F.map(f=>rd(f.x)))].sort((a,b)=>a-b),xl=X(-f0.lW/2);
+  if(xs.length>2)for(let i=0;i+1<xs.length;i++)k.dv(Z(xs[i+1]),Z(xs[i]),xl,-PP(10),String(xs[i+1]-xs[i]));
+  k.dv(Z(W),Z(0),xl,-PP(24),'SPAN '+rd(W))}
+ k.T(Ox,PP(455),th*1.3,'FOOTINGS PLAN - CONCRETE PADS AND PEDESTALS, LOOKING DOWN, LINE A AT THE TOP','TXT');
+ k.T(Ox,PP(455)-th*1.8,th,'SCALE 1:'+N+'   LEVEL 0 = TOP OF BASE PLATE   ALL DIMENSIONS AND LEVELS IN MM','TXT');
+ k.T(Ox,PP(455)-th*3.4,th*.9,n+' FOOTINGS '+f0.mark+' TO '+F[n-1].mark+'   PAD '+f0.fL+' x '+f0.fW+' x '+V.cfT+'   PEDESTAL '+f0.pL+' x '+f0.pW+'   BLINDING DASHED   COLUMN AND POST OUTLINES SHOWN ON THE PEDESTALS','TXT');
+ /* pads that touch or overlap */
+ let clash=0;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const p=F[a],q=F[b];if(Math.abs(p.x-q.x)<(p.fL+q.fL)/2-.5&&Math.abs(p.y-q.y)<(p.fW+q.fW)/2-.5)clash++}
+ /* ---- detail 1: typical footing in plan ---- */
+ {const bx=372,by=12,bw=205,bh=150;box(bx,by,bw,bh,'DETAIL 1 - TYPICAL FOOTING, PLAN');
+  const wu=f0.lW+300,wv=f0.lL+300,ds=fitDS(wu,wv,bw-52,bh-48),fq=N/ds,ox=PP(bx+bw/2),oy=PP(by+(bh-8)/2),Xd=u=>ox+u*fq,Zd=v=>oy-v*fq,rd2=(u0,u1,v0,v1,l)=>k.rect(Xd(u0),Zd(v0),Xd(u1),Zd(v1),l);
+  if(f0.zl<f0.zb-.5)rd2(-f0.lW/2,f0.lW/2,-f0.lL/2,f0.lL/2,'HID');
+  rd2(-f0.fW/2,f0.fW/2,-f0.fL/2,f0.fL/2,'OUT');rd2(-f0.pW/2,f0.pW/2,-f0.pL/2,f0.pL/2,'OUT');
+  if(bpOn)rd2(-V.bpW/2,V.bpW/2,-V.bpB/2,V.bpB/2,'PLATE');
+  if(isI(norm(V.pCol)))k.P(outline([0,0],hc,cb,col.tf,col.tw).map(p=>[Xd(p[0]),Zd(p[1])]),'OUT',1);else rd2(-cb/2,cb/2,-hc/2,hc/2,'OUT');
+  if(bpOn&&V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4);[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([i,j])=>{k.C(Xd(j*dy),Zd(i*dx),V.bd/2*fq,'BOLT');if(J)k.C(Xd(j*dy),Zd(i*dx-Math.sign(i)*2*V.bjr),V.bd/2*fq,'HID')})}
+  k.L(Xd(-f0.fW/2-150),Zd(0),Xd(f0.fW/2+150),Zd(0),'CEN');k.L(Xd(0),Zd(-f0.fL/2-150),Xd(0),Zd(f0.fL/2+150),'CEN');
+  const top=Zd(-f0.fL/2),bot=Zd(f0.fL/2);
+  k.dh(Xd(-f0.fW/2),Xd(f0.fW/2),top,th*1.6,'PAD '+f0.fW);
+  k.dh(Xd(-f0.pW/2),Xd(f0.pW/2),Zd(f0.pL/2),-((Zd(f0.pL/2)-bot)+th*1.8),'PEDESTAL '+f0.pW);
+  k.dv(Zd(-f0.fL/2),Zd(f0.fL/2),Xd(f0.fW/2),th*1.8,'PAD '+f0.fL);
+  k.dv(Zd(-f0.pL/2),Zd(f0.pL/2),Xd(-f0.pW/2),-((Xd(-f0.pW/2)-Xd(-f0.fW/2))+th*1.8),'PED '+f0.pL);
+  k.T(PP(bx+3),PP(by+14),th*.9,'X ACROSS THE SPAN (DOWN), Y ALONG THE LENGTH (RIGHT)','TXT');
+  if(bpOn&&V.bd)k.T(PP(bx+3),PP(by+9.5),th*.9,'M'+V.bd+(J?' J BOLTS, 4 PER BASE, HOOK TAILS DASHED, TURNED IN ALONG X':' ANCHOR RODS, 4 PER BASE')+', ON THE BASE PLATE SETTING OUT','TXT');
+  k.T(PP(bx+3),PP(by+5),th,'SCALE 1:'+ds,'TXT')}
+ /* ---- detail 2: typical footing, section across the span ---- */
+ {const bx=585,by=12,bw=210,bh=150;box(bx,by,bw,bh,'DETAIL 2 - TYPICAL FOOTING, SECTION');
+  const zTop=300,zBot=f0.zl<f0.zb-.5?f0.zl:f0.zb,ds=fitDS(f0.lL+260,zTop-zBot+420,112,bh-54),fq=N/ds,cx=PP(bx+10+56),Yt=PP(by+bh-21),Xs=x=>cx+x*fq,Zs=z=>Yt-(zTop-z)*fq,r2=(x0,x1,z0,z1,l)=>k.rect(Xs(x0),Zs(z0),Xs(x1),Zs(z1),l);
+  if(f0.zl<f0.zb-.5)r2(-f0.lL/2,f0.lL/2,f0.zl,f0.zb,'HID');
+  r2(-f0.fL/2,f0.fL/2,f0.zb,f0.zp,'OUT');r2(-f0.pL/2,f0.pL/2,f0.zp,f0.zt,'OUT');
+  if(V.cgt>0)r2(-f0.pL/2,f0.pL/2,f0.zt,f0.pb,'OUT');
+  if(bpOn)r2(-V.bpB/2,V.bpB/2,-V.bpT,0,'PLATE');
+  k.L(Xs(-hc/2),Zs(0),Xs(-hc/2),Zs(zTop-40),'OUT');k.L(Xs(hc/2),Zs(0),Xs(hc/2),Zs(zTop-40),'OUT');
+  k.L(Xs(-hc/2),Zs(zTop-40),Xs(-hc/6),Zs(zTop-15),'OUT');k.L(Xs(-hc/6),Zs(zTop-15),Xs(hc/6),Zs(zTop-65),'OUT');k.L(Xs(hc/6),Zs(zTop-65),Xs(hc/2),Zs(zTop-40),'OUT');
+  if(bpOn&&V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4),r=V.bd/2,nh=.9*V.bd,af=1.6*V.bd;
+   [-dx,dx].forEach(x=>{const sg=-Math.sign(x);
+    if(J){const R=V.bjr,zc=-V.bpT-400+r+R,cxm=x+sg*R,tx=x+sg*2*R,T=V.bjt;
+     k.L(Xs(x-r),Zs(zc),Xs(x-r),Zs(80),'BOLT');k.L(Xs(x+r),Zs(zc),Xs(x+r),Zs(80),'BOLT');
+     k.A(Xs(cxm),Zs(zc),(R+r)*fq,180,360,'BOLT');k.A(Xs(cxm),Zs(zc),Math.max(R-r,0)*fq,180,360,'BOLT');
+     k.L(Xs(tx-r),Zs(zc),Xs(tx-r),Zs(zc+T),'BOLT');k.L(Xs(tx+r),Zs(zc),Xs(tx+r),Zs(zc+T),'BOLT');k.L(Xs(tx-r),Zs(zc+T),Xs(tx+r),Zs(zc+T),'BOLT')}
+    else{k.L(Xs(x-r),Zs(-V.bpT-400),Xs(x-r),Zs(80),'BOLT');k.L(Xs(x+r),Zs(-V.bpT-400),Xs(x+r),Zs(80),'BOLT');k.L(Xs(x-r),Zs(-V.bpT-400),Xs(x+r),Zs(-V.bpT-400),'BOLT')}
+    k.rect(Xs(x-af/2),Zs(V.bd*.2),Xs(x+af/2),Zs(V.bd*.2+nh),'BOLT')});
+   if(J)k.T(Xs(dx-2*V.bjr)-th*3,Zs(-V.bpT-400)-th*1.6,th*.8,'J BOLT R='+V.bjr+' TAIL '+V.bjt,'TXT')}
+  k.L(Xs(-f0.fL/2-100),Zs(0),Xs(f0.fL/2+100),Zs(0),'CEN');
+  /* dimensions */
+  const below=Zs(f0.zb)-Zs(zBot);
+  k.dh(Xs(-f0.fL/2),Xs(f0.fL/2),Zs(f0.zb),-(below+th*1.8),'PAD '+f0.fL);
+  if(f0.zl<f0.zb-.5)k.dh(Xs(-f0.lL/2),Xs(f0.lL/2),Zs(f0.zl),-th*4.4,'BLINDING '+f0.lL);
+  k.dh(Xs(-f0.pL/2),Xs(f0.pL/2),Zs(f0.zt),(Zs(zTop)-Zs(f0.zt))+th*2,'PEDESTAL '+f0.pL);
+  k.dv(Zs(f0.zp),Zs(f0.zb),Xs(-f0.fL/2),-th*1.8,'T '+V.cfT);
+  k.dv(Zs(f0.zt),Zs(f0.zp),Xs(-f0.pL/2),-th*1.8,'H '+V.cpH);
+  /* level list at the right */
+  const lv=[[0,bpOn?'TOP OF BASE PLATE (DATUM)':'DATUM'],[f0.zt,'TOP OF PEDESTAL'],[f0.zp,'TOP OF PAD'],[f0.zb,'UNDERSIDE OF PAD']];if(f0.zl<f0.zb-.5)lv.push([f0.zl,'UNDERSIDE OF BLINDING']);
+  const seen=new Set(),L2=lv.filter(a=>{const key=rd(a[0]);if(seen.has(key)&&key!=0)return false;seen.add(key);return true}),tx=PP(bx+126);let last=1e12;
+  L2.forEach(([z,s],i)=>{const edge=z==0?(bpOn?V.bpB/2:f0.pL/2):z>=f0.zt-.5?f0.pL/2:z>=f0.zp-.5?f0.fL/2:f0.zb==z?f0.fL/2:f0.lL/2,y=Zs(z),ty=Math.min(y,last-th*1.6);last=ty;
+   k.L(Xs(edge),y,tx-th*.3,y,'CEN');if(Math.abs(ty-y)>.1)k.L(tx-th*.3,y,tx,ty+th*.35,'DIM');k.T(tx,ty,th*.9,lvl(z)+' '+s,'TXT')});
+  k.T(PP(bx+3),PP(by+9.5),th*.9,'GROUT '+V.cgt+' NON-SHRINK UNDER THE BASE PLATE','TXT');
+  k.T(PP(bx+3),PP(by+5),th,'SCALE 1:'+ds+'   REINFORCEMENT NOT SHOWN','TXT')}
+ /* ---- schedules and notes (bottom left) ---- */
+ const rh=4.6,tab=(x0,y0,cw,head,data)=>{const tw=cw.reduce((a,b)=>a+b,0);[head,...data].forEach((r,i)=>{const y=y0-i*rh;k.L(PP(x0),PP(y),PP(x0+tw),PP(y));let x=x0;r.forEach((c,j)=>{k.T(PP(x+1),PP(y-rh*.75),th*.85,c,'TXT');x+=cw[j]})});const e=y0-(data.length+1)*rh;k.L(PP(x0),PP(e),PP(x0+tw),PP(e));let x=x0;cw.concat([0]).forEach(c=>{k.L(PP(x),PP(y0),PP(x),PP(e));x+=c});return e};
+ const bl=f0.zl<f0.zb-.5,m3=(a,b,c)=>a*b*c/1e9,pad=m3(f0.fL,f0.fW,V.cfT)*n,ped=m3(f0.pL,f0.pW,V.cpH)*n,gr=m3(f0.pL,f0.pW,V.cgt)*n,bln=bl?m3(f0.lL,f0.lW,V.cbl)*n:0;
+ const t1=[['PAD',f0.fL+' x '+f0.fW+' x '+V.cfT,lvl(f0.zp),lvl(f0.zb),String(n)],['PEDESTAL',f0.pL+' x '+f0.pW+' x '+V.cpH,lvl(f0.zt),lvl(f0.zp),String(n)],['GROUT',f0.pL+' x '+f0.pW+' x '+V.cgt,lvl(f0.pb),lvl(f0.zt),String(n)]];
+ if(bl)t1.push(['BLINDING',f0.lL+' x '+f0.lW+' x '+V.cbl,lvl(f0.zb),lvl(f0.zl),String(n)]);
+ k.T(PP(0),PP(218),th*1.1,'FOOTING SCHEDULE (ALL FOOTINGS IDENTICAL, QTY = WHOLE STRUCTURE)','TXT');
+ const e1=tab(0,214,[24,60,28,28,12],['ITEM','SIZE L x W x T','TOP LEVEL','BOTTOM','QTY'],t1);
+ k.T(PP(0),PP(e1-4),th*.85,'CONCRETE '+(V.cgrade||'')+': PADS AND PEDESTALS '+(pad+ped).toFixed(2)+' M3, BLINDING '+bln.toFixed(2)+' M3, GROUT '+gr.toFixed(2)+' M3','TXT');
+ k.T(PP(0),PP(e1-8.5),th*.85,'REINFORCEMENT ALLOWANCE '+V.crb+' KG/M3 FOR THE ESTIMATE ONLY: BARS ARE NOT SHOWN','TXT');
+ const gl=F.map(f=>{const line=Math.abs(f.x)<1?'A':Math.abs(f.x-W)<1?'B':'P',j=Y.findIndex(y=>Math.abs(y-f.y)<1)+1;let s=line+'-'+j;if(line=='P'){const pi=F.filter(q=>Math.abs(q.y-f.y)<1&&q.x>1&&q.x<W-1&&q.x<=f.x).length;s='P'+pi+'-'+j}return[f.mark,s,String(rd(f.x)),String(rd(f.y))]});
+ const cols=Math.max(2,Math.min(4,Math.ceil(n/20))),per=Math.ceil(n/cols),cw2=[12,22,22,22],y2=e1-22;
+ k.T(PP(0),PP(y2+4),th*1.1,'SETTING OUT (X FROM LINE A ACROSS THE SPAN, Y FROM FRAME 1 ALONG THE LENGTH, TO THE FOOTING CENTRE)','TXT');
+ for(let c=0;c<cols;c++){const part=gl.slice(c*per,(c+1)*per);if(part.length)tab(c*88,y2,cw2,['MARK','GRID','X','Y'],part)}
+ const nt=['NOTES','1. LEVEL 0 IS THE TOP OF THE BASE PLATE. FIX THE FOOTING LEVELS TO THE SURVEYED STEEL DATUM AND THE FINISHED GROUND LEVEL ON SITE.','2. FOOTINGS ARE CENTRED ON THE COLUMNS AND END WALL POSTS. GRID A AND B AND FRAME LINES 1 TO '+Y.length+' ARE AT THE COLUMN CENTRES.','3. CONCRETE '+(V.cgrade||'')+'. BLINDING PROJECTS 100 EACH SIDE OF THE PAD. NON-SHRINK GROUT UNDER EVERY BASE PLATE.','4. PAD SIZES ARE THE VALUES ENTERED FOR THIS MODEL. BEARING PRESSURE, UPLIFT, SLIDING, REINFORCEMENT AND DEPTH ARE NOT CHECKED HERE: CONFIRM WITH THE SOIL REPORT AND THE STRUCTURAL ENGINEER.',clash?'5. '+clash+' PAIR(S) OF PADS OVERLAP IN PLAN: COMBINE THEM OR REDUCE THE PAD SIZE BEFORE ISSUE.':'5. CHECK ALL DIMENSIONS ON SITE BEFORE CASTING. ISSUED FOR CHECKING.'];
+ nt.forEach((t,i)=>k.T(PP(372),PP(214)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
+ return{ents:k.e,N,n,clash}}
+
+/* ---- Purlin plan shop drawing (DXF): roof purlin layout looking down, line spacing, cleats, purlin schedule, slope developed view, purlin section ---- */
+function purView(V,D){
+ const P=D.M.filter(m=>m.ty=='PUR');if(!P.length)return null;
+ const K0=HG.kit,{W,LT,Y}=D,gab=V.roof=='gable',rd=v=>Math.round(v),th_=V.slope*Math.PI/180,cs=Math.cos(th_),
+  col=sec(norm(V.pCol),D.M.find(m=>m.ty=='COL').s),hc=col.h,cb=col.b,pur=sec(norm(V.pPur),V.S.pPur),run=(gab?W/2:W)/cs,nf=Y.length,
+  isI=s=>/^(IPE|HEA|HEB|UPN)/.test(s);
+ const EVS=[1,2,2.5,4,5,10,20,25,40,50,75,100,150,200,250,300,400,500],N=EVS.find(s=>(LT+hc)/s<=690&&(W+hc)/s<=165)||500,PP=v=>v*N,th=2.8*N,k=K0(th);
+ const fitDS=(w,h,cw,ch)=>[2,2.5,4,5,6,8,10,12.5,15,20,25,30,40,50,75,100,150,200].find(s=>w/s<=cw&&h/s<=ch)||200;
+ const box=(px,py,w,h,t)=>{k.rect(PP(px),PP(py),PP(px+w),PP(py+h),'BORD');k.T(PP(px+3),PP(py+h-5),th,t,'TXT')};
+ const dhn=(x1,x2,y,off,s)=>{if(s)return k.dh(x1,x2,y,off,s);const yy=y+off,kk=th*.5,g=Math.sign(off);k.L(x1,y+g*2,x1,yy+g*kk,'DIM');k.L(x2,y+g*2,x2,yy+g*kk,'DIM');k.L(x1,yy,x2,yy,'DIM');[x1,x2].forEach(x=>k.L(x-kk/2,yy-kk/2,x+kk/2,yy+kk/2,'DIM'))};
+ /* purlin lines: one per distinct plan x, taken from the first bay */
+ const lines=[...new Map(P.filter(m=>Math.abs((m.pa||m.a)[1]-(m.pb||m.b)[1])>1).map(m=>[rd((m.pa||m.a)[0]),m])).entries()].sort((a,b)=>a[0]-b[0]).map(([x,m],i)=>({x,z:(m.pa||m.a)[2],i}));
+ const nl=lines.length,per=gab?nl/2:nl,s1=lines.slice(0,per);
+ const win={x0:-hc/2-PP(46),x1:LT+hc/2+PP(60),z0:-hc/2-PP(14),z1:W+hc/2+PP(20)},Ox=PP(400)-(win.x1-win.x0)/2,Oy=PP(438),
+  X=u=>u-win.x0+Ox,Z=v=>Oy-(v-win.z0),rc=(u0,u1,v0,v1,l)=>k.rect(X(u0),Z(v0),X(u1),Z(v1),l);
+ /* frames below the roof: columns and rafters dashed */
+ D.M.forEach(m=>{if(m.ty=='COL'){const a=m.pa||m.a,sc=sec(m.pf,m.s),alongX=Math.abs(m.up[0])>.7,u=a[1],v=a[0],du=(alongX?sc.b:sc.h)/2,dv=(alongX?sc.h:sc.b)/2;rc(u-du,u+du,v-dv,v+dv,'HID')}
+  else if(m.ty=='RAF'){const a=m.pa||m.a,b=m.pb||m.b,sc=sec(m.pf,m.s);rc(a[1]-sc.b/2,a[1]+sc.b/2,Math.min(a[0],b[0]),Math.max(a[0],b[0]),'HID')}
+  else if(m.ty=='EAVE'||m.ty=='RIDGE'){const a=m.pa||m.a,b=m.pb||m.b,sc=sec(m.pf,m.s);if(Math.abs(a[1]-b[1])>1)rc(Math.min(a[1],b[1]),Math.max(a[1],b[1]),a[0]-sc.b/2,a[0]+sc.b/2,'HID')}});
+ /* purlin pieces */
+ const mk=new Map();
+ P.forEach(m=>{const a=m.pa||m.a,b=m.pb||m.b;if(Math.abs(a[1]-b[1])<=1)return;const sc=sec(m.pf,m.s),u=m.up,ex=sc.h*Math.abs(u[0])+(sc.b||sc.h)*Math.abs(u[2]),v=a[0],y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);
+  rc(y0,y1,v-ex/2,v+ex/2,'OUT');const key=rd(v);if(!mk.has(key))mk.set(key,[]);mk.get(key).push({y0,y1,mark:m.mark})});
+ /* cleats at every frame crossing */
+ if(V.cCl=='yes'&&V.clW>0)lines.forEach(l=>Y.forEach((y,j)=>{const yc=y+(j==0?V.clW/2:j==nf-1?-V.clW/2:0)*(V.povh<60?1:0);rc(yc-V.clW/2,yc+V.clW/2,l.x-pur.b/4,l.x+pur.b/4,'PLATE')}));
+ /* roof bracing: the centre plate (BCP) of every X with its bolt holes, and the brace arms as centrelines */
+ const bcp=D.plates.filter(p=>p.ty=='BCP'&&Math.abs(plateSize(p.pts).n[2])>.5),bcpB=D.bolts.filter(g=>g.a<0&&bcp.includes(D.plates[-g.a-1])),
+  bcpPlan=q=>[X(q[1]),Z(q[0])];
+ if(bcp.length){
+  D.M.forEach(m=>{if(m.ty!='RBR')return;const a=m.pa||m.a,b=m.pb||m.b;k.L(X(a[1]),Z(a[0]),X(b[1]),Z(b[0]),'FLG')});
+  bcp.forEach(p=>{k.P(p.pts.map(bcpPlan),'PLATE',1);
+   const c=p.pts.reduce((a,q)=>[a[0]+q[0]/p.pts.length,a[1]+q[1]/p.pts.length,0],[0,0,0]);k.T(X(c[1])+th*.6,Z(c[0])-th*1.6,th*.75,p.mark,'TXT')});
+  bcpB.forEach(g=>g.pts.forEach(([u,v])=>{const c=[0,1,2].map(i=>g.o[i]+g.ax[i]*u+g.ay[i]*v),r=Math.max(g.d/2,th*.12);k.C(X(c[1]),Z(c[0]),(g.d+g.tol)/2,'HOLE');k.C(X(c[1]),Z(c[0]),r,'BOLT')}))}
+ /* line tags and marks */
+ lines.forEach((l,i)=>{const tag=gab&&i>=per?'L'+(i+1-per)+'B':'L'+(i+1)+(gab?'A':''),pcs=mk.get(l.x)||[],ms=[...new Set(pcs.map(q=>q.mark))];
+  k.T(X(LT+hc/2)+PP(3),Z(l.x)-th*.35,th*.85,tag+'  '+ms.join('/'),'TXT');
+  if(pcs.length){const q=pcs.slice().sort((a,b)=>a.y0-b.y0)[0];k.T(X((q.y0+q.y1)/2)-th*.8,Z(l.x)+th*.45,th*.8,q.mark,'TXT');const e=pcs.slice().sort((a,b)=>b.y1-a.y1)[0];if(e!==q&&e.mark!=q.mark)k.T(X((e.y0+e.y1)/2)-th*.8,Z(l.x)+th*.45,th*.8,e.mark,'TXT')}});
+ /* grid bubbles */
+ const gy=Z(win.z0)-th*0.4;Y.forEach((y,j)=>{k.L(X(y),gy-th*1.4,X(y),Z(W+hc/2+PP(2)),'CEN');k.C(X(y),gy,th*1.4,'DIM');const s=String(j+1);k.T(X(y)-s.length*th*.3,gy-th*.35,th,s,'DIM')});
+ [[0,'A'],[W,'B']].forEach(([v,s])=>{const bx=X(win.x0)+PP(5);k.L(bx+th*1.4,Z(v),X(LT+hc/2+PP(2)),Z(v),'CEN');k.C(bx,Z(v),th*1.4,'DIM');k.T(bx-th*.4,Z(v)-th*.35,th,s,'DIM')});
+ if(gab){k.L(X(win.x0)+PP(8),Z(W/2),X(LT+hc/2+PP(2)),Z(W/2),'CEN');k.T(X(LT+hc/2)+PP(22),Z(W/2)-th*.35,th*.8,'RIDGE','TXT')}
+ /* bay dims */
+ const bz=Z(win.z1)+th*2,nb=nf-1,eq=Y.slice(1).every((y,i)=>Math.abs(y-Y[i]-(Y[1]-Y[0]))<1);
+ for(let j=0;j<nb;j++){const w=Y[j+1]-Y[j],s=String(rd(w));dhn(X(Y[j]),X(Y[j+1]),bz,-th*1.5,w>=s.length*th*.75?s:'')}
+ if(nb>0)k.dh(X(0),X(LT),bz,-th*5.5,'OVERALL '+rd(LT)+(eq&&nb>1?'  =  '+nb+' x '+rd(Y[1]):'  ('+nb+' BAYS)')+'  FRAME CENTRES');
+ /* purlin spacing chain (plan projection) down the left side */
+ {const xs=[0,...lines.map(l=>l.x),...(gab?[W/2]:[]),W].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>1),xl=X(-hc/2);
+  for(let i=0;i+1<xs.length;i++){const d=rd(xs[i+1]-xs[i]);k.dv(Z(xs[i+1]),Z(xs[i]),xl,-PP(10),String(d))}
+  k.dv(Z(W),Z(0),xl,-PP(24),'SPAN '+rd(W))}
+ k.T(Ox,PP(455),th*1.3,'PURLIN PLAN - ROOF PURLINS, LOOKING DOWN, LINE A AT THE TOP','TXT');
+ k.T(Ox,PP(455)-th*1.8,th,'SCALE 1:'+N+'   '+V.pPur+' PURLINS ON THE RAFTER TOP FLANGE   ALL DIMENSIONS IN MM','TXT');
+ k.T(Ox,PP(455)-th*3.4,th*.9,D.np+' PURLIN LINES, '+(gab?per+' PER SLOPE (A = LEFT SLOPE, B = RIGHT SLOPE)':'ALL ON THE ONE SLOPE')+', '+rd(D.psAct)+' APART ALONG THE SLOPE, '+(nf-1)+' PIECES PER LINE   PLAN DIMENSIONS ARE PROJECTED, SLOPE LENGTHS ARE IN DETAIL 1','TXT');
+ /* ---- detail 1: developed slope with true purlin spacing ---- */
+ {const bx=372,by=12,bw=205,bh=150;box(bx,by,bw,bh,'DETAIL 1 - ROOF SLOPE DEVELOPED, TRUE SPACING');
+  const ds=fitDS(run+500,500,bw-24,60),fq=N/ds,ox=PP(bx+12)+250*fq,oy=PP(by+80),Xd=s=>ox+s*fq,Zd=h=>oy+h*fq;
+  k.L(Xd(0),Zd(0),Xd(run),Zd(0),'OUT');k.L(Xd(0),Zd(-150),Xd(0),Zd(150),'CEN');k.T(Xd(0)-th*1.2,Zd(pur.h)+th*3,th*.8,'COL CL','TXT');
+  if(gab){k.L(Xd(run),Zd(-150),Xd(run),Zd(150),'CEN');k.T(Xd(run)-th*1.5,Zd(pur.h)+th*3,th*.8,'RIDGE','TXT')}
+  const a=V.peave,b=run-V.pridge,nn=Math.max(1,Math.ceil((b-a)/V.psp-1e-9)),sp=(b-a)/nn,pos=[];for(let i=0;i<=nn;i++)pos.push(a+i*sp);
+  pos.forEach((s,i)=>{k.rect(Xd(s-pur.b/2),Zd(0),Xd(s+pur.b/2),Zd(pur.h),'OUT');const t='L'+(i+1);k.T(Xd(s)-t.length*th*.3,Zd(pur.h)+th*.6,th*.8,t,'TXT')});
+  const all=[0,...pos,run];for(let i=0;i+1<all.length;i++){const w=all[i+1]-all[i],sx=String(rd(w)),ww=w*fq;dhn(Xd(all[i]),Xd(all[i+1]),Zd(0),-th*(i%2?3.4:1.8),ww>=sx.length*th*.7?sx:'')}
+  k.dh(Xd(0),Xd(run),Zd(0),-th*5.8,'RUN ALONG THE SLOPE '+rd(run)+' = FIRST '+V.peave+' + '+nn+' x '+rd(sp)+' + LAST '+V.pridge);
+  k.T(PP(bx+3),PP(by+14),th*.9,'MAX SPACING '+V.psp+'   ACTUAL '+rd(sp)+'   ROOF SLOPE '+V.slope+' DEG','TXT');
+  k.T(PP(bx+3),PP(by+9.5),th*.9,'SECTION ON '+V.pPur+' SHOWN TO SCALE, '+(gab?'EACH':'THE')+' SLOPE','TXT');
+  k.T(PP(bx+3),PP(by+5),th,'SCALE 1:'+ds,'TXT')}
+ /* ---- detail 2: purlin section and cleat ---- */
+ {const bx=585,by=12,bw=210,bh=150;box(bx,by,bw,bh,'DETAIL 2 - PURLIN SECTION AND CLEAT');
+  const cm=norm(V.pPur).match(/^C(\d+)X(\d+)X(\d+)X(\d+(?:\.\d+)?)$/),h=pur.h,b=pur.b,l=cm?+cm[3]:0,t=cm?+cm[4]:pur.tw,ct=V.cCl=='yes'?V.clT:0,
+   ds=fitDS(b+ct+160,h+160,bw-70,bh-56),fq=N/ds,ox=PP(bx+20)+(ct+60)*fq,oy=PP(by+bh-26)-(h+40)*fq,Xd=x=>ox+x*fq,Zd=z=>oy+z*fq;
+  const pts=cm?[[0,0],[b,0],[b,l],[b-t,l],[b-t,t],[t,t],[t,h-t],[b-t,h-t],[b-t,h-l],[b,h-l],[b,h],[0,h]]:[[0,0],[b,0],[b,h],[0,h]];
+  k.P(pts.map(p=>[Xd(p[0]),Zd(p[1])]),'OUT',1);
+  if(ct){const ch=Math.round(h*.8),z0=(h-ch)/2;k.rect(Xd(-ct),Zd(z0),Xd(0),Zd(z0+ch),'PLATE');
+   const e=V.clW/2-35,bz=[h/2];k.L(Xd(-ct-30),Zd(h/2),Xd(t+30),Zd(h/2),'CEN');k.C(Xd(-ct/2-0),Zd(h/2),V.dCl/2*fq,'BOLT')}
+  k.dh(Xd(0),Xd(b),Zd(0),-th*1.8,'FLANGE '+b);k.dv(Zd(0),Zd(h),Xd(b),th*1.8,'DEPTH '+h);
+  if(cm){k.dv(Zd(0),Zd(l),Xd(0),-th*1.8-(ct?ct*fq:0),'LIP '+l);k.T(Xd(b)+th*2.5,Zd(h/2)+th*2,th*.9,'T = '+t,'TXT')}
+  k.T(PP(bx+3),PP(by+14),th*.9,V.pPur+', WEB TOWARDS THE CLEAT, SITS ON THE RAFTER TOP FLANGE','TXT');
+  k.T(PP(bx+3),PP(by+9.5),th*.9,ct?'CLEAT PL '+ct+' x '+V.clW+', BOLT M'+V.dCl+' ('+(V.cBo=='yes'?'HOLES '+(V.dCl+V.hcl):'NOT MODELLED')+')':'NO CLEATS SELECTED','TXT');
+  k.T(PP(bx+3),PP(by+5),th,'SCALE 1:'+ds,'TXT')}
+ /* ---- schedules and notes ---- */
+ const rh=4.6,tab=(x0,y0,cw,head,data)=>{const tw=cw.reduce((a,b)=>a+b,0);[head,...data].forEach((r,i)=>{const y=y0-i*rh;k.L(PP(x0),PP(y),PP(x0+tw),PP(y));let x=x0;r.forEach((c,j)=>{k.T(PP(x+1),PP(y-rh*.75),th*.85,c,'TXT');x+=cw[j]})});const e=y0-(data.length+1)*rh;k.L(PP(x0),PP(e),PP(x0+tw),PP(e));let x=x0;cw.concat([0]).forEach(c=>{k.L(PP(x),PP(y0),PP(x),PP(e));x+=c});return e};
+ const bcpM=new Set(bcp.map(p=>p.mark)),ms=D.rows.filter(r=>r.ty=='PUR'||(r.ty=='CLT'&&V.cCl=='yes')||(r.ty=='BCP'&&bcpM.has(r.mark))).map(r=>[r.mark,TY[r.ty]?TY[r.ty][1]:r.ty,r.pf,String(rd(r.len)),String(r.qty)]);
+ k.T(PP(0),PP(218),th*1.1,'PURLIN, CLEAT AND BRACING CENTRE PLATE MARKS (QTY = WHOLE STRUCTURE)','TXT');
+ const e1=tab(0,214,[22,50,56,22,12],['MARK','DESCRIPTION','PROFILE','LENGTH','QTY'],ms);
+ const a0=V.peave,rows=s1.map((l,i)=>[ 'L'+(i+1)+(gab?'A':''),String(rd(a0+i*D.psAct)),String(l.x),String(rd(l.z))]);
+ const y2=e1-9;k.T(PP(0),PP(y2+4),th*1.1,'PURLIN LINES'+(gab?' (SLOPE B IS THE MIRROR IMAGE: X = '+rd(W)+' - X)':''),'TXT');
+ const cols=Math.max(2,Math.min(4,Math.ceil(rows.length/18))),pc=Math.ceil(rows.length/cols);
+ for(let c=0;c<cols;c++){const part=rows.slice(c*pc,(c+1)*pc);if(part.length)tab(c*88,y2,[14,26,24,24],['LINE','ON SLOPE','X','Z'],part)}
+ k.T(PP(0),PP(y2-(pc+1)*rh-4),th*.85,'ON SLOPE = FROM THE COLUMN CENTRE ALONG THE ROOF. X = FROM LINE A. Z = PURLIN CENTRE ABOVE THE TOP OF THE BASE PLATE.','TXT');
+ /* ---- detail 3: bracing centre plate in plan, with the brace arms, bolts and callouts ---- */
+ let d3ok=false;
+ if(bcp.length){const y3=y2-(pc+1)*rh-10,bh=Math.min(150,y3-12),bx=0,by=12,bw=205;
+  if(bh>=95){d3ok=true;const pi=D.plates.indexOf(bcp[0]),pl=bcp[0],nP=bcp.filter(q=>q.mark==pl.mark).length,gs=bcpB.filter(g=>g.a==-(pi+1)),
+    pp=pl.pts.map(bcpPlan0=>[bcpPlan0[1],bcpPlan0[0]]),uc=pp.reduce((a,q)=>a+q[0],0)/pp.length,vc=pp.reduce((a,q)=>a+q[1],0)/pp.length,
+    Rp=Math.max(...pp.map(q=>Math.hypot(q[0]-uc,q[1]-vc))),Lc=Rp+260,
+    ds=fitDS(2*Lc,2*Lc*.8,bw-24,bh-50),fq=N/ds,ox=PP(bx+bw/2),oy=PP(by+bh/2+3),Xd=u=>ox+(u-uc)*fq,Zd=v=>oy-(v-vc)*fq;
+   box(bx,by,bw,bh,'DETAIL 3 - ROOF BRACING CENTRE PLATE '+pl.mark+' IN PLAN');
+   const inW=(u,v)=>Math.abs(u-uc)<=Lc*1.25&&Math.abs(v-vc)<=Lc*1.0;
+   /* purlin passing the plate */
+   P.forEach(m=>{const a=m.pa||m.a,b=m.pb||m.b;if(Math.abs(a[1]-b[1])<=1)return;const sc=sec(m.pf,m.s),u=m.up,ex=sc.h*Math.abs(u[0])+(sc.b||sc.h)*Math.abs(u[2]),v=a[0];
+    if(Math.abs(v-vc)>Lc+ex/2)return;const u0=Math.max(Math.min(a[1],b[1]),uc-Lc*1.25),u1=Math.min(Math.max(a[1],b[1]),uc+Lc*1.25);if(u1<=u0)return;
+    [v-ex/2,v+ex/2].forEach(vv=>{if(Math.abs(vv-vc)<=Lc)k.L(Xd(u0),Zd(vv),Xd(u1),Zd(vv),'HID')})});
+   /* brace arms */
+   D.M.forEach(m=>{if(m.ty!='RBR')return;const a=m.pa||m.a,b=m.pb||m.b,A=[a[1],a[0]],B=[b[1],b[0]],dA=Math.hypot(A[0]-uc,A[1]-vc),dB=Math.hypot(B[0]-uc,B[1]-vc),n0=dA<dB?A:B,f0=dA<dB?B:A;
+    if(Math.min(dA,dB)>Rp*1.1)return;const L0=Math.hypot(f0[0]-n0[0],f0[1]-n0[1]);if(L0<1)return;const d=[(f0[0]-n0[0])/L0,(f0[1]-n0[1])/L0],nm=[-d[1],d[0]],h=sec(m.pf,m.s).h/2,
+     e=[n0[0]+d[0]*Math.min(L0,Lc*1.15),n0[1]+d[1]*Math.min(L0,Lc*1.15)],q=[[n0[0]+nm[0]*h,n0[1]+nm[1]*h],[e[0]+nm[0]*h,e[1]+nm[1]*h],[e[0]-nm[0]*h,e[1]-nm[1]*h],[n0[0]-nm[0]*h,n0[1]-nm[1]*h]];
+    k.P(q.map(r=>[Xd(r[0]),Zd(r[1])]),'OUT',1);k.L(Xd(n0[0]),Zd(n0[1]),Xd(e[0]),Zd(e[1]),'CEN')});
+   /* plate, holes, bolts */
+   k.P(pp.map(r=>[Xd(r[0]),Zd(r[1])]),'PLATE',1);
+   gs.forEach(g=>{const arm=[g.ax[1],g.ax[0]],al=Math.hypot(arm[0],arm[1])||1,ad=[arm[0]/al,arm[1]/al];let su=0,sv=0;
+    g.pts.forEach(([x,y])=>{const c=[0,1,2].map(i=>g.o[i]+g.ax[i]*x+g.ay[i]*y),u=c[1],v=c[0];su+=u;sv+=v;
+     k.C(Xd(u),Zd(v),(g.d+g.tol)/2*fq,'HOLE');k.C(Xd(u),Zd(v),g.d/2*fq,'BOLT');const e=g.d*.9*fq;k.L(Xd(u)-e,Zd(v),Xd(u)+e,Zd(v),'CEN');k.L(Xd(u),Zd(v)-e,Xd(u),Zd(v)+e,'CEN')});
+    const cu=su/g.pts.length,cv=sv/g.pts.length,tx=Xd(cu+ad[0]*Lc*.55),tz=Zd(cv+ad[1]*Lc*.55);
+    k.L(Xd(cu),Zd(cv),tx,tz,'WELD');const lab=g.pts.length+'M'+g.d,pit=g.pts.length>1?'  PITCH '+rd(Math.hypot(g.pts[1][0]-g.pts[0][0],g.pts[1][1]-g.pts[0][1])):'';
+    k.T(tx+(ad[0]<0?-(lab+pit).length*th*.5-th*.3:th*.3),tz+(ad[1]<0?th*5:-th*6),th*.8,lab+pit,'TXT')});
+   k.L(Xd(uc),Zd(vc)+th*1.2*fq/N*0+PP(0),Xd(uc),Zd(vc),'CEN');
+   /* callouts: plate, arm profile */
+   const px=Xd(uc),pz=Zd(vc-Rp);k.L(px,pz,px,pz-th*2.2,'WELD');k.T(px-th*1.6,pz-th*3.4,th*.9,'PL. '+pl.t,'TXT');
+   k.T(PP(bx+3),PP(by+bh-14),th*.8,V.pBr+(V.bdbl=='s'?' SINGLE ANGLE':/^L\d/.test(norm(V.pBr))?' DOUBLE ANGLES BACK TO BACK, PLATE BETWEEN':'')+', QTY '+nP+' CENTRE PLATES ON THE ROOF','TXT');
+   k.T(PP(bx+3),PP(by+9),th*.8,gs.length?'M'+gs[0].d+' BOLTS IN '+(gs[0].d+gs[0].tol)+' HOLES':'BOLTS NOT MODELLED','TXT');k.T(PP(bx+3),PP(by+4.5),th,'SCALE 1:'+ds,'TXT')}}
+ const nt=['NOTES','1. PURLINS '+V.pPur+', ONE PIECE PER BAY, SIMPLY SUPPORTED ON THE RAFTERS AT EVERY FRAME LINE'+(V.povh?'; END PIECES OVERHANG THE END FRAMES BY '+V.povh:'')+'.','2. FIRST LINE '+V.peave+' FROM THE COLUMN CENTRE ALONG THE SLOPE, LAST LINE '+V.pridge+' FROM THE '+(gab?'RIDGE':'HIGH END')+'. SPACING '+rd(D.psAct)+' ALONG THE SLOPE.',V.cCl=='yes'?'3. CLEATS PL'+V.clT+' x '+V.clW+' WELDED TO THE RAFTER TOP FLANGE, BOLTED TO THE PURLIN WEB WITH M'+V.dCl+' BOLTS.':'3. NO CLEATS: FIX THE PURLINS TO THE RAFTERS ON SITE.','4. SAG RODS, PURLIN SPAN AND ROOF LOAD ARE NOT CHECKED HERE: CONFIRM THE SECTION AND SPACING WITH THE ROOF LOAD AND THE SHEET SUPPLIER.','5. CHECK ALL DIMENSIONS ON SITE BEFORE FABRICATION. ISSUED FOR CHECKING.'];
+ if(bcp.length)nt.splice(5,0,'6. ROOF BRACING CENTRE PLATES (BCP) ARE SHOWN'+(bcpB.length?' WITH THEIR BOLTS: M'+bcpB[0].d+' BOLTS IN '+(bcpB[0].d+bcpB[0].tol)+' HOLES'+(d3ok?', SEE DETAIL 3':''):'; BOLTS ARE NOT MODELLED')+'. BRACE ARMS ARE SHOWN BY CENTRELINE.');
+ nt.forEach((t,i)=>k.T(PP(372),PP(214)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
+ return{ents:k.e,N,lines:nl,marks:ms.length}}
+
+function evCard(V,D){const R={};[['end',endView],['side',sideView],['plan',planView],['ftg',footView],['pur',purView]].forEach(([k,f])=>{try{R[k]=f(V,D)}catch(e){console.error(e)}});if(!R.end&&!R.side)return;
  const el=document.createElement('div');el.className='card';el.id='st_ev';let cur=R.end?'end':'side';
- const cap={plan:r=>`Roof framing plan looking down, line A at the top, at drawing scale 1:${r.N}: frame lines 1 to ${D.frames} and lines A and B, bay and span dimensions, rafters, purlins, ${V.roof=='gable'?'ridge and ':''}eave beams, roof bracing, and the columns, posts and tie beams below the roof as dashed outlines. A plan detail of the base plate and anchor rods and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`,end:r=>`End wall frame at drawing scale 1:${r.N}, with member marks, grid lines, span, post, eave and ridge dimensions, details of the base plate, eave joint and ${V.roof=='gable'?'ridge joint':'high eave joint'}, and a schedule of the ${r.marks} marks shown. Check the sheet, then download.`,
+ const cap={pur:r=>`Purlin plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.lines} purlin lines with their pieces and marks, cleats at the frame lines, the roof bracing with the centre plate and bolt holes of each X, the rafters, eave beams and columns below as dashed outlines, and a chain of purlin spacings. Detail 1 develops the roof slope to show the true spacing along the slope, detail 2 is the purlin section with its cleat. A schedule of the ${r.marks} purlin and cleat marks, a table of purlin line positions and notes are on the sheet. Check the sheet, then download.`,ftg:r=>`Footings plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.n} concrete pads, pedestals and blinding with column outlines, anchor rods, footing marks, frame lines and bay dimensions. Detail 1 is a typical footing in plan, detail 2 a typical section with levels from the top of the base plate. A footing schedule with concrete volumes, a setting out table and notes are on the sheet.${r.clash?' Some pads overlap: see note 5.':''} Check the sheet, then download.`,plan:r=>`Roof framing plan looking down, line A at the top, at drawing scale 1:${r.N}: frame lines 1 to ${D.frames} and lines A and B, bay and span dimensions, rafters, purlins, ${V.roof=='gable'?'ridge and ':''}eave beams, roof bracing, and the columns, posts and tie beams below the roof as dashed outlines. A plan detail of the base plate and anchor rods and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`,end:r=>`End wall frame at drawing scale 1:${r.N}, with member marks, grid lines, span, post, eave and ridge dimensions, details of the base plate, eave joint and ${V.roof=='gable'?'ridge joint':'high eave joint'}, and a schedule of the ${r.marks} marks shown. Check the sheet, then download.`,
   side:r=>`Wall line A elevation, frames 1 to ${D.frames} left to right, at drawing scale 1:${r.N}: bay dimensions and overall length, wall beam, eave and ${V.roof=='gable'?'ridge':'high eave'} levels, columns, eave and wall beams, side rails, bracing panels, base plates and anchor rods. The roof is seen edge-on, and a base plate detail and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`};
- el.innerHTML=`<h2>Shop drawings by view · DXF</h2><p class="note" style="margin:0 0 8px">One view at a time, built from the same member, plate and bolt list as the 3D preview. Each DXF gets the A1 title-block frame from the Drawing sheet data page.</p><div class="chips"><button class="chip" data-k="end" ${R.end?'':'disabled'}>End view</button><button class="chip" data-k="side" ${R.side?'':'disabled'}>Side view</button><button class="chip" data-k="plan" ${R.plan?'':'disabled'}>Plan</button></div><div class="stage" id="st_evs" style="padding:8px"></div><p class="note" id="st_evn"></p><div class="ctrl"><button class="btn go" id="st_evd"></button></div>`;
- const show=k=>{cur=k;el.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==k)));el.querySelector('#st_evs').innerHTML=HG.svg(R[k].ents);el.querySelector('#st_evn').textContent=cap[k](R[k]);el.querySelector('#st_evd').textContent='Download '+k+' view DXF'};
+ el.innerHTML=`<h2>Shop drawings by view · DXF</h2><p class="note" style="margin:0 0 8px">One view at a time, built from the same member, plate and bolt list as the 3D preview. Each DXF gets the A1 title-block frame from the Drawing sheet data page.</p><div class="chips"><button class="chip" data-k="end" ${R.end?'':'disabled'}>End view</button><button class="chip" data-k="side" ${R.side?'':'disabled'}>Side view</button><button class="chip" data-k="plan" ${R.plan?'':'disabled'}>Plan</button><button class="chip" data-k="ftg" ${R.ftg?'':'disabled'}>Footings plan</button><button class="chip" data-k="pur" ${R.pur?'':'disabled'}>Purlin plan</button></div><div class="stage" id="st_evs" style="padding:8px"></div><p class="note" id="st_evn"></p><div class="ctrl"><button class="btn go" id="st_evd"></button></div>`;
+ const show=k=>{cur=k;el.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==k)));el.querySelector('#st_evs').innerHTML=HG.svg(R[k].ents);el.querySelector('#st_evn').textContent=cap[k](R[k]);el.querySelector('#st_evd').textContent='Download '+(k=='ftg'?'footings plan':k=='pur'?'purlin plan':k+' view')+' DXF'};
  q('#st_out').insertBefore(el,q('#st_fab'));
  const nm=String(V.name||'hangar').replace(/[^\w\-]+/g,'_')||'hangar';
  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));
- el.querySelector('#st_evd').onclick=()=>dl(nm+'-shop-drawing-'+cur+'-view.dxf',HG.dxf(R[cur].ents),'application/dxf');
+ el.querySelector('#st_evd').onclick=()=>dl(nm+'-shop-drawing-'+(cur=='ftg'?'footings-plan':cur=='pur'?'purlin-plan':cur+'-view')+'.dxf',HG.dxf(R[cur].ents),'application/dxf');
  show(cur)}
-window.STEELH={endView,sideView,planView,check,model,macro,plateNc1,plateList,drawing,drawingSet,plateDxf,nestPlates,fabFiles,zip,csvRows,bwRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
+window.STEELH={endView,sideView,planView,footView,purView,check,model,macro,plateNc1,plateList,drawing,drawingSet,plateDxf,nestPlates,fabFiles,zip,csvRows,bwRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
 })();
 </script>
 
