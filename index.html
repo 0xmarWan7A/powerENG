@@ -335,9 +335,9 @@ FC=[[`Raised face (RF)`,`Gasket sits on a raised disc: 1.6 mm (Cl. 150/300), 6.4
 [`Flat face (FF)`,`Whole face flat; mates with cast-iron or low-pressure equipment.`,pg('10,8 130,8 130,40 10,40')],
 [`Ring joint (RTJ)`,`Steel oval or octagonal ring in a machined groove; high pressure and temperature.`,pg('10,8 130,8 130,40 80,40 77,31 63,31 60,40 10,40')+`<ellipse cx="70" cy="34" rx="6" ry="3.5" fill="var(--weld)" stroke="var(--ink)"/>`],
 [`Male and female (M&F)`,`Raised ridge fits a recess and confines the gasket; always used as a pair.`,pg('10,4 130,4 130,24 90,24 90,29 50,29 50,24 10,24')+pg('10,24 50,24 50,29 90,29 90,24 130,24 130,50 10,50','steel2')]];
-s.insertAdjacentHTML('beforeend',`<div class="card"><h2>All sizes NPS 1/2–24 · ASME B16.5</h2><div class="chips" id="ytc">${KLS.map(k=>`<button class="chip" aria-pressed="${k==kl}">Class ${k}</button>`).join('')}</div><div class="scroll"><table><thead><tr><th>NPS</th><th>DN</th><th>Pipe OD</th><th>Flange OD</th><th>Min t</th><th>Bolt circle</th><th>Bolts × dia (in)</th><th>RF dia</th></tr></thead><tbody id="ytb"></tbody></table></div><div class="chips" id="ytp" style="margin-top:14px"></div><div class="fld"><label>Pipe <select id="ysch"><option value="5S">Sch 5S</option><option value="10S">Sch 10S</option><option value="10">Sch 10</option><option value="20">Sch 20</option><option value="30">Sch 30</option><option value="STD">STD</option><option value="40" selected>Sch 40</option><option value="60">Sch 60</option><option value="XS">XS</option><option value="80">Sch 80</option><option value="100">Sch 100</option><option value="120">Sch 120</option><option value="140">Sch 140</option><option value="160">Sch 160</option><option value="XXS">XXS</option></select></label><label>Y mm <input type="number" id="yyv" placeholder="auto" step="1"></label><label>Set-back mm <input type="number" id="ysb" placeholder="auto" step="0.5"></label></div><div class="row" style="margin-top:6px"><div><svg id="yfv" viewBox="0 0 320 300" class="stage" role="img" aria-label="Dimensioned flange elevation (face view)"></svg></div><div><svg id="yfs" viewBox="0 0 380 290" class="stage" role="img" aria-label="Dimensioned flange half-section"></svg></div></div><p class="note">Elevation and half-section are drawn from the table for the selected size and class. Pipe wall comes from the schedule chosen. Hub proportions are schematic: type the real Y (length through hub) from B16.5 in the Y field, and the set-back if your procedure differs from the pipe wall.</p><div class="spec" id="yso"></div><div class="spec" id="yis"></div><p class="note">Dimensions in mm, nominal. Bolts are stud diameter in inches. Min t includes the 1.6 mm raised face for Class 150/300 and excludes the 6.4 mm raised face for Class 600. Click a row to draw the face and the half-section, both dimensioned. Classes 900, 1500 and 2500 are typed from the B16.5 tables: NPS 3½ is not a listed size above Class 600 and Class 2500 stops at NPS 12. Check against the current standard before use. Class 3000 / 6000 / 9000 belong to B16.11 forged fittings, not B16.5 flanges.</p></div><div class="card"><h2>Flange types · shapes (half-section, bore on the left)</h2><div class="fg">${TY.map(t=>`<div><svg viewBox="0 0 140 84" class="stage" role="img" aria-label="${t[0]} section"><line x1="20" y1="0" x2="20" y2="84" stroke="var(--mut)" stroke-dasharray="6 3 2 3"/>${t[3]}</svg><b>${t[0]}</b><p>${t[1]}. ${t[2]}.</p></div>`).join('')}</div><h3>Facings</h3><div class="fg">${FC.map(t=>`<div><svg viewBox="0 0 140 56" class="stage" role="img" aria-label="${t[0]}">${t[2]}</svg><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div><p class="note">Red = weld metal. Section drawings are schematic, not to scale.</p></div>`);
+s.insertAdjacentHTML('beforeend',`<div class="card"><h2>All sizes NPS 1/2–24 · ASME B16.5</h2><div class="chips" id="ytc">${KLS.map(k=>`<button class="chip" aria-pressed="${k==kl}">Class ${k}</button>`).join('')}</div><div class="scroll"><table><thead><tr><th>NPS</th><th>DN</th><th>Pipe OD</th><th>Flange OD</th><th>Min t</th><th>Bolt circle</th><th>Bolts × dia (in)</th><th>RF dia</th></tr></thead><tbody id="ytb"></tbody></table></div><div class="chips" id="ytp" style="margin-top:14px"></div><div class="fld"><label>Pipe <select id="ysch"><option value="5S">Sch 5S</option><option value="10S">Sch 10S</option><option value="10">Sch 10</option><option value="20">Sch 20</option><option value="30">Sch 30</option><option value="STD">STD</option><option value="40" selected>Sch 40</option><option value="60">Sch 60</option><option value="XS">XS</option><option value="80">Sch 80</option><option value="100">Sch 100</option><option value="120">Sch 120</option><option value="140">Sch 140</option><option value="160">Sch 160</option><option value="XXS">XXS</option></select></label><label>Y mm <input type="number" id="yyv" placeholder="auto" step="1"></label><label>Set-back mm <input type="number" id="ysb" placeholder="auto" step="0.5"></label></div><div class="row" style="margin-top:6px"><div><svg id="yfv" viewBox="0 0 320 300" class="stage" role="img" aria-label="Dimensioned flange elevation (face view)"></svg></div><div><svg id="yfs" viewBox="0 0 380 290" class="stage" role="img" aria-label="Dimensioned flange half-section"></svg></div></div><p class="note">Elevation and half-section are drawn from the table for the selected size and class. Pipe wall comes from the schedule chosen. Hub proportions are schematic: type the real Y (length through hub) from B16.5 in the Y field, and the set-back if your procedure differs from the pipe wall.</p><div class="spec" id="yso"></div><div class="spec" id="yis"></div><div class="ctrl"><button class="btn go" id="yfdx" disabled>Download DXF · face view + half-section</button><span class="note">Full size in mm (1 unit = 1 mm), layers OUT / HID / CEN / DIM / PIPE / WELD / HOLE / TXT. Follows the size, class, flange type and pipe schedule selected above.</span></div><p class="note">Dimensions in mm, nominal. Bolts are stud diameter in inches. Min t includes the 1.6 mm raised face for Class 150/300 and excludes the 6.4 mm raised face for Class 600. Click a row to draw the face and the half-section, both dimensioned. Classes 900, 1500 and 2500 are typed from the B16.5 tables: NPS 3½ is not a listed size above Class 600 and Class 2500 stops at NPS 12. Check against the current standard before use. Class 3000 / 6000 / 9000 belong to B16.11 forged fittings, not B16.5 flanges.</p></div><div class="card"><h2>Flange types · shapes (half-section, bore on the left)</h2><div class="fg">${TY.map(t=>`<div><svg viewBox="0 0 140 84" class="stage" role="img" aria-label="${t[0]} section"><line x1="20" y1="0" x2="20" y2="84" stroke="var(--mut)" stroke-dasharray="6 3 2 3"/>${t[3]}</svg><b>${t[0]}</b><p>${t[1]}. ${t[2]}.</p></div>`).join('')}</div><h3>Facings</h3><div class="fg">${FC.map(t=>`<div><svg viewBox="0 0 140 56" class="stage" role="img" aria-label="${t[0]}">${t[2]}</svg><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div><p class="note">Red = weld metal. Section drawings are schematic, not to scale.</p></div>`);
 const fr=b=>b.split('-').reduce((a,p)=>a+(p.includes('/')?p.split('/')[0]/p.split('/')[1]:+p),0);
-let ft=0;
+let ft=0,LASTS=null;
 const ld=(px,py,t,lx,ly,a)=>{const e=a=='end'?lx-t.length*5.8-4:lx+t.length*5.8+4;return`<polyline points="${px.toFixed(1)},${py.toFixed(1)} ${e.toFixed(1)},${ly-4}" fill="none" stroke="var(--weld)" stroke-width="1"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2" fill="var(--weld)"/>`+dTx(lx,ly,t,a)};
 function draw(){if(!C[kl][sel]){$('#yfv').innerHTML=dTx(160,140,'Not listed in ASME B16.5 for this class and size');$('#yso').innerHTML='';sect();return}const z=SZ[sel],r=C[kl][sel].split('|'),od=+r[0],bc=+r[2],n=parseInt(r[3]),bs=r[3].split('× ')[1],bd=fr(bs)*25.4+1.6,k=200/od,cx=160,cy=124,R=od/2*k,Rb=bc/2*k,Rp=Math.max(3,z[2]/2*k),Rf=z[3]/2*k,hr=Math.max(2,bd/2*k),a0=Math.PI/n,st=360/n;
 let o=AR('m3')+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${Rf}" fill="none" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="4 2"/><circle cx="${cx}" cy="${cy}" r="${Rb}" fill="none" stroke="var(--mut)" stroke-dasharray="6 3 2 3"/><circle cx="${cx}" cy="${cy}" r="${Rp}" fill="var(--bg)" stroke="var(--ink)"/>`;
@@ -348,13 +348,13 @@ o+=ld(cx-Rp*.707,cy-Rp*.707,'Ø pipe '+z[2],6,16,'start')+ld(cx+Rf*.707,cy-Rf*.7
 $('#yfv').innerHTML=o;
 $('#yso').innerHTML=[`Rating ${RT[kl]} bar @ 38 °C (group 1.1)`,`${n} holes, pitch ${st}°, straddling the centreline`,`hole Ø ${bd.toFixed(1)} mm for ${bs} in studs`,`RF Ø ${z[3]} · pipe OD ${z[2]}`].map(x=>`<span>${x}</span>`).join('');sect()}
 const SCH={"5S": [1.65, 1.65, 1.65, 1.65, 1.65, 1.65, 2.11, 2.11, 2.11, 2.11, 2.77, 2.77, 2.77, 3.4, 3.96, 3.96, 4.19, 4.19, 4.78, 5.54], "10S": [2.11, 2.11, 2.77, 2.77, 2.77, 2.77, 3.05, 3.05, 3.05, 3.05, 3.4, 3.4, 3.76, 4.19, 4.57, 4.78, 4.78, 4.78, 5.54, 6.35], "10": [2.11, 2.11, 2.77, 2.77, 2.77, 2.77, 3.05, 3.05, 3.05, 3.05, 3.4, 3.4, 3.76, 4.19, 4.57, 6.35, 6.35, 6.35, 6.35, 6.35], "20": [null, null, null, null, null, null, null, null, null, null, null, null, 6.35, 6.35, 6.35, 7.92, 7.92, 7.92, 9.53, 9.53], "30": [null, null, null, null, null, null, null, null, null, null, null, null, 7.04, 7.8, 8.38, 9.53, 9.53, 11.13, 12.7, 14.27], "STD": [2.77, 2.87, 3.38, 3.56, 3.68, 3.91, 5.16, 5.49, 5.74, 6.02, 6.55, 7.11, 8.18, 9.27, 9.53, 9.53, 9.53, 9.53, 9.53, 9.53], "40": [2.77, 2.87, 3.38, 3.56, 3.68, 3.91, 5.16, 5.49, 5.74, 6.02, 6.55, 7.11, 8.18, 9.27, 10.31, 11.13, 12.7, 14.27, 15.09, 17.48], "60": [null, null, null, null, null, null, null, null, null, null, null, null, 10.31, 12.7, 14.27, 15.09, 16.66, 19.05, 20.62, 24.61], "XS": [3.73, 3.91, 4.55, 4.85, 5.08, 5.54, 7.01, 7.62, 8.08, 8.56, 9.53, 10.97, 12.7, 12.7, 12.7, 12.7, 12.7, 12.7, 12.7, 12.7], "80": [3.73, 3.91, 4.55, 4.85, 5.08, 5.54, 7.01, 7.62, 8.08, 8.56, 9.53, 10.97, 12.7, 15.09, 17.48, 19.05, 21.44, 23.83, 26.19, 30.96], "100": [null, null, null, null, null, null, null, null, null, null, null, null, 15.09, 18.26, 21.44, 23.83, 26.19, 29.36, 32.54, 38.89], "120": [null, null, null, null, null, null, null, null, null, 11.13, 12.7, 14.27, 18.26, 21.44, 25.4, 27.79, 30.96, 34.93, 38.1, 46.02], "140": [null, null, null, null, null, null, null, null, null, null, null, null, 20.62, 25.4, 28.58, 31.75, 36.53, 39.67, 44.45, 52.37], "160": [4.78, 5.56, 6.35, 6.35, 7.14, 8.74, 9.53, 11.13, null, 13.49, 15.88, 18.26, 23.01, 28.58, 33.32, 35.71, 40.49, 45.24, 50.01, 59.54], "XXS": [7.47, 7.82, 9.09, 9.7, 10.15, 11.07, 14.02, 15.24, null, 17.12, 19.05, 21.95, 22.23, 25.4, 25.4, null, null, null, null, null]};const SKD=[10,13,13,13,13,16,16,16,16,19];
-function sect(){const sch=$('#ysch');[...sch.options].forEach(o=>o.disabled=SCH[o.value][sel]==null);if(SCH[sch.value][sel]==null)sch.value='40';const q0=C[kl][sel];if(!q0){$('#yfs').innerHTML=dTx(190,145,'Not listed in ASME B16.5 for this class and size');$('#yis').innerHTML='';return}
+function sect(){LASTS=null;const yb0=$('#yfdx');if(yb0)yb0.disabled=true;const sch=$('#ysch');[...sch.options].forEach(o=>o.disabled=SCH[o.value][sel]==null);if(SCH[sch.value][sel]==null)sch.value='40';const q0=C[kl][sel];if(!q0){$('#yfs').innerHTML=dTx(190,145,'Not listed in ASME B16.5 for this class and size');$('#yis').innerHTML='';return}
 const z=SZ[sel],r=q0.split('|'),od=+r[0],tt=+r[1],bc=+r[2],n=parseInt(r[3]),bd=fr(r[3].split('× ')[1])*25.4+1.6,A=z[2],rD=z[3],rh=kl<600?1.6:6.4,tb=kl<600?tt-1.6:tt,wl=SCH[sch.value][sel],Lf=rh+tb,Dk=SKD[sel],g=1.6,yin=+$('#yyv').value,sin=+$('#ysb').value;
 if(ft==2&&!Dk){$('#yfs').innerHTML=dTx(190,145,'Socket-weld flanges are made for NPS 4 and smaller');$('#yis').innerHTML='';return}
 const Yd=Lf+(ft==2?.6:.4)*tb,Ys=Math.max(yin>0?yin:Yd,Lf+.1,ft==2&&Dk?Dk+3:0),ss=sin>0?sin:Math.max(3,wl),hH=1.6*tb,hx=A/2+(ft==0?.7:ft==2?.6:.5)*tb,rin=A/2-wl,
 topA=ft==0?Lf+hH+.5*tb:ft==3?Lf:Ys+1.2*tb,k=Math.min(215/(od/2),165/topA),yb=214,X=q=>48+q*k,Y=a=>yb-a*k,M=a=>'M'+a.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('L')+'Z';
-let pts,pp='',tw='',o=AR('m4'),sp=[];
-const tri=a=>`<path d="${M(a)}" fill="var(--weld)"/>`,pipe=(a0)=>`<path d="${M([[rin,a0],[A/2,a0],[A/2,topA],[rin,topA]])}" fill="var(--steel2)" stroke="var(--ink)" stroke-width="1.2"/>`;
+let pts,pp='',tw='',o=AR('m4'),sp=[],PA=null;
+const TRI=[],tri=a=>(TRI.push(a),`<path d="${M(a)}" fill="var(--weld)"/>`),pipe=(a0)=>(PA=a0,`<path d="${M([[rin,a0],[A/2,a0],[A/2,topA],[rin,topA]])}" fill="var(--steel2)" stroke="var(--ink)" stroke-width="1.2"/>`);
 if(ft==0){const rf0=1.6,bw0=Math.max(.5,wl-rf0),ba=bw0*Math.tan(37.5*Math.PI/180);pts=[[rin,0],[rD/2,0],[rD/2,rh],[od/2,rh],[od/2,Lf],[hx,Lf],[A/2,Lf+hH],[A/2,topA-ba],[rin+rf0,topA],[rin,topA]];const xY=X(od/2)+82;o+=dEx(X(A/2),Y(topA),xY+4,Y(topA))+dEx(X(rD/2),Y(0),xY+4,Y(0))+dLn(xY,Y(topA),xY,Y(0),'m4',1)+dTx(xY-4,(Y(topA)+Y(0))/2,'L = '+topA.toFixed(1),'middle',-90)+dTx(X(A/2)-4,Y(topA)-26,'bevel 37.5° ±2.5°, land 1.6','end');sp=[`overall length through hub L = ${topA.toFixed(1)} mm (RF face to pipe end)`,`pipe-end bevel 37.5° ±2.5° (B16.25), root face 1.6 ±0.8 mm`,`bevel depth ${ba.toFixed(1)} mm axial × ${bw0.toFixed(1)} mm radial (pipe wall ${wl} mm)`,`hub length behind the flange = ${(topA-Lf).toFixed(1)} mm`]}
 else if(ft==1){pts=[[A/2,0],[rD/2,0],[rD/2,rh],[od/2,rh],[od/2,Lf],[hx,Lf],[hx,Ys],[A/2,Ys]];pp=pipe(ss);
 const f1=Math.min(1.4*wl,Math.max(.9*(hx-A/2),1)),f2=Math.min(ss,wl)*.8;tw=tri([[A/2,Ys],[A/2+f1,Ys],[A/2,Ys+f1]])+tri([[A/2,ss],[A/2-f2,ss],[A/2,ss-f2]]);
@@ -381,12 +381,51 @@ if(ft==1||ft==2){const xY=X(od/2)+82;o+=dEx(X(hx),Y(Ys),xY+4,Y(Ys))+dEx(X(rD/2),
 if(ft==1){o+=dLn(xr-10,Y(ss),xr-10,Y(0),'m4',1)+dTx(xr-16,Y(0)-4,'s = '+ss.toFixed(1),'end')+dV('m4',Y(Ys),Y(ss),xr-44,'L = '+(Ys-ss).toFixed(1)+' pipe inside',xr)}
 if(ft==2){o+=dV('m4',Y(Ys),Y(Ys-Dk),xr-44,'D = '+Dk,X(A/2))+dV('m4',Y(Ys),Y(Ys-Dk+g),xr-76,'L = '+(Dk-g).toFixed(1)+' pipe inside',xr)+dLn(xr-10,Y(Ys-Dk+g),xr-10,Y(Ys-Dk),'m4',1)+dTx(xr-14,Y(Ys-Dk)+14,'gap '+g,'end')}
 o+=dTx(372,282,['Weld neck','Slip-on','Socket weld','Blind'][ft]+' · NPS '+z[0]+' · Class '+kl+' · pipe wall '+wl,'end');
+LASTS={z,od,bc,n,bd,tt,tb,rh,rD,A,Lf,rin,topA,hx,Ys,ss,Dk,g,wl,ft,kl,pts,TRI,PA,sp,sch:sch.selectedOptions[0].textContent};const yb1=$('#yfdx');if(yb1)yb1.disabled=false;
 $('#yfs').innerHTML=o;$('#yis').innerHTML=(ft==3?sp:[`pipe wall ${wl} mm (${sch.selectedOptions[0].textContent}, B36.10M / B36.19M)`,...sp]).map(x=>`<span>${x}</span>`).join('')}
 $('#ytp').innerHTML=['Weld neck','Slip-on','Socket weld','Blind'].map((x,j)=>`<button class="chip" aria-pressed="${j==ft}">${x}</button>`).join('');
 $('#ytp').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{ft=j;$('#ytp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));sect()});
 ['#ysch','#yyv','#ysb'].forEach(i=>{$(i).oninput=$(i).onchange=sect});
 function tbl(){$('#ytb').innerHTML=SZ.map((z,i)=>{const r=(C[kl][i]||'—|—|—|—').split('|');return`<tr data-i="${i}" tabindex="0" class="${i==sel?'pick':''}"><td>${z[0]}</td><td>${z[1]}</td><td>${z[2]}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${z[3]}</td></tr>`}).join('');
 $('#ytb').querySelectorAll('tr').forEach(tr=>{const f=()=>{sel=+tr.dataset.i;tbl();draw()};tr.onclick=f;tr.onkeydown=e=>e.key=='Enter'&&f()});draw()}
+
+/* ---- DXF export of the selected flange: face view and half-section, true size in mm ---- */
+const fx=s=>String(s).replace(/Ø/g,'%%c').replace(/[×]/g,'x').replace(/[−–]/g,'-').replace(/°/g,' deg').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/±/g,'+/-').replace(/[^\x20-\x7e]/g,'');
+function flEnts(){const q=LASTS;if(!q)return null;
+ const {z,od,bc,n,bd,tt,rh,rD,A,Lf,rin,topA,Ys,ss,Dk,g,wl,ft,kl,pts,TRI,PA,sp,sch}=q,TYN=['WELD NECK','SLIP-ON','SOCKET WELD','BLIND'][ft],
+  R=od/2,th=Math.max(2.5,od/55),k=HG.kit(th),a0=Math.PI/n,f1=v=>(+v).toFixed(1);
+ /* face view, centre at 0,0 */
+ k.C(0,0,R,'OUT');k.C(0,0,rD/2,'HID');k.C(0,0,bc/2,'CEN');
+ if(ft<3){k.C(0,0,A/2,'PIPE');if(ft==0)k.C(0,0,A/2-wl,'OUT')}
+ k.L(-R-th*2,0,R+th*2,0,'CEN');k.L(0,-R-th*2,0,R+th*2,'CEN');
+ for(let i=0;i<n;i++){const a=a0+i*2*a0,x=bc/2*Math.cos(a),y=bc/2*Math.sin(a);k.C(x,y,bd/2,'HOLE');k.L(x-bd*.8,y,x+bd*.8,y,'CEN');k.L(x,y-bd*.8,x,y+bd*.8,'CEN')}
+ k.dh(-R,R,-R,-th*3.2,'%%cOD '+od);
+ const lx=R+th*3;[[rD/2,Math.PI*.2,'%%cRF '+rD],[bc/2,Math.PI*.33,'%%cBC '+bc],[A/2,Math.PI*.45,'%%cPIPE OD '+A],[bc/2,a0,n+' x %%c'+f1(bd)+' HOLES']].sort((u,v)=>v[0]*Math.sin(v[1])-u[0]*Math.sin(u[1])).forEach(([r,ang,s],i)=>{const px=r*Math.cos(ang),py=r*Math.sin(ang),ty=R*.8-i*th*2.6;k.C(px,py,th*.2,'DIM');k.L(px,py,lx,ty+th*.4,'DIM');k.T(lx+th*.4,ty,th,fx(s),'DIM')});
+ k.T(-R,R+th*3,th*1.4,fx('FLANGE ASME B16.5 - NPS '+z[0]+' - CLASS '+kl+' - '+TYN),'TXT');
+ k.T(-R,R+th*0.8,th,'FACE VIEW, SCALE 1:1 (ALL DIMENSIONS IN MM)','TXT');
+ /* half-section, axis at X0, RF face at Y0 */
+ const X0=2.4*R+th*14,Y0=-R,S=a=>[X0+a[0],Y0+a[1]],h2=bd/2;
+ k.L(X0,Y0-th*2,X0,Y0+topA+th*4,'CEN');
+ if(PA!=null)k.P([[rin,PA],[A/2,PA],[A/2,topA],[rin,topA]].map(S),'PIPE',1);
+ k.P(pts.map(S),'OUT',1);
+ k.P([[bc/2-h2,rh],[bc/2+h2,rh],[bc/2+h2,Lf],[bc/2-h2,Lf]].map(S),'HID',1);k.L(X0+bc/2,Y0+Lf+th,X0+bc/2,Y0+rh-th,'CEN');
+ TRI.forEach(a=>k.P(a.map(S),'WELD',1));
+ k.dh(X0,X0+rD/2,Y0,-th*3.2,'%%cRF '+rD);k.dh(X0,X0+bc/2,Y0,-th*6.4,'%%cBC '+bc);k.dh(X0,X0+od/2,Y0,-th*9.6,'%%cO '+od);
+ k.dv(Y0+(kl<600?0:rh),Y0+Lf,X0+od/2,th*3,'t = '+tt);
+ k.T(X0+bc/2+h2+th*.6,Y0+Lf+th*.6,th,n+' x %%c'+f1(bd),'TXT');k.T(X0+rD/2+th*.6,Y0-th*1.4,th,'RF h '+rh,'TXT');
+ if(ft<3)k.dh(X0,X0+A/2,Y0+topA,th*2.4,'%%cA (PIPE OD) '+A);
+ if(ft==0||ft==1||ft==2)k.dv(Y0,Y0+(ft==0?topA:Ys),X0+od/2,th*8,(ft==0?'L = '+f1(topA):'Y = '+f1(Ys)));
+ if(ft==1){k.dv(Y0,Y0+ss,X0+rin,-th*3,'s = '+f1(ss));k.dv(Y0+ss,Y0+Ys,X0+rin,-th*7,'L = '+f1(Ys-ss)+' PIPE INSIDE')}
+ if(ft==2){k.dv(Y0+Ys-Dk,Y0+Ys,X0+rin,-th*3,'D = '+Dk);k.dv(Y0+Ys-Dk,Y0+Ys-Dk+g,X0+rin,-th*7,'GAP '+g)}
+ if(ft==0)k.T(X0+A/2-th*10,Y0+topA+th*4.4,th,'BEVEL 37.5 DEG +/-2.5, LAND 1.6','WELD');
+ k.T(X0-R*.2,Y0+topA+th*8,th*1.1,fx(TYN+' - NPS '+z[0]+' - CLASS '+kl+' - PIPE WALL '+wl+' ('+sch+')'),'TXT');
+ k.T(X0-R*.2,Y0+topA+th*5.8,th,'HALF-SECTION, SCALE 1:1','TXT');
+ /* notes */
+ const nt=['NOTES','1. FLANGE DIMENSIONS FROM ASME B16.5 TABLES, RATING '+RT[kl]+' BAR @ 38 C (GROUP 1.1 MATERIAL), '+n+' HOLES STRADDLING THE CENTRELINES.',...sp.map((s,i)=>(i+2)+'. '+s),(sp.length+2)+'. HUB, WELD AND POCKET SIZES ARE SCREENING VALUES: CONFIRM AGAINST B16.5 / B16.25 AND THE WPS. CHECK ALL DIMENSIONS BEFORE FABRICATION.'];
+ nt.forEach((s,i)=>k.T(-R,-R-th*14-i*th*2.2,i?th*.9:th*1.1,fx(s),'TXT'));
+ return k.e}
+const flNm=()=>{const q=LASTS;return 'flange-NPS'+q.z[0].replace(/[^0-9a-z]+/gi,'_')+'-class'+q.kl+'-'+['weld-neck','slip-on','socket-weld','blind'][q.ft]+'.dxf'};
+$('#yfdx').onclick=()=>{const E=flEnts();if(!E)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([HG.dxf(E)],{type:'application/dxf'}));a.download=flNm();document.body.append(a);a.click();a.remove()};
 $('#ytc').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{kl=KLS[j];$('#ytc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));tbl()});tbl()})();
 /* ---------- animation engine ---------- */
 const sv=(b,t)=>`<text x="12" y="22" font-size="14" font-weight="600" fill="var(--ink)">${t}</text>${b}`;
@@ -5327,16 +5366,23 @@ function build(){const opts=[...Object.keys(KGM).map(k=>k.replace('X','x')),...C
  F_.forEach(([k])=>q('#st_'+k).onchange=render);q('#st_run').onclick=render;q('#st_rst').onclick=()=>{write(DEF);render()};render()}
 /* ---- End view shop drawing (DXF): end wall frame, joint details, mark schedule ---- */
 const EVN=[1,2,2.5,4,5,10,20,25,40,50,75,100,150,200];
-function endView(V,D){
- const K0=HG.kit,{W,H}=D,lim=D.Y.length>1?Math.min(350,D.Y[1]/2):350,gab=V.roof=='gable',S=[],L=[];
- const P=(pts,l='OUT',cl=1)=>S.push({t:'P',pts,l,cl}),Ci=(x,z,r,l='OUT')=>S.push({t:'C',x,z,r,l});
+/* main frame view: the model is moved so that frame 2 (the first intermediate frame) sits at y = 0, then drawn like the end wall frame */
+function shiftY(D,y0){const s=p=>[p[0],p[1]-y0,p[2]];return Object.assign({},D,{Y:D.Y.map(v=>v-y0),M:D.M.map(m=>Object.assign({},m,{a:s(m.a),b:s(m.b),pa:s(m.pa),pb:s(m.pb)})),plates:D.plates.map(q=>Object.assign({},q,{pts:q.pts.map(s)})),bolts:D.bolts.map(g=>Object.assign({},g,{o:s(g.o)})),welds:D.welds.map(w=>Object.assign({},w,{seam:w.seam.map(q=>q.map(s))})),foot:(D.foot||[]).map(q=>Object.assign({},q,{y:q.y-y0}))})}
+function endView(V,D,mf){
+ if(mf&&(!D.Y||D.Y.length<3))return null;
+ const lim=mf?Math.min(350,(D.Y[1]-D.Y[0])/2,(D.Y[2]-D.Y[1])/2):(D.Y.length>1?Math.min(350,D.Y[1]/2):350);
+ if(mf)D=shiftY(D,D.Y[1]);
+ const K0=HG.kit,{W,H}=D,gab=V.roof=='gable',S=[],L=[];
+ /* in the main frame view the pieces of the two bays meet at the frame, so identical shapes are drawn once */
+ const seen0=new Set(),rr0=v=>Math.round(v),dd=k=>{if(!mf)return 0;if(seen0.has(k))return 1;seen0.add(k);return 0};
+ const P=(pts,l='OUT',cl=1)=>{if(dd(l+cl+pts.map(q=>rr0(q[0])+','+rr0(q[1])).join(';')))return null;const o={t:'P',pts,l,cl};S.push(o);return o},Pd=(pts,l)=>{const o=P(pts,l,0);if(o)o.dt=1},Ci=(x,z,r,l='OUT')=>{if(dd('C'+l+rr0(x)+','+rr0(z)+','+rr0(r)))return;S.push({t:'C',x,z,r,l})};
  const sc3=m=>sec(m.pf,m.s),isI=n=>/^(IPE|HEA|HEB|UPN)/.test(n),un=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]};
  const col=sec(norm(V.pCol),D.M.find(m=>m.ty=='COL').s),hc=col.h;
  /* members */
  D.M.forEach(m=>{
   if(m.ty=='ANCH'&&m.hook){if(Math.abs(m.a[1])<=V.bpW/2+1){const r=m.s.h/2,x0=Math.min(m.a[0],m.b[0]),x1=Math.max(m.a[0],m.b[0]),z0=Math.min(m.a[2],m.b[2]),z1=Math.max(m.a[2],m.b[2]),hz=z1-z0<1,key='h'+Math.round(x0)+'/'+Math.round(x1)+'/'+Math.round(z0)+'/'+Math.round(z1);
    if(!S.some(q=>q.hk==key))S.push({t:'P',pts:hz?[[x0-r,z0-r],[x1+r,z0-r],[x1+r,z0+r],[x0-r,z0+r]]:[[x0-r,z0],[x0+r,z0],[x0+r,z1],[x0-r,z1]],l:'BOLT',cl:1,hk:key})}return}
-  if(m.ty=='ANCH'){if(Math.abs(m.a[1])<=V.bpW/2+1&&!S.some(s=>s.anc==m.a[0])){const x=m.a[0],r=m.s.h/2;S.push({t:'P',pts:[[x-r,m.a[2]],[x+r,m.a[2]],[x+r,m.b[2]],[x-r,m.b[2]]],l:'BOLT',cl:1,anc:x});const nh=.9*m.s.h,af=1.6*m.s.h;S.push({t:'P',pts:[[x-af/2,0],[x+af/2,0],[x+af/2,nh],[x-af/2,nh]],l:'BOLT',cl:1,keep:1});L.push({kind:'a',x,z:m.a[2]/2})}return}
+  if(m.ty=='ANCH'){if(Math.abs(m.a[1])<=V.bpW/2+1&&!S.some(s=>s.anc==m.a[0])){const x=m.a[0],r=m.s.h/2;S.push({t:'P',pts:[[x-r,m.a[2]],[x+r,m.a[2]],[x+r,m.b[2]],[x-r,m.b[2]]],l:'BOLT',cl:1,anc:x});const nh=.9*m.s.h,af=1.6*m.s.h;S.push({t:'P',pts:[[x-af/2,0],[x+af/2,0],[x+af/2,nh],[x-af/2,nh]],l:'BOLT',cl:1,keep:1});if(V.bpl=='yes'){const hd=r+Math.max(V.ahc/2,.12*m.s.h);Pd([[x-hd,-V.bpT],[x-hd,0]],'HID');Pd([[x+hd,-V.bpT],[x+hd,0]],'HID')}Pd([[x,m.b[2]-40],[x,nh+40]],'CEN');L.push({kind:'a',x,z:m.a[2]/2})}return}
   const a=m.pa,b=m.pb;if(m.len<1)return;
   if(Math.abs(a[1]-b[1])<1&&Math.abs(a[1])<lim+60){
    const d=[(b[0]-a[0])/m.len,(b[2]-a[2])/m.len],n=[-d[1],d[0]],sc=sc3(m),w=(Math.abs(m.up[1])<.5?sc.h:sc.b)/2,tp=m.fit.length==1&&m.fit[0][0]==2;
@@ -5344,7 +5390,7 @@ function endView(V,D){
    const e1=E(w),e2=E(-w);P([e1[0],e1[1],e2[1],e2[0]],m.ty=='EBR'||m.ty=='TIE'?'OUT':'OUT');
    if(isI(m.pf)&&Math.abs(m.up[1])<.5&&sc.tf>0){[1,2].forEach(i=>{const q=E((w-sc.tf)*(i==1?1:-1));P(q,'FLG',0)})}
    L.push({kind:'m',mark:m.mark,ty:m.ty,pf:m.pf,x:(a[0]+b[0])/2,z:(a[2]+b[2])/2,n,d});return}
-  if(Math.abs(b[1]-a[1])>.99*m.len&&a[1]<lim){
+  if(Math.abs(b[1]-a[1])>.99*m.len&&(mf?Math.min(a[1],b[1])<=lim&&Math.max(a[1],b[1])>=-lim:a[1]<lim)){
    const sc=sc3(m),h=sc.h,eu=un([m.up[0],m.up[2]]),ev=[-eu[1],eu[0]],c=[a[0],a[2]],T=(u,v)=>[c[0]+eu[0]*u+ev[0]*v,c[1]+eu[1]*u+ev[1]*v],nm=norm(m.pf),cm=nm.match(/^C(\d+)X(\d+)X(\d+)X([\d.]+)$/),ch=nm.match(/^(CHS|PD|PIPE)([\d.]+)X([\d.]+)$/);
    if(isI(nm)){const b2=sc.b/2,tf=sc.tf,tw=sc.tw/2;P([[-h/2,-b2],[-h/2,b2],[-h/2+tf,b2],[-h/2+tf,tw],[h/2-tf,tw],[h/2-tf,b2],[h/2,b2],[h/2,-b2],[h/2-tf,-b2],[h/2-tf,-tw],[-h/2+tf,-tw],[-h/2+tf,-b2]].map(p=>T(p[0],p[1])))}
    else if(cm){const hh=+cm[1],bb=+cm[2],l=+cm[3],t=+cm[4],wv=m.web?un([m.web[0],m.web[2]]):ev,e2=[-eu[1],eu[0]],sg=(wv[0]*e2[0]+wv[1]*e2[1])<0?1:-1,V2=(u,v)=>T(u,sg*(v-bb/2));P([[-hh/2,0],[hh/2,0],[hh/2,bb],[hh/2-l,bb],[hh/2-l,bb-t],[hh/2-t,bb-t],[hh/2-t,t],[-hh/2+t,t],[-hh/2+t,bb-t],[-hh/2+l,bb-t],[-hh/2+l,bb],[-hh/2,bb]].map(p=>V2(p[0],p[1])))}
@@ -5352,7 +5398,7 @@ function endView(V,D){
    else P([[-h/2,-h/2],[h/2,-h/2],[h/2,h/2],[-h/2,h/2]].map(p=>T(p[0],p[1])));
    if(a[0]<W/2+1||true)L.push({kind:'e',mark:m.mark,ty:m.ty,pf:m.pf,x:c[0],z:c[1]})}});
  /* plates: face on = outline, edge on = strip of its thickness */
- D.plates.forEach(p=>{if(Math.min(...p.pts.map(q=>q[1]))>lim)return;const n=plateSize(p.pts).n;let cx=0,cz=0;p.pts.forEach(q=>{cx+=q[0]/p.pts.length;cz+=q[2]/p.pts.length});
+ D.plates.forEach(p=>{if(Math.min(...p.pts.map(q=>q[1]))>lim||mf&&Math.max(...p.pts.map(q=>q[1]))<-lim)return;const n=plateSize(p.pts).n;let cx=0,cz=0;p.pts.forEach(q=>{cx+=q[0]/p.pts.length;cz+=q[2]/p.pts.length});
   if(Math.abs(n[1])>.7)P(p.pts.map(q=>[q[0],q[2]]),'PLATE');
   else{const n2=un([n[0],n[2]]),d2=[-n2[1],n2[0]],s=p.pts.map(q=>q[0]*d2[0]+q[2]*d2[1]),c=p.pts.reduce((t,q)=>t+q[0]*n2[0]+q[2]*n2[1],0)/p.pts.length,s0=Math.min(...s),s1=Math.max(...s),h=p.t/2,M=(u,v)=>[u*d2[0]+v*n2[0],u*d2[1]+v*n2[1]];
    P([M(s0,c-h),M(s1,c-h),M(s1,c+h),M(s0,c+h)],'PLATE')}
@@ -5360,21 +5406,33 @@ function endView(V,D){
  /* bolts (side view of the shank, circle if the bolt looks along the view) and weld seams */
  D.bolts.forEach(g=>{if(g.hole)return;const n=[g.ax[1]*g.ay[2]-g.ax[2]*g.ay[1],g.ax[2]*g.ay[0]-g.ax[0]*g.ay[2],g.ax[0]*g.ay[1]-g.ax[1]*g.ay[0]],seen=new Set();
   g.pts.forEach(([u,v])=>{const c=[0,1,2].map(i=>g.o[i]+g.ax[i]*u+g.ay[i]*v);if(c[1]>lim||c[1]<-lim)return;const key=Math.round(c[0])+'/'+Math.round(c[2]);if(seen.has(key))return;seen.add(key);
-   if(Math.abs(n[1])>.7){Ci(c[0],c[2],g.d/2,'BOLT');Ci(c[0],c[2],(g.d+g.tol)/2,'HOLE');return}
+   if(Math.abs(n[1])>.7){Ci(c[0],c[2],g.d/2,'BOLT');Ci(c[0],c[2],(g.d+g.tol)/2,'HOLE');Pd([[c[0]-.9*g.d,c[2]],[c[0]+.9*g.d,c[2]]],'CEN');Pd([[c[0],c[2]-.9*g.d],[c[0],c[2]+.9*g.d]],'CEN');return}
    const e=un([n[0],n[2]]),q=[-e[1],e[0]],T=(s,t)=>[c[0]+e[0]*s+q[0]*t,c[2]+e[1]*s+q[1]*t],hk=g.grip/2,d=g.d;
-   P([T(-hk-.65*d,-d/2),T(hk+.9*d+3,-d/2),T(hk+.9*d+3,d/2),T(-hk-.65*d,d/2)],'BOLT');P([T(-hk-.65*d,-.75*d),T(-hk,-.75*d),T(-hk,.75*d),T(-hk-.65*d,.75*d)],'BOLT');P([T(hk,-.75*d),T(hk+.9*d,-.75*d),T(hk+.9*d,.75*d),T(hk,.75*d)],'BOLT')})});
+   P([T(-hk-.65*d,-d/2),T(hk+.9*d+3,-d/2),T(hk+.9*d+3,d/2),T(-hk-.65*d,d/2)],'BOLT');P([T(-hk-.65*d,-.75*d),T(-hk,-.75*d),T(-hk,.75*d),T(-hk-.65*d,.75*d)],'BOLT');P([T(hk,-.75*d),T(hk+.9*d,-.75*d),T(hk+.9*d,.75*d),T(hk,.75*d)],'BOLT');const hd=d/2+Math.max(g.tol/2,.12*d);Pd([T(-hk,-hd),T(hk,-hd)],'HID');Pd([T(-hk,hd),T(hk,hd)],'HID');Pd([T(-hk-1.3*d,0),T(hk+2*d,0)],'CEN')})});
  D.welds.forEach(w=>w.seam.forEach(s=>{if(Math.abs(s[0][1])>lim||Math.abs(s[1][1])>lim)return;if(Math.hypot(s[1][0]-s[0][0],s[1][2]-s[0][2])>1)P([[s[0][0],s[0][2]],[s[1][0],s[1][2]]],'WELD',0)}));
  /* ---- layout in paper mm, model units = paper x N ---- */
- const rd=v=>Math.round(v),N=EVN.find(n=>(W+2600)/n<=500&&(D.ridge+2600)/n<=275)||200,PP=v=>v*N,th=2.8*N,k=K0(th);
+ const FT=(D.foot||[]).filter(q=>Math.abs(q.y)<=lim),F0=FT[0],zOld=-(V.bpl=='yes'?V.bpT:0)-(V.bd&&V.bpl=='yes'?450:100),zLow=F0?Math.min(...FT.map(q=>q.zl)):0,wmx=Math.max(hc/2+900,F0?Math.max(...FT.map(q=>Math.max(q.fL,V.cbl?q.lL:0)))/2+150:0),dzx=F0?Math.max(0,zOld-zLow):0;
+ const rd=v=>Math.round(v),N=EVN.find(n=>(W+(F0?2*wmx+700:2600))/n<=500&&(D.ridge+2600+dzx)/n<=(F0?262:275))||200,PP=v=>v*N,th=2.8*N,k=K0(th);
  const clip=(a,b,w)=>{let t0=0,t1=1;const dx=b[0]-a[0],dz=b[1]-a[1];for(const[p,q]of[[-dx,a[0]-w.x0],[dx,w.x1-a[0]],[-dz,a[1]-w.z0],[dz,w.z1-a[1]]]){if(p==0){if(q<0)return null}else{const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r}else{if(r<t0)return null;if(r<t1)t1=r}}}return[[a[0]+t0*dx,a[1]+t0*dz],[a[0]+t1*dx,a[1]+t1*dz]]};
  const emit=(w,f,Ox,Oy,main)=>{const X=x=>(x-w.x0)*f+Ox,Z=z=>(z-w.z0)*f+Oy,ls=(a,b,l)=>{const c=clip(a,b,w);if(c)k.L(X(c[0][0]),Z(c[0][1]),X(c[1][0]),Z(c[1][1]),l)};
-  S.forEach(s=>{if(main?s.l=='WELD':(s.l=='HOLE'||(s.l=='BOLT'&&s.anc==null&&!s.keep&&s.hk==null)))return;if(s.t=='C'){if(s.x+s.r>w.x0&&s.x-s.r<w.x1&&s.z+s.r>w.z0&&s.z-s.r<w.z1)k.C(X(s.x),Z(s.z),s.r*f,s.l)}else s.pts.forEach((p,i)=>{const q=s.pts[i+1]||(s.cl?s.pts[0]:null);if(q)ls(p,q,s.l)})});return{X,Z}};
+  S.forEach(s=>{if(main&&(s.l=='WELD'||s.dt))return;if(s.t=='C'){if(s.x+s.r>w.x0&&s.x-s.r<w.x1&&s.z+s.r>w.z0&&s.z-s.r<w.z1)k.C(X(s.x),Z(s.z),s.r*f,s.l)}else s.pts.forEach((p,i)=>{const q=s.pts[i+1]||(s.cl?s.pts[0]:null);if(q)ls(p,q,s.l)})});return{X,Z}};
  const box=(px,py,w,h,t)=>{k.rect(PP(px),PP(py),PP(px+w),PP(py+h),'BORD');k.T(PP(px+3),PP(py+h-5),th,t,'TXT')};
  const fitDS=(w,h,cw,ch)=>[2,2.5,4,5,6,8,10,12.5,15,20,25,30,40,50,75,100,150,200].find(n=>w/n<=cw&&h/n<=ch)||200;
  const sortL=(items,w)=>items.filter(i=>i.x>w.x0&&i.x<w.x1&&i.z>w.z0&&i.z<w.z1);
+/* concrete base: blinding, pad, pedestal and grout in end view, hatched; m = {X,Z} of the emit call, f = drawing units per model mm */
+ const concDraw=(m,w,f,fts)=>{const hs=3*N/f,ls=(a,b,l,ww)=>{const c=clip(a,b,ww||w);if(c)k.L(m.X(c[0][0]),m.Z(c[0][1]),m.X(c[1][0]),m.Z(c[1][1]),l)},
+  cbx=(x0,z0,x1,z1)=>[[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]].forEach(q=>ls([q[0],q[1]],[q[2],q[3]],'OUT')),
+  hat=(x0,z0,x1,z1,s,dir)=>{const ww={x0:Math.max(w.x0,x0),x1:Math.min(w.x1,x1),z0:Math.max(w.z0,z0),z1:Math.min(w.z1,z1)};if(ww.x1<=ww.x0||ww.z1<=ww.z0)return;const hh=z1-z0;for(let c=x0-hh;c<x1+hh;c+=s)dir>0?ls([c,z0],[c+hh,z1],'CONC',ww):ls([c+hh,z0],[c,z1],'CONC',ww)};
+  fts.forEach(q=>{if(V.cbl){cbx(q.x-q.lL/2,q.zl,q.x+q.lL/2,q.zb);hat(q.x-q.lL/2,q.zl,q.x+q.lL/2,q.zb,2*hs,-1)}
+   cbx(q.x-q.fL/2,q.zb,q.x+q.fL/2,q.zp);hat(q.x-q.fL/2,q.zb,q.x+q.fL/2,q.zp,hs,1);
+   cbx(q.x-q.pL/2,q.zp,q.x+q.pL/2,q.zt);hat(q.x-q.pL/2,q.zp,q.x+q.pL/2,q.zt,hs,1);
+   if(V.cgt)cbx(q.x-q.pL/2,q.zt,q.x+q.pL/2,q.pb)})};
  /* ---- main view ---- */
- const bt=V.bpl=='yes'?V.bpT:0,win={x0:-hc/2-900,x1:W+hc/2+900,z0:-bt-(V.bd&&V.bpl=='yes'?450:100),z1:D.ridge+1500},Ox=PP(262)-(win.x1-win.x0)/2,Oy=PP(452)-(win.z1-win.z0);
+ const bt=V.bpl=='yes'?V.bpT:0,win={x0:-wmx,x1:W+wmx,z0:F0?Math.min(zOld,zLow-PP(9)):zOld,z1:D.ridge+1500},Ox=PP(262)-(win.x1-win.x0)/2,Oy=PP(452)-(win.z1-win.z0);
  const mp=emit(win,1,Ox,Oy,1),X=mp.X,Z=mp.Z;
+ if(F0){concDraw(mp,win,1,FT);const a=FT.find(q=>q.x<W/2)||F0;
+  k.dv(Z(a.zb),Z(a.zp),X(a.x-a.fL/2),-th*1.6,String(V.cfT));k.dv(Z(a.zp),Z(a.zt),X(a.x-a.pL/2),-th*1.6,String(V.cpH));if(V.cbl)k.dv(Z(a.zl),Z(a.zb),X(a.x-a.lL/2),-th*1.6,String(V.cbl));
+  k.dh(X(a.x-a.fL/2),X(a.x+a.fL/2),Z(a.zl),-th*1.2,'PAD '+V.cfL);FT.forEach(q=>k.T(X(q.x+q.fL/2)+th*.4,Z((q.zb+q.zp)/2),th*.9,q.mark,'TXT'))}
  /* grid lines, leaders, dimensions */
  [0,W].forEach((x,i)=>{k.L(X(x),Z(win.z0)-th*2,X(x),Z(D.ridge+800),'CEN');k.C(X(x),Z(D.ridge+800)+th*1.4,th*1.4,'DIM');k.T(X(x)-th*.4,Z(D.ridge+800)+th*1.1,th,i?'B':'A','DIM')});
  const lead=(x,z,dx,dz,t,right)=>{const x1=X(x),z1=Z(z),x2=x1+dx,z2=z1+dz;k.L(x1,z1,x2,z2,'DIM');k.T(right?x2+th*.3:x2-t.length*th*.62-th*.3,z2+th*.2,th,t,'TXT')};
@@ -5385,54 +5443,64 @@ function endView(V,D){
  k.dh(X(0),X(W),bz,-th*5.5,'SPAN '+rd(W)+' (COLUMN CENTRES)');
  k.dv(Z(0),Z(H),X(W)+hc/2,PP(42),'EAVE '+rd(H));k.dv(Z(0),Z(D.ridge),X(W)+hc/2,PP(54),(gab?'RIDGE ':'HIGH EAVE ')+rd(D.ridge));
  k.T(X(W*.25),Z(H+(W*.25)*Math.tan(V.slope*Math.PI/180))+PP(14)+th,th,'SLOPE '+V.slope+' DEG','TXT');
- k.T(Ox,PP(455),th*1.3,'END VIEW - END WALL FRAME 1, LOOKING ALONG +Y','TXT');k.T(Ox,PP(455)-th*1.8,th,'SCALE 1:'+N+'   LEVEL 0.000 = TOP OF BASE PLATE   ALL DIMENSIONS IN MM','TXT');
+ k.T(Ox,PP(455),th*1.3,(mf?'MAIN FRAME VIEW - TYPICAL MAIN FRAME 2 (FRAMES 2 TO '+(D.Y.length-1)+' IDENTICAL), LOOKING ALONG +Y':'END VIEW - END WALL FRAME 1, LOOKING ALONG +Y'),'TXT');k.T(Ox,PP(455)-th*1.8,th,'SCALE 1:'+N+'   LEVEL 0.000 = TOP OF BASE PLATE   ALL DIMENSIONS IN MM','TXT');
  /* ---- details ---- */
- const DB=[308,160,12],cw=190,ch=118,PL=D.plates;
+ const DB=F0?[274,146,18]:[308,160,12],DH=F0?[178,124,124]:[144,144,144],cw=190,ch=118,PL=D.plates;
  const bboxP=(ts,left)=>{const l=L.filter(i=>i.kind=='p'&&ts.includes(i.ty)&&(left?i.x<W/2:i.x>=W/2));if(!l.length)return null;const pts=l.flatMap(i=>i.p.pts);return{x0:Math.min(...pts.map(q=>q[0])),x1:Math.max(...pts.map(q=>q[0])),z0:Math.min(...pts.map(q=>q[2])),z1:Math.max(...pts.map(q=>q[2])),l}};
- const labels=(w,f,Ox2,Oy2,items)=>{const m=sortL(items,w).filter((i,j,a)=>a.findIndex(q=>q.mark==i.mark)==j).sort((a,b)=>b.z-a.z);let last=1e12;const tx=(w.x1-w.x0)*f+Ox2+th*.8;m.forEach(i=>{const x1=(i.x-w.x0)*f+Ox2,z1=(i.z-w.z0)*f+Oy2,tz=Math.min(z1,last-th*1.7);last=tz;k.L(x1,z1,tx-th*.2,tz+th*.4,'DIM');k.T(tx,tz,th,i.mark,'TXT')})};
- const jt=(i,title,bb,rows,mid)=>{const by=DB[i];box(540,by,255,144,title);if(!bb){k.T(PP(550),PP(by+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT');return}
-  const w={x0:bb.x0,x1:bb.x1,z0:bb.z0,z1:bb.z1},ds=fitDS(w.x1-w.x0,w.z1-w.z0,cw-24,88),f=N/ds,oxx=PP(552+14),oyy=PP(by+28);
-  const m=emit(w,f,oxx,oyy);k.T(PP(540+3+60),PP(by+144-5),th,'SCALE 1:'+ds,'TXT');labels(w,f,oxx,oyy,L.filter(q=>q.kind=='p'||q.kind=='m'||q.kind=='e'));
+ const labels=(w,f,Ox2,Oy2,items)=>{const m=sortL(items,w).filter((i,j,a)=>a.findIndex(q=>q.mark==i.mark)==j).sort((a,b)=>b.z-a.z),mid=(w.x0+w.x1)/2,LL=th*2.6,last={'1':1e12,'-1':1e12};
+  /* short leaders: a dot on the part, a stub of about 7 mm to the nearer side, mark at its end */
+  m.forEach(i=>{const at=sd=>{let ax=i.x,az=i.z;if(i.kind=='p'&&i.p){const pts=i.p.pts,q=pts.reduce((b,c)=>(sd>0?c[0]>b[0]:c[0]<b[0])?c:b,pts[0]);ax=q[0];az=q[2]}const x1=(ax-w.x0)*f+Ox2,z1=(az-w.z0)*f+Oy2;return{x1,z1,tz:Math.min(z1+th*.9,last[sd]-th*1.7)}};
+   const s0=i.x>=mid?1:-1,A=at(s0),B=at(-s0),sd=Math.abs(B.tz-(B.z1+th*.9))+th*2<Math.abs(A.tz-(A.z1+th*.9))?-s0:s0,{x1,z1,tz}=at(sd),x2=x1+sd*LL;last[sd]=tz;
+   k.C(x1,z1,th*.15,'DIM');k.L(x1,z1,x2,tz+th*.4,'DIM');k.T(sd>0?x2+th*.3:x2-i.mark.length*th*.62-th*.3,tz,th,i.mark,'TXT')})};
+ const jt=(i,title,bb,rows,mid)=>{const by=DB[i];box(540,by,255,DH[i],title);if(!bb){k.T(PP(550),PP(by+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT');return}
+  const w={x0:bb.x0,x1:bb.x1,z0:bb.z0,z1:bb.z1},ds=fitDS(w.x1-w.x0,w.z1-w.z0,cw-24,DH[i]-(F0?44:56)),f=N/ds,oxx=PP(552+14),oyy=PP(by+28);
+  const m=emit(w,f,oxx,oyy);k.T(PP(540+3+60),PP(by+DH[i]-5),th,'SCALE 1:'+ds,'TXT');labels(w,f,oxx,oyy,L.filter(q=>q.kind=='p'||q.kind=='m'||q.kind=='e'));
   return{w,f,m,ds,X:m.X,Z:m.Z}};
- /* detail 1: base plate */
- {const by=DB[0];box(540,by,255,144,'DETAIL 1 - BASE PLATE (ALL COLUMNS AND POSTS SIMILAR)');
+ /* detail 1: base plate and concrete base */
+ {const by=DB[0];box(540,by,255,DH[0],'DETAIL 1 - BASE PLATE'+(F0?' AND CONCRETE BASE':'')+' (ALL COLUMNS AND POSTS SIMILAR)');
   if(V.bpl!='yes'){k.T(PP(550),PP(by+70),th,'NOT APPLICABLE (BASE PLATES OFF)','TXT')}else{
-   const bw={x0:-V.bpB/2-100,x1:V.bpB/2+100,z0:-V.bpT-(V.bd?430:60),z1:520},tot=(V.bpB+200)*2+250,ds=fitDS(tot,bw.z1-bw.z0,cw+40,92),f=N/ds,oxx=PP(550+8),oyy=PP(by+16);
+   const ex0=F0?Math.max(F0.fL,V.cbl?F0.lL:0)/2+60:V.bpB/2+100,bw={x0:-ex0,x1:ex0,z0:F0?F0.zl-60:-V.bpT-(V.bd?430:60),z1:520},tot=(V.bpB+200)*2+250,ds=F0?fitDS(bw.x1-bw.x0,bw.z1-bw.z0,130,DH[0]-50):fitDS(tot,bw.z1-bw.z0,cw+40,92),f=N/ds,oxx=PP(550+8),oyy=PP(by+16);
+   const dsP=F0?fitDS(V.bpB+120,V.bpW+120,Math.max(30,239-(bw.x1-bw.x0)/ds-14-30),DH[0]-80):ds,fp=N/dsP;
    const m=emit(bw,f,oxx,oyy),Xe=m.X,Ze=m.Z;
-   k.dh(Xe(-V.bpB/2),Xe(V.bpB/2),Ze(-V.bpT),-th*1.2,'PL '+V.bpB);k.dv(Ze(-V.bpT),Ze(0),Xe(V.bpB/2),th*1.6,'T='+V.bpT);
-   if(V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4);k.dh(Xe(-dx),Xe(dx),Ze(-V.bpT-400),-th*1.4,String(rd(2*dx)))}
+   if(F0){concDraw(m,bw,f,[F0]);
+    k.dv(Ze(F0.zb),Ze(F0.zp),Xe(-F0.fL/2),-th*1.6,String(V.cfT));k.dv(Ze(F0.zp),Ze(F0.zt),Xe(-F0.pL/2),-th*1.6,String(V.cpH));if(V.cgt)k.dv(Ze(F0.zt),Ze(F0.pb),Xe(-F0.pL/2),-th*1.6,String(V.cgt));if(V.cbl)k.dv(Ze(F0.zl),Ze(F0.zb),Xe(-F0.lL/2),-th*1.6,String(V.cbl));
+    k.dh(Xe(-F0.fL/2),Xe(F0.fL/2),Ze(F0.zl),-th*1.2,String(V.cfL));
+    ['PAD '+V.cfL+' x '+V.cfW+' x '+V.cfT,'PEDESTAL '+V.cpL+' x '+V.cpW+' x '+V.cpH,'GROUT '+V.cgt+(V.cbl?'  BLINDING '+V.cbl:''),'CONCRETE '+V.cgrade].forEach((t,i)=>k.T(Xe(-F0.fL/2),Ze(440)-i*th*1.7,th*.85,t,'TXT'))}
+   else{k.dh(Xe(-V.bpB/2),Xe(V.bpB/2),Ze(-V.bpT),-th*1.2,'PL '+V.bpB);if(V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4);k.dh(Xe(-dx),Xe(dx),Ze(-V.bpT-400),-th*1.4,String(rd(2*dx)))}}
+   k.dv(Ze(-V.bpT),Ze(0),Xe(-V.bpB/2),-th*1.6,'T='+V.bpT);
    k.T(Xe(-V.bpB/2-60),Ze(560),th*.9,'WELD '+V.wBp+' ALL ROUND','WELD');
    /* plan */
-   const pw={x0:-V.bpB/2-60,x1:V.bpB/2+60,y0:-V.bpW/2-60,y1:V.bpW/2+60},pox=oxx+(bw.x1-bw.x0)*f+PP(14),poy=PP(by+78)-(pw.y1-pw.y0)*f/2,PX=x=>(x-pw.x0)*f+pox,PY=y=>(y-pw.y0)*f+poy,pr=(x1,y1,x2,y2,l)=>k.L(PX(x1),PY(y1),PX(x2),PY(y2),l);
+   const pw={x0:-V.bpB/2-60,x1:V.bpB/2+60,y0:-V.bpW/2-60,y1:V.bpW/2+60},pox=oxx+(bw.x1-bw.x0)*f+PP(14),poy=PP(by+DH[0]/2+6)-(pw.y1-pw.y0)*fp/2,PX=x=>(x-pw.x0)*fp+pox,PY=y=>(y-pw.y0)*fp+poy,pr=(x1,y1,x2,y2,l)=>k.L(PX(x1),PY(y1),PX(x2),PY(y2),l);
    const rc=(x1,y1,x2,y2,l)=>{pr(x1,y1,x2,y1,l);pr(x2,y1,x2,y2,l);pr(x2,y2,x1,y2,l);pr(x1,y2,x1,y1,l)};
    rc(-V.bpB/2,-V.bpW/2,V.bpB/2,V.bpW/2,'PLATE');const cb=col.b/2,tf=col.tf,tw=col.tw/2,hh=hc/2;
    [[-hh,-cb,-hh,cb],[-hh,cb,-hh+tf,cb],[-hh+tf,cb,-hh+tf,tw],[-hh+tf,tw,hh-tf,tw],[hh-tf,tw,hh-tf,cb],[hh-tf,cb,hh,cb],[hh,cb,hh,-cb],[hh,-cb,hh-tf,-cb],[hh-tf,-cb,hh-tf,-tw],[hh-tf,-tw,-hh+tf,-tw],[-hh+tf,-tw,-hh+tf,-cb],[-hh+tf,-cb,-hh,-cb]].forEach(s=>pr(...s,'OUT'));
-   if(V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4);[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,j])=>{k.C(PX(i*dx),PY(j*dy),(V.bd+V.ahc)/2*f,'HOLE');k.C(PX(i*dx),PY(j*dy),V.bd/2*f,'BOLT')});
+   if(V.bd){const dx=Math.max(V.bpB/2-50,V.bpB/4),dy=Math.max(V.bpW/2-50,V.bpW/4);[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,j])=>{k.C(PX(i*dx),PY(j*dy),(V.bd+V.ahc)/2*fp,'HOLE');k.C(PX(i*dx),PY(j*dy),V.bd/2*fp,'BOLT');k.L(PX(i*dx)-V.bd*.9*fp,PY(j*dy),PX(i*dx)+V.bd*.9*fp,PY(j*dy),'CEN');k.L(PX(i*dx),PY(j*dy)-V.bd*.9*fp,PX(i*dx),PY(j*dy)+V.bd*.9*fp,'CEN')});
     k.dh(PX(-dx),PX(dx),PY(-V.bpW/2),-th*1.2,String(rd(2*dx)));k.dv(PY(-dy),PY(dy),PX(V.bpB/2),th*1.6,String(rd(2*dy)));k.T(PX(-V.bpB/2),PY(V.bpW/2)+th*.8,th*.9,'HOLES DIA '+(V.bd+V.ahc),'TXT')}
-   k.dv(PY(-V.bpW/2),PY(V.bpW/2),PX(-V.bpB/2),-th*1.6,'PL '+V.bpW);k.T(PX(-V.bpB/2),PY(-V.bpW/2)-th*4.4,th,'PLAN, SCALE 1:'+ds,'TXT');if(V.bd)k.T(PX(-V.bpB/2),PY(-V.bpW/2)-th*6.6,th*.9,'M'+V.bd+' ANCHOR RODS, 4 PER PLATE','TXT');k.T(oxx,PP(by+2)+th*0,th,'ELEVATION, SCALE 1:'+ds,'TXT');
-   labels(bw,f,oxx,oyy,L.filter(q=>q.kind=='p'&&q.ty=='BASE'||q.kind=='m'&&q.ty=='COL'))}}
+   k.dv(PY(-V.bpW/2),PY(V.bpW/2),PX(-V.bpB/2),-th*1.6,'PL '+V.bpW);k.T(PX(-V.bpB/2),PY(-V.bpW/2)-th*4.4,th,'PLAN, SCALE 1:'+dsP,'TXT');if(V.bd)k.T(PX(-V.bpB/2),PY(-V.bpW/2)-th*6.6,th*.9,'M'+V.bd+' ANCHOR RODS, 4 PER PLATE','TXT');k.T(oxx,PP(by+2)+th*0,th,'ELEVATION, SCALE 1:'+ds,'TXT');
+    labels(bw,f,oxx,oyy,L.filter(q=>q.kind=='p'&&q.ty=='BASE'||q.kind=='m'&&q.ty=='COL'))}}
  /* detail 2: eave joint, detail 3: ridge (gable) or high eave (mono) */
- const eave=(i,left,title)=>{const bb=bboxP(['EPL','HAW','HAF','STF','CAP'],left);if(!bb){box(540,DB[i],255,144,title);k.T(PP(550),PP(DB[i]+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT');return}
+ const eave=(i,left,title)=>{const bb=bboxP(['EPL','HAW','HAF','STF','CAP'],left);if(!bb){box(540,DB[i],255,DH[i],title);k.T(PP(550),PP(DB[i]+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT');return}
   const ext=bb.x1-bb.x0<900?(left?[-80,700]:[-700,80]):(left?[-80,200]:[-200,80]);bb.x0+=left?ext[0]:ext[0];bb.x1+=ext[1];bb.z0-=150;bb.z1+=200;
   const r=jt(i,title,bb);if(!r)return;const epl=bb.l.find(q=>q.ty=='EPL');
   if(epl){const pz=epl.p.pts.map(q=>q[2]),pxm=epl.p.pts[0][0],z0=Math.min(...pz),z1=Math.max(...pz),g=D.bolts.filter(b=>b.a==-(D.plates.indexOf(epl.p)+1)||b.b==-(D.plates.indexOf(epl.p)+1))[0],rows=g?[...new Set(g.pts.map(q=>rd(q[1])))].sort((a,b)=>a-b):[];
    const xd=r.X(left?bb.x1-80:bb.x0+80);const dim=(a,b)=>k.dv(r.Z(a),r.Z(b),r.X(pxm),(left?-1:1)*th*(1.5),String(rd(b-a)));
    if(rows.length){const lv=[z0,...rows,z1];for(let q=0;q+1<lv.length;q++)k.dv(r.Z(lv[q]),r.Z(lv[q+1]),r.X(left?pxm+V.epT/2:pxm-V.epT/2),(left?1:-1)*th*(1.4+ (q%2)*0),String(rd(lv[q+1]-lv[q])));
-    k.T(PP(543),PP(DB[i]+14),th*.9,'EP PL'+V.epT+'x'+rd(epl.p.Wd)+'x'+rd(epl.p.L)+'  '+rows.length*2+' BOLTS M'+V.dEp+(V.cBo=='yes'?'':' (OFF)'),'TXT')}
-   k.T(PP(543),PP(DB[i]+9),th*.9,'WELD '+V.wEp+' MEMBER TO PLATE','WELD')}
+    k.T(PP(543),PP(DB[i]+9),th*.9,'EP PL'+V.epT+'x'+rd(epl.p.Wd)+'x'+rd(epl.p.L)+'  '+rows.length*2+' BOLTS M'+V.dEp+' IN DIA '+(V.dEp+V.hcl)+' HOLES'+(V.cBo=='yes'?'':' (OFF)'),'TXT')}
+   k.T(PP(543),PP(DB[i]+4),th*.9,'WELD '+V.wEp+' MEMBER TO PLATE','WELD')}
   const hw=bb.l.find(q=>q.ty=='HAW');if(hw){const q=hw.p.pts,l0=q[0],l1=q[1],l2=q[2];k.dv(r.Z(l2[2]),r.Z(l0[2]),r.X(l0[0]),(left?1:-1)*th*4.6,'D='+rd(l0[2]-l2[2]));k.dh(r.X(l0[0]),r.X(l1[0]),r.Z(l2[2]),-th*1.6,'L='+rd(Math.abs(l1[0]-l0[0])))}};
  eave(1,true,'DETAIL 2 - '+(gab?'EAVE JOINT (A, B SIMILAR)':'LOW EAVE JOINT'));
- if(gab){const bb=bboxP(['RPL'],true),bb2=bboxP(['RPL'],false);if(!bb||!bb2){box(540,DB[2],255,144,'DETAIL 3 - RIDGE JOINT');k.T(PP(550),PP(DB[2]+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT')}else{const w={x0:W/2-450,x1:W/2+450,z0:Math.min(bb.z0,bb2.z0)-120,z1:Math.max(bb.z1,bb2.z1)+160},r=jt(2,'DETAIL 3 - RIDGE JOINT',w);
+ if(gab){const bb=bboxP(['RPL'],true),bb2=bboxP(['RPL'],false);if(!bb||!bb2){box(540,DB[2],255,DH[2],'DETAIL 3 - RIDGE JOINT');k.T(PP(550),PP(DB[2]+70),th,'NOT APPLICABLE (END PLATES OFF)','TXT')}else{const w={x0:W/2-450,x1:W/2+450,z0:Math.min(bb.z0,bb2.z0)-120,z1:Math.max(bb.z1,bb2.z1)+160},r=jt(2,'DETAIL 3 - RIDGE JOINT',w);
   const g=D.bolts.find(b=>[b.a,b.b].some(q=>q<0&&D.plates[-q-1].ty=='RPL')),rows=g?[...new Set(g.pts.map(q=>rd(q[1])))].sort((a,b)=>a-b):[],lv=[Math.min(bb.z0,bb2.z0),...rows,Math.max(bb.z1,bb2.z1)];
   for(let q=0;q+1<lv.length;q++)k.dv(r.Z(lv[q]),r.Z(lv[q+1]),r.X(W/2+V.epT),th*1.4,String(rd(lv[q+1]-lv[q])));
-  k.T(PP(543),PP(DB[2]+14),th*.9,'EP PL'+V.epT+'x'+rd(bb.l[0].p.Wd)+'x'+rd(bb.l[0].p.L)+'  '+rows.length*2+' BOLTS M'+V.dEp,'TXT');k.T(PP(543),PP(DB[2]+9),th*.9,'WELD '+V.wEp+' MEMBER TO PLATE','WELD')}}
+  k.T(PP(543),PP(DB[2]+9),th*.9,'EP PL'+V.epT+'x'+rd(bb.l[0].p.Wd)+'x'+rd(bb.l[0].p.L)+'  '+rows.length*2+' BOLTS M'+V.dEp+' IN DIA '+(V.dEp+V.hcl)+' HOLES','TXT');k.T(PP(543),PP(DB[2]+4),th*.9,'WELD '+V.wEp+' MEMBER TO PLATE','WELD')}}
  else eave(2,false,'DETAIL 3 - HIGH EAVE JOINT');
  /* ---- mark schedule and notes (bottom left) ---- */
  const used=[...new Map(L.filter(l=>l.mark).map(l=>[l.mark,l])).values()].sort((a,b)=>a.mark.localeCompare(b.mark,undefined,{numeric:true})),rows=used.map(l=>{const r=D.rows.find(q=>q.mark==l.mark);return[l.mark,TY[l.ty][1],r?r.pf:'',r?rd(r.len):'',r?r.qty:'']});
- const cwid=[22,66,48,22,12],rh=4.6,per=Math.min(24,Math.ceil(rows.length/2)||1),tab=(x0,y0,data)=>{const tw=cwid.reduce((a,b)=>a+b,0);[['MARK','DESCRIPTION','PROFILE','LENGTH','QTY'],...data].forEach((r,i)=>{const y=y0-i*rh;k.L(PP(x0),PP(y),PP(x0+tw),PP(y));let x=x0;r.forEach((c,j)=>{k.T(PP(x+1),PP(y-rh*.75),th*.85,c,'TXT');x+=cwid[j]})});const e=y0-(data.length+1)*rh;k.L(PP(x0),PP(e),PP(x0+tw),PP(e));let x=x0;cwid.concat([0]).forEach(c=>{k.L(PP(x),PP(y0),PP(x),PP(e));x+=c})};
- k.T(PP(0),PP(146),th*1.1,'MARK SCHEDULE (QTY = WHOLE STRUCTURE)','TXT');tab(0,142,rows.slice(0,per));if(rows.length>per)tab(176,142,rows.slice(per));
- const nt=['NOTES','1. STEEL GRADE '+V.grade+'. ALL WELDS ARE SHOP FILLET WELDS, SIZES AS SHOWN (END PLATES '+V.wEp+', BASE '+V.wBp+', OTHER '+V.wGn+').','2. BOLTS PER STANDARD '+V.bstd+'; HOLE CLEARANCE '+V.hcl+' (ANCHOR RODS '+V.ahc+'). HOLES DRILLED OR PUNCHED, NO GAS CUTTING.','3. FRAMES BEHIND THE END WALL ARE IDENTICAL TO THE FRAME SHOWN EXCEPT END WALL POSTS, TIE AND BRACING.','4. PURLINS AND SIDE RAILS ARE SHOWN END-ON WITH THE WEB AGAINST THE CLEAT. ALL BOLTS AND HOLES ARE SHOWN ON THE MAIN VIEW, NOT IN THE DETAILS.','5. CHECK ALL DIMENSIONS ON SITE BEFORE FABRICATION. ISSUED FOR CHECKING.'];
- nt.forEach((t,i)=>k.T(PP(372),PP(142)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
+ const cwid=[22,66,48,22,12],rh=4.6,ncol=rows.length>24?3:2,per=Math.ceil(rows.length/ncol)||1,tab=(x0,y0,data)=>{const tw=cwid.reduce((a,b)=>a+b,0);[['MARK','DESCRIPTION','PROFILE','LENGTH','QTY'],...data].forEach((r,i)=>{const y=y0-i*rh;k.L(PP(x0),PP(y),PP(x0+tw),PP(y));let x=x0;r.forEach((c,j)=>{k.T(PP(x+1),PP(y-rh*.75),th*.85,c,'TXT');x+=cwid[j]})});const e=y0-(data.length+1)*rh;k.L(PP(x0),PP(e),PP(x0+tw),PP(e));let x=x0;cwid.concat([0]).forEach(c=>{k.L(PP(x),PP(y0),PP(x),PP(e));x+=c})};
+ k.T(PP(0),PP(146),th*1.1,'MARK SCHEDULE (QTY = WHOLE STRUCTURE)','TXT');for(let c=0;c<ncol;c++){const part=rows.slice(c*per,(c+1)*per);if(part.length||!c)tab(c*176,142,part)}
+
+ const nt=['NOTES','1. STEEL GRADE '+V.grade+'. ALL WELDS ARE SHOP FILLET WELDS, SIZES AS SHOWN (END PLATES '+V.wEp+', BASE '+V.wBp+', OTHER '+V.wGn+').','2. BOLTS PER STANDARD '+V.bstd+'; HOLE CLEARANCE '+V.hcl+' (ANCHOR RODS '+V.ahc+'). HOLES DRILLED OR PUNCHED, NO GAS CUTTING.',(mf?'3. TYPICAL MAIN FRAME: FRAMES 2 TO '+(D.Y.length-1)+' ARE IDENTICAL. THE END WALL FRAMES 1 AND '+D.Y.length+' ALSO HAVE POSTS, TIE AND BRACING (SEE END VIEW).':'3. FRAMES BEHIND THE END WALL ARE IDENTICAL TO THE FRAME SHOWN EXCEPT END WALL POSTS, TIE AND BRACING.'),'4. PURLINS AND SIDE RAILS ARE SHOWN END-ON WITH THE WEB AGAINST THE CLEAT.','5. BOLTS AND HOLES ARE SHOWN ON THE MAIN VIEW AND IN THE DETAILS (HOLES DASHED, CLEARANCE ENLARGED FOR CLARITY).'].concat(F0?['6. CONCRETE BASE (PAD, PEDESTAL, GROUT, BLINDING) AS DETAIL 1. PAD SIZE AND REINFORCEMENT BY THE ENGINEER.']:[],['CHECK ALL DIMENSIONS ON SITE BEFORE FABRICATION. ISSUED FOR CHECKING.'].map(t=>(F0?'7':'6')+'. '+t.replace(/^\d+\. /,'')));
+ const ny=142-(per+1)*rh-9;nt.forEach((t,i)=>k.T(PP(0),PP(ny)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
  return{ents:k.e,N,marks:used.length}}
 
 /* ---- Side view shop drawing (DXF): wall line A elevation, roof edge-on, frame lines, bays, levels, mark schedule, base plate detail ---- */
@@ -5809,18 +5877,18 @@ function purView(V,D){
  nt.forEach((t,i)=>k.T(PP(372),PP(214)-i*th*1.9,th*(i?.85:1.1),t,'TXT'));
  return{ents:k.e,N,lines:nl,marks:ms.length}}
 
-function evCard(V,D){const R={};[['end',endView],['side',sideView],['plan',planView],['ftg',footView],['pur',purView]].forEach(([k,f])=>{try{R[k]=f(V,D)}catch(e){console.error(e)}});if(!R.end&&!R.side)return;
+function evCard(V,D){const R={};[['end',endView],['main',(V,D)=>endView(V,D,1)],['side',sideView],['plan',planView],['ftg',footView],['pur',purView]].forEach(([k,f])=>{try{R[k]=f(V,D)}catch(e){console.error(e)}});if(!R.end&&!R.side)return;
  const el=document.createElement('div');el.className='card';el.id='st_ev';let cur=R.end?'end':'side';
- const cap={pur:r=>`Purlin plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.lines} purlin lines with their pieces and marks, cleats at the frame lines, the roof bracing with the centre plate and bolt holes of each X, the rafters, eave beams and columns below as dashed outlines, and a chain of purlin spacings. Detail 1 develops the roof slope to show the true spacing along the slope, detail 2 is the purlin section with its cleat. A schedule of the ${r.marks} purlin and cleat marks, a table of purlin line positions and notes are on the sheet. Check the sheet, then download.`,ftg:r=>`Footings plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.n} concrete pads, pedestals and blinding with column outlines, anchor rods, footing marks, frame lines and bay dimensions. Detail 1 is a typical footing in plan, detail 2 a typical section with levels from the top of the base plate. A footing schedule with concrete volumes, a setting out table and notes are on the sheet.${r.clash?' Some pads overlap: see note 5.':''} Check the sheet, then download.`,plan:r=>`Roof framing plan looking down, line A at the top, at drawing scale 1:${r.N}: frame lines 1 to ${D.frames} and lines A and B, bay and span dimensions, rafters, purlins, ${V.roof=='gable'?'ridge and ':''}eave beams, roof bracing, and the columns, posts and tie beams below the roof as dashed outlines. A plan detail of the base plate and anchor rods and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`,end:r=>`End wall frame at drawing scale 1:${r.N}, with member marks, grid lines, span, post, eave and ridge dimensions, details of the base plate, eave joint and ${V.roof=='gable'?'ridge joint':'high eave joint'}, and a schedule of the ${r.marks} marks shown. Check the sheet, then download.`,
+ const cap={main:r=>`Typical main frame (frame 2; frames 2 to ${D.frames-1} are identical) looking along +Y at drawing scale 1:${r.N}: columns, rafters, eave and ${V.roof=='gable'?'ridge':'high eave'} joints, purlins and side rails end-on, base plates, anchor rods, bolts and welds, with the same details as the end view (base plate and concrete base, eave joint and ${V.roof=='gable'?'ridge joint':'high eave joint'}). It has no end wall posts or tie beam. The schedule of the ${r.marks} marks shown and the notes are under each other at the bottom left of the sheet. Check the sheet, then download.`,pur:r=>`Purlin plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.lines} purlin lines with their pieces and marks, cleats at the frame lines, the roof bracing with the centre plate and bolt holes of each X, the rafters, eave beams and columns below as dashed outlines, and a chain of purlin spacings. Detail 1 develops the roof slope to show the true spacing along the slope, detail 2 is the purlin section with its cleat. A schedule of the ${r.marks} purlin and cleat marks, a table of purlin line positions and notes are on the sheet. Check the sheet, then download.`,ftg:r=>`Footings plan looking down, line A at the top, at drawing scale 1:${r.N}: all ${r.n} concrete pads, pedestals and blinding with column outlines, anchor rods, footing marks, frame lines and bay dimensions. Detail 1 is a typical footing in plan, detail 2 a typical section with levels from the top of the base plate. A footing schedule with concrete volumes, a setting out table and notes are on the sheet.${r.clash?' Some pads overlap: see note 5.':''} Check the sheet, then download.`,plan:r=>`Roof framing plan looking down, line A at the top, at drawing scale 1:${r.N}: frame lines 1 to ${D.frames} and lines A and B, bay and span dimensions, rafters, purlins, ${V.roof=='gable'?'ridge and ':''}eave beams, roof bracing, and the columns, posts and tie beams below the roof as dashed outlines. A plan detail of the base plate and anchor rods and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`,end:r=>`End wall frame at drawing scale 1:${r.N}, with member marks, grid lines, span, post, eave and ridge dimensions, details of the base plate, eave joint and ${V.roof=='gable'?'ridge joint':'high eave joint'}, and a schedule of the ${r.marks} marks shown. Check the sheet, then download.`,
   side:r=>`Wall line A elevation, frames 1 to ${D.frames} left to right, at drawing scale 1:${r.N}: bay dimensions and overall length, wall beam, eave and ${V.roof=='gable'?'ridge':'high eave'} levels, columns, eave and wall beams, side rails, bracing panels, base plates and anchor rods. The roof is seen edge-on, and a base plate detail and a schedule of the ${r.marks} marks shown are on the sheet. Check the sheet, then download.`};
- el.innerHTML=`<h2>Shop drawings by view · DXF</h2><p class="note" style="margin:0 0 8px">One view at a time, built from the same member, plate and bolt list as the 3D preview. Each DXF gets the A1 title-block frame from the Drawing sheet data page.</p><div class="chips"><button class="chip" data-k="end" ${R.end?'':'disabled'}>End view</button><button class="chip" data-k="side" ${R.side?'':'disabled'}>Side view</button><button class="chip" data-k="plan" ${R.plan?'':'disabled'}>Plan</button><button class="chip" data-k="ftg" ${R.ftg?'':'disabled'}>Footings plan</button><button class="chip" data-k="pur" ${R.pur?'':'disabled'}>Purlin plan</button></div><div class="stage" id="st_evs" style="padding:8px"></div><p class="note" id="st_evn"></p><div class="ctrl"><button class="btn go" id="st_evd"></button></div>`;
- const show=k=>{cur=k;el.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==k)));el.querySelector('#st_evs').innerHTML=HG.svg(R[k].ents);el.querySelector('#st_evn').textContent=cap[k](R[k]);el.querySelector('#st_evd').textContent='Download '+(k=='ftg'?'footings plan':k=='pur'?'purlin plan':k+' view')+' DXF'};
+ el.innerHTML=`<h2>Shop drawings by view · DXF</h2><p class="note" style="margin:0 0 8px">One view at a time, built from the same member, plate and bolt list as the 3D preview. Each DXF gets the A1 title-block frame from the Drawing sheet data page.</p><div class="chips"><button class="chip" data-k="end" ${R.end?'':'disabled'}>End view</button><button class="chip" data-k="main" ${R.main?'':'disabled'}>Main frame view</button><button class="chip" data-k="side" ${R.side?'':'disabled'}>Side view</button><button class="chip" data-k="plan" ${R.plan?'':'disabled'}>Plan</button><button class="chip" data-k="ftg" ${R.ftg?'':'disabled'}>Footings plan</button><button class="chip" data-k="pur" ${R.pur?'':'disabled'}>Purlin plan</button></div><div class="stage" id="st_evs" style="padding:8px"></div><p class="note" id="st_evn"></p><div class="ctrl"><button class="btn go" id="st_evd"></button></div>`;
+ const show=k=>{cur=k;el.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==k)));el.querySelector('#st_evs').innerHTML=HG.svg(R[k].ents);el.querySelector('#st_evn').textContent=cap[k](R[k]);el.querySelector('#st_evd').textContent='Download '+(k=='ftg'?'footings plan':k=='pur'?'purlin plan':k=='main'?'main frame view':k+' view')+' DXF'};
  q('#st_out').insertBefore(el,q('#st_fab'));
  const nm=String(V.name||'hangar').replace(/[^\w\-]+/g,'_')||'hangar';
  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));
- el.querySelector('#st_evd').onclick=()=>dl(nm+'-shop-drawing-'+(cur=='ftg'?'footings-plan':cur=='pur'?'purlin-plan':cur+'-view')+'.dxf',HG.dxf(R[cur].ents),'application/dxf');
+ el.querySelector('#st_evd').onclick=()=>dl(nm+'-shop-drawing-'+(cur=='ftg'?'footings-plan':cur=='pur'?'purlin-plan':cur=='main'?'main-frame-view':cur+'-view')+'.dxf',HG.dxf(R[cur].ents),'application/dxf');
  show(cur)}
-window.STEELH={endView,sideView,planView,footView,purView,check,model,macro,plateNc1,plateList,drawing,drawingSet,plateDxf,nestPlates,fabFiles,zip,csvRows,bwRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
+window.STEELH={endView,mainView:(V,D)=>endView(V,D,1),sideView,planView,footView,purView,check,model,macro,plateNc1,plateList,drawing,drawingSet,plateDxf,nestPlates,fabFiles,zip,csvRows,bwRows,DEF,prof,mount:()=>{if(!root.dataset.b){root.dataset.b=1;build()}}};
 })();
 </script>
 
@@ -5909,14 +5977,14 @@ function s3(c){const th=Math.max(3.5,c.Lb/45),k=kit(th),{db,AFb,hh,Lb,TL,mb,rod,
 const SH=[['Sheet 1 · General assembly + BOM','assembly',s1],['Sheet 2 · CH-1 strap + flat pattern','strap-ch1',s2],['Sheet 3 · CH-2 bolt, CH-3/4 nuts','bolt-nuts-ch2-ch4',s3]];
 /* ---- writers ---- */
 const dN=v=>(Math.round(v*1000)/1000+0).toFixed(3),g=a=>a.join('\n')+'\n';
-const LY=[['OUT',7,'CONTINUOUS'],['HID',8,'DASHED'],['CEN',1,'CENTER'],['DIM',3,'CONTINUOUS'],['PIPE',5,'CONTINUOUS'],['BEND',6,'DASHED'],['HOLE',2,'CONTINUOUS'],['TXT',7,'CONTINUOUS'],['PLATE',4,'CONTINUOUS'],['FLG',8,'CONTINUOUS'],['WELD',1,'CONTINUOUS'],['BOLT',2,'CONTINUOUS'],['BORD',9,'CONTINUOUS']];
+const LY=[['OUT',7,'CONTINUOUS'],['HID',8,'DASHED'],['CEN',1,'CENTER'],['DIM',3,'CONTINUOUS'],['PIPE',5,'CONTINUOUS'],['BEND',6,'DASHED'],['HOLE',2,'CONTINUOUS'],['TXT',7,'CONTINUOUS'],['PLATE',4,'CONTINUOUS'],['FLG',8,'CONTINUOUS'],['WELD',1,'CONTINUOUS'],['BOLT',2,'CONTINUOUS'],['BORD',9,'CONTINUOUS'],['CONC',253,'CONTINUOUS']];
 function dxf(E){const q=E.map(a=>{const l=a[a.length-1];if(a[0]=='L')return g([0,'LINE',8,l,10,dN(a[1]),20,dN(a[2]),30,0,11,dN(a[3]),21,dN(a[4]),31,0]);
  if(a[0]=='C')return g([0,'CIRCLE',8,l,10,dN(a[1]),20,dN(a[2]),30,0,40,dN(a[3])]);
  if(a[0]=='A')return g([0,'ARC',8,l,10,dN(a[1]),20,dN(a[2]),30,0,40,dN(a[3]),50,dN(a[4]),51,dN(a[5])]);
  return g([0,'TEXT',8,l,10,dN(a[1]),20,dN(a[2]),30,0,40,dN(a[3]),1,a[4].replace(/[^\x20-\x7e]/g,'?')])});
  return g([0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',0,'ENDSEC',0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,3,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,0,0,'LTYPE',2,'DASHED',70,0,3,'Dashed',72,65,73,2,40,9,49,6,49,-3,0,'LTYPE',2,'CENTER',70,0,3,'Center',72,65,73,4,40,21,49,12,49,-3,49,3,49,-3,0,'ENDTAB',0,'TABLE',2,'LAYER',70,LY.length])
   +LY.map(([n,c,t])=>g([0,'LAYER',2,n,70,0,62,c,6,t])).join('')+g([0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES'])+q.join('')+g([0,'ENDSEC',0,'EOF'])}
-const LS={OUT:'stroke:var(--ink)',HID:'stroke:var(--mut);stroke-dasharray:6 3',CEN:'stroke:var(--weld);stroke-dasharray:12 3 3 3',DIM:'stroke:var(--ok)',PIPE:'stroke:var(--steel)',BEND:'stroke:var(--weld);stroke-dasharray:6 3',HOLE:'stroke:var(--ink)',TXT:'fill:var(--ink)',PLATE:'stroke:#2f6db5',FLG:'stroke:var(--mut)',WELD:'stroke:#e00000',BOLT:'stroke:var(--ink)',BORD:'stroke:var(--mut)'};
+const LS={OUT:'stroke:var(--ink)',HID:'stroke:var(--mut);stroke-dasharray:6 3',CEN:'stroke:var(--weld);stroke-dasharray:12 3 3 3',DIM:'stroke:var(--ok)',PIPE:'stroke:var(--steel)',BEND:'stroke:var(--weld);stroke-dasharray:6 3',HOLE:'stroke:var(--ink)',TXT:'fill:var(--ink)',PLATE:'stroke:#2f6db5',FLG:'stroke:var(--mut)',WELD:'stroke:#e00000',BOLT:'stroke:var(--ink)',BORD:'stroke:var(--mut)',CONC:'stroke:var(--mut);opacity:.75'};
 function svg(E){let a=1e9,b=1e9,c=-1e9,d=-1e9;const ad=(x,y)=>{a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,-y);d=Math.max(d,-y)};
  E.forEach(q=>{if(q[0]=='L'){ad(q[1],q[2]);ad(q[3],q[4])}else if(q[0]=='T'){ad(q[1],q[2]);ad(q[1]+q[4].length*q[3]*.6,q[2]+q[3])}else{ad(q[1]-q[3],q[2]-q[3]);ad(q[1]+q[3],q[2]+q[3])}});
  const m=(c-a)*.03+5,P=(x,y)=>f2(x)+' '+f2(-y),st=l=>`style="${LS[l]};fill:none;vector-effect:non-scaling-stroke" stroke-width="1.2"`;
@@ -6174,12 +6242,12 @@ function wire3(root){const cv=$('#cb_3d');let last=null;
 /* every steel member of the cabin: base frame, floor grid, lowered bathroom frame, columns, roof frame (used by the 3D model and by the Tekla export) */
 function skel(){const L=S.L,[bw,bd]=sdim(S.base),[rw,rd]=sdim(S.roof),[cw,ch]=sdim(S.col),n=Math.ceil(L/S.bay),z1=bd+H,M=[],
  a=(g,nm,sec,ex,e0,e1,U,V,pu,pv,mu,fl)=>M.push({g,nm,sec,ex,e0,e1,U,V,pu,pv,mu,fl:!!fl});
- a('base','Base frame · long side',S.base,0,0,L,1,2,0,0,0);a('base','Base frame · long side',S.base,0,0,L,1,2,W-bw,0,1);
- a('base','Base frame · end',S.base,1,bw,W-bw,0,2,0,0,0);a('base','Base frame · end',S.base,1,bw,W-bw,0,2,L-bw,0,1);
+ a('base','Base frame · long side',S.base,0,0,L,1,2,0,0,1);a('base','Base frame · long side',S.base,0,0,L,1,2,W-bw,0,0);
+ a('base','Base frame · end',S.base,1,bw,W-bw,0,2,0,0,1);a('base','Base frame · end',S.base,1,bw,W-bw,0,2,L-bw,0,0);
  FS().forEach(m=>a(m.g,m.nm,m.sec,m.ex,m.e0,m.e1,m.U,m.V,m.pu,m.pv,m.mu,1));
  for(let i=0;i<=n;i++){const x=Math.min(L-ch,Math.max(0,L/n*i-ch/2));a('col','Column',S.col,2,bd,z1,1,0,0,x,0);a('col','Column',S.col,2,bd,z1,1,0,W-cw,x,1)}
- a('roof','Roof frame · long side',S.roof,0,0,L,1,2,0,z1,0);a('roof','Roof frame · long side',S.roof,0,0,L,1,2,W-rw,z1,1);
- a('roof','Roof frame · end',S.roof,1,rw,W-rw,0,2,0,z1,0);a('roof','Roof frame · end',S.roof,1,rw,W-rw,0,2,L-rw,z1,1);
+ a('roof','Roof frame · long side',S.roof,0,0,L,1,2,0,z1,1);a('roof','Roof frame · long side',S.roof,0,0,L,1,2,W-rw,z1,0);
+ a('roof','Roof frame · end',S.roof,1,rw,W-rw,0,2,0,z1,1);a('roof','Roof frame · end',S.roof,1,rw,W-rw,0,2,L-rw,z1,0);
  for(let i=1;i<n;i++)a('roof','Roof cross member',S.roof,1,rw,W-rw,0,2,L/n*i-rw/2,z1,0);
  return M}
 /* Tekla profile names tried in order (catalogs differ: put your own name first if one is refused) */
